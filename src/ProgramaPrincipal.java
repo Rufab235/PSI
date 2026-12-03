@@ -159,7 +159,7 @@ public class ProgramaPrincipal {
         double capacitat = teclat.nextDouble();
         System.out.println("Indica la resolució");
         double resolucio = teclat.nextDouble();
-        ImpresoraResina nova = new ImpresoraResina(codi, model, lab, capacitat, resolucio);
+        ImpresoraResina nova = new ImpresoraResina(codi, model, lab, false, capacitat, resolucio);
         // Cridar a la funció per guardar la impresora a la llista
     }
 
@@ -178,7 +178,7 @@ public class ProgramaPrincipal {
         System.out.println("Indica amplada");
         double amplada = teclat.nextDouble();
         System.out.println("Indica la profunditat");
-        // Cridar al constructor de la talladora làser
+        // Cridar al constructor de Talladora Làser 
         // Cridar a la funció per guardar la impresora a la llista
     }
 

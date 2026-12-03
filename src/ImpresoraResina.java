@@ -7,9 +7,9 @@ public class ImpresoraResina extends Maquina {
 
 // Constructor
 
-    public ImpresoraResina (int codi_identificador, String model, int num_laboratori, double capacitat, double resolucio){
+    public ImpresoraResina (int id, String model, int laboratori, boolean usant, double capacitat, double resolucio){
         
-        super(codi_identificador, model, num_laboratori);
+        super(id, model, laboratori, usant);
         this.capacitat = capacitat;
         this.resolucio = resolucio;
     }

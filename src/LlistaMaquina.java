@@ -102,7 +102,7 @@ public class LlistaMaquina {
  */
     public String dadesMaquina (int codi){
         for (int i = 0; i < nElem; i++){
-            if(llistaMaquina[i].getCodi_identificador() == codi){
+            if(llistaMaquina[i].getid() == codi){
                 return llistaMaquina[i].toString();
             }
         }

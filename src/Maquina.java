@@ -1,20 +1,22 @@
 public abstract class Maquina {
     private int codi_indentificador;
     private String model;
-    private int num_laboratori;
+    private int laboratori;
+    private boolean usant;
 
 /**
  * Constructor de la classe pare Maquina
  * 
  * @param codi_indentificador   Codi identificador de la maquina
  * @param model     Model de la maquina
- * @param num_laboratori    Número de laboratori on es situa la maquina
+ * @param laboratori    Número de laboratori on es situa la maquina
  */
 
-    public Maquina (int codi_indentificador, String model, int num_laboratori){
+    public Maquina (int codi_indentificador, String model, int laboratori, boolean usant){
         this.codi_indentificador = codi_indentificador;
         this.model = model;
-        this.num_laboratori = num_laboratori;
+        this.laboratori = laboratori;
+        this.usant = usant;
     }
 
 /**
@@ -22,7 +24,7 @@ public abstract class Maquina {
  * 
  * @return Codi identificador de la maquina
  */
-    public int getCodi_identificador (){
+    public int getid (){
         return codi_indentificador;
     }
 
@@ -40,10 +42,18 @@ public abstract class Maquina {
  * 
  * @return Número de laboratori de la maquina
  */    
-    public int getNum_laboratori (){
-        return num_laboratori;
+    public int getlaboratori (){
+        return laboratori;
     }
 
+/**
+ * Getter si la maquina està en ús
+ * 
+ * @return True/False si s'està utilizant o no la màquina
+ */    
+    public boolean getUsant (){
+        return usant;
+    }
 
 /**
  * Mètode per calcular el cost de producció d'una maquina
@@ -56,7 +66,7 @@ public abstract class Maquina {
 
     public String toString (){
         String text = "\n Codi identificador: " + codi_indentificador + "\n Model:" 
-            + model + "\n Num laboratori:" + num_laboratori;
+            + model + "\n Num laboratori:" + laboratori;
         return text;
     }
 

@@ -9,7 +9,7 @@ public class Filament extends Maquina {
 
     public Filament(int laboratori, String model, int id, boolean usant, double amplada, 
                     double profunditat, double altura, double diamFil){
-        super(laboratori, model, id, usant);
+        super(id, model, laboratori, usant);
         this.amplada = amplada;
         this.profunditat = profunditat;
         this.altura = altura;

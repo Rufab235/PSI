@@ -7,7 +7,7 @@ public class TalladoraLaser extends Maquina{
 
     public TalladoraLaser(int laboratori, String model, int id, boolean usant, double potencia, 
                             double amplada, double profunditat){
-        super(laboratori, model, id, usant);
+        super(id, model, laboratori, usant);
         this.potencia = potencia;
         this.amplada = amplada;
         this.profunditat = profunditat;
