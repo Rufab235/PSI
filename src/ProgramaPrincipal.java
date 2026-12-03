@@ -3,6 +3,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.*;
 
+import Maquinas.*;
+import Usuaris.*;
+import Treballs.*;
+
 public class ProgramaPrincipal {  
 
     Scanner teclat = new Scanner(System.in);
