@@ -1,6 +1,7 @@
 import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.io.*;
 
 public class ProgramaPrincipal {  
 
@@ -201,4 +202,6 @@ public class ProgramaPrincipal {
         // Cridar a la funció per saber les seves dades
         // Cridar a al funció per saber els seus treballs pendents
     }
+
+    public void llegirFitUsuaris()
 }
