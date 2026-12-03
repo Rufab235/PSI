@@ -1,0 +1,36 @@
+public class ImpresoraResina extends Maquina {
+    private double capacitat;
+    private double resolucio;
+    private static final double PREU = 2.50;
+    private static final double PREUPERML = 0.15;
+    private static final int MAXHORES = 12;
+
+// Constructor
+
+    public ImpresoraResina (int codi_identificador, String model, int num_laboratori, double capacitat, double resolucio){
+        
+        super(codi_identificador, model, num_laboratori);
+        this.capacitat = capacitat;
+        this.resolucio = resolucio;
+    }
+
+// Getters
+
+    public double getCapacitat (){
+        return capacitat;
+    }
+
+    public double getResolucio (){
+        return resolucio;
+    }
+
+// Mètodes
+
+    public double calcularCost(double hores, double quantMaterial){
+        if (hores > MAXHORES || quantMaterial > capacitat){
+            return -1;
+        } else {
+            return (hores * PREU) + (quantMaterial * PREUPERML);
+        }
+    }
+}

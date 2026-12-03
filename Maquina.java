@@ -1,0 +1,64 @@
+public abstract class Maquina {
+    private int codi_indentificador;
+    private String model;
+    private int num_laboratori;
+
+/**
+ * Constructor de la classe pare Maquina
+ * 
+ * @param codi_indentificador   Codi identificador de la maquina
+ * @param model     Model de la maquina
+ * @param num_laboratori    Número de laboratori on es situa la maquina
+ */
+
+    public Maquina (int codi_indentificador, String model, int num_laboratori){
+        this.codi_indentificador = codi_indentificador;
+        this.model = model;
+        this.num_laboratori = num_laboratori;
+    }
+
+/**
+ * Getter del codi identificador
+ * 
+ * @return Codi identificador de la maquina
+ */
+    public int getCodi_identificador (){
+        return codi_indentificador;
+    }
+
+/**
+ * Getter del model
+ * 
+ * @return Model de la maquina
+ */
+    public String getModel (){
+        return model;
+    }   
+
+/**
+ * Getter del numero de laboratori
+ * 
+ * @return Número de laboratori de la maquina
+ */    
+    public int getNum_laboratori (){
+        return num_laboratori;
+    }
+
+
+/**
+ * Mètode per calcular el cost de producció d'una maquina
+ * 
+ * @param hores     Hores de treball
+ * @param quantMaterial     Quantitat de material per fer el treball
+ * @return El cost de producció de la maquina
+ */
+    public abstract double calcularCost(double hores, double quantMaterial);
+
+    public String toString (){
+        String text = "\n Codi identificador: " + codi_indentificador + "\n Model:" 
+            + model + "\n Num laboratori:" + num_laboratori;
+        return text;
+    }
+
+
+}
