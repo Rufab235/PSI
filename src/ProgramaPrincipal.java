@@ -70,7 +70,7 @@ public class ProgramaPrincipal {
                     escollirTipusUsuari();
                 }
             } else if (opcioformat == 1 && opcio == 1){
-                System.out.println("Llista de maquines completa:");
+                // cridar a la funció per mostrar tota la taula de màquines
             } else if (opcioformat == 1 && opcio == 2){
                 // cridar a la funció per mostrar tota la taula d'usuaris
             } else {
