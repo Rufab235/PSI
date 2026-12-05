@@ -212,6 +212,7 @@ public class ProgramaPrincipal {
         // Cridar a al funció per saber els seus treballs pendents
     }
 
+<<<<<<< HEAD
 /**
  * Mètode per enviar un treball a una màquina
  */
@@ -362,4 +363,7 @@ public class ProgramaPrincipal {
          }
     }
 
+=======
+    public void llegirFitUsuaris()
+>>>>>>> origin/Ivan
 }
