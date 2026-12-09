@@ -97,7 +97,7 @@ public class LlistaMaquina {
         String text = "";
         boolean trobat = false;
         for (int i = 0; i < nElem; i++){
-            if (llistaMaquina[i] instanceof tipus){
+            if (llistaMaquina[i].getClass().getSimpleName().equals(tipus)){
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
             }
