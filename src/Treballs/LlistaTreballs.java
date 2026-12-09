@@ -14,6 +14,45 @@ public class LlistaTreballs {
         nElem = 0;
     }
 
+    public void afegirTreball(Treball t){
+        if(nElem < llista.length){
+            llista[nElem] = t.copia();
+            nElem++;
+        }
+    }
+    
+    public Treballs obtenirTreball(int id){
+        boolean trobat = false;
+        int i = 0;
+        Treballs t = null;
+        while(!trobat && i<nElem){
+            if(id == taula[i].id){
+                t = taula[i].copia();
+                trobat = true;
+            }
+            i++;
+        }
+        return t;
+    }
+
+    public void eliminarTeball(int id){
+        boolean trobat = false;
+        int i = 0;
+        while(!trobat && i<nElem){
+            if(id == taula[i].id){
+                trobat = true;
+            }
+            i++;
+        }
+        if(trobat){
+            for(i = i-1; i<nElem; i++){
+                taula[i] = taula[i+1];
+            }
+            nElem--;
+            taula[nElem] = null;
+        }
+    }
+
     public String toString(){
         String string = "";
         for (int i = 0; i<nElem; i++){
@@ -21,170 +60,6 @@ public class LlistaTreballs {
         }
         return string;
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
 
 /**
  * Mètode per llegir els treballs d'un fitxer Serialitzable
