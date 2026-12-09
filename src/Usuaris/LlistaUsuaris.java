@@ -1,4 +1,5 @@
 package Usuaris;
+import java.io.*;
 
 public class LlistaUsuaris {
     private Usuari[] usuaris;
@@ -77,6 +78,82 @@ public class LlistaUsuaris {
      */
     public Usuari getUsuari(int i) {
         return usuaris[i];
+    }
+    /**
+     * Funcio que rep una linia y transforma amb els parametres en classe Usuari
+     * @param linia
+     * @return
+     */
+    public Usuari liniaUsuaris(String linia){
+        String[] trossos = linia.split(";");                        //el primer element es el tipus
+        Usuari u = null;
+        if(trossos[0].equals("Estudiant")){
+            u = new Estudiant(trossos[1], trossos[2], trossos[3], trossos[4], Integer.parseInt(trossos[5]));
+        }
+        else if (trossos[0].equals("Investigador")){
+            u = new Investigadors(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
+        }
+        else{
+            u = new EmpresaExterna(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
+        }
+        
+        return u;
+    }
+
+    /**
+     * Funcio per passar una variable tipus usuaris a linia
+     * @param u
+     * @return
+     */
+    public String usarisLinia(Usuari u){
+        String linia = "";
+        if(u instanceof Estudiant){
+            linia = u.alies+";"+u.nom+";"+u.correu+";"+u.ensenyament+";"+Integer.toString(u.anyInici);
+        }
+        else if(u instanceof Investigadors){
+            linia = u.alies+";"u.nom+";"+u.correu+";"+u.departament+";"+u.codiProjecte;
+        }
+        else if(u instanceof EmpresaExterna){
+            linia = u.alies+";"+u.nom+";"+u.correu+";"+u.cif+";"+u.contacte;
+        }
+        return linia;
+
+    }
+
+    /**
+     * Rep el nom del fitxer, quantes linies vol llegir i ho transforma en una taula d'usuaris
+     * @param nom_fit
+     * @param num_lin
+     */
+    public void llegirUsuaris(String nom_fit, int num_lin){
+        BufferedReader entrada = null;
+        try {
+            entrada = new BufferedReader(new FileReader(nom_fit));
+            entrada.readLine();             //la primera linia indica el format de l'arxiu, llavors la saltem
+            for(int i = 0; i<num_lin;i++){
+                usuaris[i] = liniaUsuaris(entrada.readLine());
+            }
+            entrada.close();
+        } catch (EOFException e) {
+
+            System.out.println("S'han arribat al final del fitxer");
+
+        } 
+         catch (ClassNotFoundException e) {
+
+            System.out.println("No s'ha trobat la classe Treball.");
+        } catch (IOException e) {
+
+            System.out.println("Error en llegir el fitxer de treballs.");
+        }
+
+        public void escriureUsuaris(String nom_fit){
+            BufferedWriter sortida = null;
+            try{
+                sortida = new BufferedWriter(new FileWriter(nom_fit));
+                //bucle principal escriure al fitxer
+            }
+        }
     }
 }
 
