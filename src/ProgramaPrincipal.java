@@ -218,7 +218,7 @@ public class ProgramaPrincipal {
     public static void enviarTreball (){
 
     }
-
+    
 /**
  * Mètode per cancel.lar un treball
  */

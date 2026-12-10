@@ -4,8 +4,9 @@ import java.io.FileInputStream;
 import java.io.ObjectInputStream;
 import java.io.EOFException;
 import java.io.IOException;
+import java.io.Serializable;
 
-public class LlistaTreballs {
+public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
     private int nElem;
 
@@ -65,15 +66,16 @@ public class LlistaTreballs {
  * Mètode per llegir els treballs d'un fitxer Serialitzable
  */
     public void llegirTreballs() {
+        
+        ObjectInputStream entrada;
 
-        try (ObjectInputStream entrada = new ObjectInputStream(
-                new FileInputStream("treballs.dat"))) {
+        try {
+            entrada = new ObjectInputStream(new FileInputStream("treballs.dat"));
 
-            while (true) {
-
-                Treballs treball = (Treballs) entrada.readObject();
-
-                afegirTreball(treball);
+            Treballs treball;
+            while(true){
+                treball = (Treballs) entrada.readObject();
+                afegirTreballs(treball);
             }
 
         } catch (EOFException e) {
@@ -87,9 +89,17 @@ public class LlistaTreballs {
         } catch (ClassNotFoundException e) {
 
             System.out.println("No s'ha trobat la classe Treball.");
+        } finally {
+           try {
+            if(entrada != null){
+                 entrada.close();
+            }
+           } catch (IOException e) {
+             System.out.println("Error en obrir el fitxer de treballs.");
+           }
         }
     }
 
-    // mètode afegirTreball().
+    
 }
 
