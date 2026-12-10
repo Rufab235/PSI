@@ -1,8 +1,10 @@
 package Swing;
 
+import javax.imageio.plugins.jpeg.JPEGHuffmanTable;
 import javax.swing.*;
 import java.awt.*;
 import java.security.Principal;
+import java.util.concurrent.Flow;
 
 import Maquinas.*;
 import Usuaris.*;
@@ -12,36 +14,66 @@ import Treballs.*;
 public class FinestraPrincipal extends JFrame {
     private static final long serialVersionUID = 1L;
 
+    private JPanel panellFiltres;
+    /**private PanellCuadri panellCuadri;
+    **/private JPanel panellDetalls;
+    
+
     public FinestraPrincipal(String titol){
         super(titol);
-        this.setLocation(500, 250);
-        this.setSize(650, 325);
-        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        inicialitzarFinestra();
         this.setVisible(true);
+        
+
     }
 
-    public void iniContFinPrincipal (){
+    public void inicialitzarFinestra(){
+        this.setLocation(500, 250);
+        this.setSize(500, 300);
+        this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        this.getContentPane().setBackground(new Color(245, 245, 245));
         this.setLayout(new BorderLayout(10, 10));
-        this.add(new JButton("Filtres"), BorderLayout.NORTH);
-        this.add(new JButton("Detalls"), BorderLayout.WEST);
-        iniContGraella();
-
+        iniPanellFiltres();
+        iniPanellDetalls();
     }
 
-    public void iniContGraella (){
-        int nfil = ;
-        int ncol = ;
-        this.setLayout(new GridLayout(nfil, ncol, 10, 10));
-        for(int i = 0; i < nfil * ncol; i++){
-            this.add(new JButton()) // añadir una maquina para cada casilla
-        }
+    public void iniPanellFiltres(){
+        panellFiltres = new JPanel();
+        JButton filtres = new JButton("Filtres");
 
+        filtres.setPreferredSize(new Dimension(150, 50));
+        filtres.setFont(new Font("Verdana", Font.BOLD, 18));
+        filtres.setBackground(new Color(173, 205, 230));
+        filtres.setForeground(new Color(35, 55, 75));
+        
+        panellFiltres.setLayout(new FlowLayout());
+        panellFiltres.add(filtres);
+        panellFiltres.setBackground(new Color(245, 245, 245));
+        this.setLayout(new BorderLayout(10, 10));
+        this.add(panellFiltres, BorderLayout.NORTH);
+        
     }
 
+    public void iniPanellDetalls(){
+        panellDetalls = new JPanel();
+        JButton detalls = new JButton("Detalls");
+    
+        detalls.setPreferredSize(new Dimension(150, 50));
+        detalls.setFont(new Font("Verdana", Font.BOLD, 18));
+        detalls.setBackground(new Color(173, 205, 230));
+        detalls.setForeground(new Color(35, 55, 75));
 
+        panellDetalls.setLayout(new FlowLayout());
+        panellDetalls.add(detalls);
+        panellDetalls.setBackground(new Color(245, 245, 245));
+
+        this.add(panellDetalls, BorderLayout.WEST);
+    }
+
+    
 
     public static void main (String [] args){
         FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
-       f.iniContFinPrincipal();
+    
     }
 }
