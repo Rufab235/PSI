@@ -14,5 +14,34 @@ public class TalladoraLaser extends Maquina{
         this.amplada = amplada;
         this.profunditat = profunditat;
     }
+
+    public double getPotencia() {
+        return potencia;
+    }
+
+    public double getAmplada() {
+        return amplada;
+    }
+
+    public double getProfunditat() {
+        return profunditat;
+    }
+    
+    /**
+     * Funcio embolcall perquè no necessito el paràmetre quantMaterial en aquest cas 
+     * @param hores
+     * @return
+     */
+    public double calcularCost(double hores){
+        return calcularCost(hores, 0);
+    }
+
+    public double calcularCost(double hores, double quantMaterial){
+        double cost = 0;
+        if(hores>0 && hores<=MAX_HORA){
+            cost = hores*PREU_HORA;
+        }
+        return cost;
+    }
      
 }

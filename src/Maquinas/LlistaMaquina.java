@@ -54,20 +54,13 @@ public class LlistaMaquina {
  * @param novaMaquina   Instància a afegir a la llista
  */
     public void afegirMaquina (Maquina novaMaquina){
-<<<<<<< HEAD
-        if (nElem < mida && novaMaquina != null){
-            llistaMaquina[nElem] = novaMaquina ;
-=======
         if (nElem < mida && novaMaquina != null && !existeixCodi(novaMaquina.getid())){
             llistaMaquina[nElem] = novaMaquina ; 
->>>>>>> Luis_G
             nElem ++;
         }
     }
 
 /**
-<<<<<<< HEAD
-=======
  * 
  * @param codi Codi identificador de la maquina
  * @return booleà si existeix el codi o no
@@ -82,7 +75,6 @@ public class LlistaMaquina {
     }
 
 /**
->>>>>>> Luis_G
  * Mètode per mostrar la informació de tota la llista
  * 
  * @return Cadena de text amb la informació de totes les maquines de la llista
@@ -105,14 +97,17 @@ public class LlistaMaquina {
         String text = "";
         boolean trobat = false;
         for (int i = 0; i < nElem; i++){
-<<<<<<< HEAD
-            if (llistaMaquina[i].getClass().getSimpleName().equals(tipus)){
-=======
-            if (llistaMaquina[i] instanceof tipus){
->>>>>>> Luis_G
+            if (tipus.equals("Filament")&&llistaMaquina[i] instanceof Filament){
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
             }
+            else if(tipus.equals("ImpresoraResina")&&llistaMaquina[i] instanceof ImpresoraResina){
+                text += llistaMaquina[i].toString() + "\n";
+                trobat = true;
+            }
+            else if(tipus.equals("TalladoraLaser")&&llistaMaquina[i] instanceof TalladoraLaser)
+                text += llistaMaquina[i].toString() + "\n";
+                trobat = true;
         }
         
         if (trobat){

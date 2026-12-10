@@ -108,13 +108,13 @@ public class LlistaUsuaris {
     public String usarisLinia(Usuari u){
         String linia = "";
         if(u instanceof Estudiant){
-            linia = u.alies+";"+u.nom+";"+u.correu+";"+u.ensenyament+";"+Integer.toString(u.anyInici);
+            linia = u.getAlies()+";"+u.getNom()+";"+u.getCorreu()+";"+((Estudiant)u).getEnsenyament()+";"+Integer.toString(((Estudiant)u).getAnyInici());
         }
         else if(u instanceof Investigadors){
-            linia = u.alies+";"u.nom+";"+u.correu+";"+u.departament+";"+u.codiProjecte;
+            linia = u.getAlies()+";"+u.getNom()+";"+u.getCorreu()+";"+((Investigadors)u).getDepartament()+";"+((Investigadors)u).getCodiProjecte();
         }
         else if(u instanceof EmpresaExterna){
-            linia = u.alies+";"+u.nom+";"+u.correu+";"+u.cif+";"+u.contacte;
+            linia = u.getAlies()+";"+u.getNom()+";"+u.getCorreu()+";"+((EmpresaExterna)u).getCif()+";"+((EmpresaExterna)u).getPersonaContacte();
         }
         return linia;
 
@@ -140,31 +140,34 @@ public class LlistaUsuaris {
         }
     }
 
-    public void escriureUsuaris(String nom_fit) throws FileNotFoundException{
+    public void escriureUsuaris(String nom_fit) throws FileNotFoundException, IOException{
         BufferedWriter sortida = null;
         String linea = "";
         sortida = new BufferedWriter(new FileWriter(nom_fit));
-        if(sortida != null){ 
+        try{ 
             //bucle principal escriure al fitxer
             sortida.write("Tipus;Alies;Nom;Correu;Fill1;Fill2");
             for(int i = 0; i<numUsuaris;i++){
                 if(usuaris[i] instanceof Estudiant){
-                    linea = "Estudiant;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].ensenyament+";"+Integer.toString(usuaris[i].anyInici);
+                    linea = "Estudiant;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Estudiant)usuaris[i]).getEnsenyament()+";"+Integer.toString(((Estudiant)usuaris[i]).getAnyInici());
                 }
                 else if(usuaris[i] instanceof Investigadors){
-                    linea = "Investigador;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].departament+";"+usuaris[i].codiProjecte;
+                    linea = "Investigador;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Investigadors)usuaris[i]).getDepartament()+";"+((Investigadors)usuaris[i]).getCodiProjecte();
                 
                 } 
                 else if(usuaris[i] instanceof EmpresaExterna){
-                    linea = "Empresa Externa;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].cif+";"+usuaris[i].personaContacte;
+                    linea = "Empresa Externa;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((EmpresaExterna)usuaris[i]).getCif()+";"+((EmpresaExterna)usuaris[i]).getPersonaContacte();
                 }
                 sortida.write(linea);
                 sortida.newLine();
             }
-            sortida.close();
+            
+        }finally{
+            if(sortida!=null) sortida.close();
         }
-        else throw new FileNotFoundException("El fitxer no existeix");
         
+        
+    }    
     
 }
 

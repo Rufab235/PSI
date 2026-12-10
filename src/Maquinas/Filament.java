@@ -17,14 +17,30 @@ public class Filament extends Maquina {
         this.altura = altura;
         this.diamFil = diamFil;                
     }
+    public double getAmplada() {
+        return amplada;
+    }
 
-    public double calcularCost(int hores, double material){
+    public double getProfunditat() {
+        return profunditat;
+    }
+
+    public double getAltura() {
+        return altura;
+    }
+
+    public double getDiamFil() {
+        return diamFil;
+    }
+
+    public double calcularCost(double hores, double material){
         double cost = 0;
-        if(hores>0 && hores <= 24){
+        if(hores>0 && hores <= MAX_HORA){
             cost = hores*PREU_HORA + hores*PREU_FIL; 
         }
         return cost;
     }
+
 
     
 }
