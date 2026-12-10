@@ -125,7 +125,7 @@ public class LlistaUsuaris {
      * @param nom_fit
      * @param num_lin
      */
-    public void llegirUsuaris(String nom_fit, int num_lin){
+    public void llegirUsuaris(String nom_fit, int num_lin)throws EOFException, ClassNotFoundException, IOException{
         BufferedReader entrada = null;
         try {
             entrada = new BufferedReader(new FileReader(nom_fit));
@@ -133,27 +133,38 @@ public class LlistaUsuaris {
             for(int i = 0; i<num_lin;i++){
                 usuaris[i] = liniaUsuaris(entrada.readLine());
             }
-            entrada.close();
-        } catch (EOFException e) {
-
-            System.out.println("S'han arribat al final del fitxer");
-
-        } 
-         catch (ClassNotFoundException e) {
-
-            System.out.println("No s'ha trobat la classe Treball.");
-        } catch (IOException e) {
-
-            System.out.println("Error en llegir el fitxer de treballs.");
-        }
-
-        public void escriureUsuaris(String nom_fit){
-            BufferedWriter sortida = null;
-            try{
-                sortida = new BufferedWriter(new FileWriter(nom_fit));
-                //bucle principal escriure al fitxer
+        } finally{
+            if(entrada != null){
+                entrada.close();
             }
         }
     }
+
+    public void escriureUsuaris(String nom_fit) throws FileNotFoundException{
+        BufferedWriter sortida = null;
+        String linea = "";
+        sortida = new BufferedWriter(new FileWriter(nom_fit));
+        if(sortida != null){ 
+            //bucle principal escriure al fitxer
+            sortida.write("Tipus;Alies;Nom;Correu;Fill1;Fill2");
+            for(int i = 0; i<numUsuaris;i++){
+                if(usuaris[i] instanceof Estudiant){
+                    linea = "Estudiant;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].ensenyament+";"+Integer.toString(usuaris[i].anyInici);
+                }
+                else if(usuaris[i] instanceof Investigadors){
+                    linea = "Investigador;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].departament+";"+usuaris[i].codiProjecte;
+                
+                } 
+                else if(usuaris[i] instanceof EmpresaExterna){
+                    linea = "Empresa Externa;" + usuaris[i].alies+";"+usuaris[i].nom+";"+usuaris[i].correu+";"+usuaris[i].cif+";"+usuaris[i].personaContacte;
+                }
+                sortida.write(linea);
+                sortida.newLine();
+            }
+            sortida.close();
+        }
+        else throw new FileNotFoundException("El fitxer no existeix");
+        
+    
 }
 
