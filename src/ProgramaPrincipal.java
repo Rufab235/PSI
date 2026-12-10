@@ -9,11 +9,11 @@ import Treballs.*;
 
 public class ProgramaPrincipal {  
 
-    Scanner teclat = new Scanner(System.in);
+    static Scanner teclat = new Scanner(System.in);
 /**
  * Mètode per mostrar el menu d'opcions 
  */
-    public void mostrarMenu (){
+    public static void mostrarMenu (){
         System.out.println("Escull una opcio:");
         System.out.println("1. Data i hora del dia d'avui");
         System.out.println("2. Mostrar dades de les llistes");
@@ -39,7 +39,7 @@ public class ProgramaPrincipal {
  * 
  * @return opcio escollida per l'usuari
  */
-    public int escollirOpcio (){
+    public static int escollirOpcio (){
         int opcio = teclat.nextInt();
 
         return opcio;
@@ -49,7 +49,7 @@ public class ProgramaPrincipal {
  * Mètode per mostrar la data i l'hora actuals
  */
     // Falta acabar la funcion por si se quiere guardar la data en una variable
-    public void dataIHoraAvui (){
+    public static void dataIHoraAvui (){
         LocalDateTime dataHora = LocalDateTime.now();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -59,7 +59,7 @@ public class ProgramaPrincipal {
 /**
  * Mètode per mostar les dades de la llista escollida
  */ 
-    public void mostrarDadesLlista (){
+    public static void mostrarDadesLlista (){
         System.out.println("Indica de quina llista es vol mostrar la informació");
         System.out.println("1. Maquines; 2. Usuaris; 3. Treballs");
         int opcio = teclat.nextInt();
@@ -75,7 +75,7 @@ public class ProgramaPrincipal {
                     escollirTipusUsuari();
                 }
             } else if (opcioformat == 1 && opcio == 1){
-                System.out.println("Llista de maquines completa:");
+                // cridar a la funció per mostrar tota la taula de màquines
             } else if (opcioformat == 1 && opcio == 2){
                 // cridar a la funció per mostrar tota la taula d'usuaris
             } else {
@@ -92,7 +92,7 @@ public class ProgramaPrincipal {
 /**
  * Mètode auxiliar per escollir el tipus de màquina a mostrar
  */
-    public void escollirTipusMaquina (){
+    public static void escollirTipusMaquina (){
         System.out.println("Indica quin tipus vols mostrar");
         System.out.println("1. Filament; 2. Resina; 3. Làser");
         int opcio = teclat.nextInt();
@@ -101,10 +101,10 @@ public class ProgramaPrincipal {
                 // Cridar a la funció amb el tipus "Filament"
                 break;
             case 2: 
-                // Cridar a la funció amb el tipus "Resina"
+                // Cridar a la funció amb el tipus "ImpresoraResina"
                 break;
             case 3: 
-                // Cridar a la funció amb el tipus "Làser"
+                // Cridar a la funció amb el tipus "ImpresoraLàser"
                 break;
             default:
                 break;
@@ -114,7 +114,7 @@ public class ProgramaPrincipal {
 /**
  * Mètode auxiliar per esocollir el tipus d'usuari a mostrar
  */
-    public void escollirTipusUsuari (){
+    public static void escollirTipusUsuari (){
         System.out.println("Indica quin tipus vols mostrar");
         System.out.println(""); // Indicar els tipus d'usuaris i les opcions
         int opcio = teclat.nextInt();
@@ -131,11 +131,11 @@ public class ProgramaPrincipal {
 /**
  * Mètode per afegir una impresora de filament
  */
-    public void afegirImpresoraFil (){
+    public static void afegirImpresoraFil (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
         System.out.println("Indica el model");
-        String model = teclat.next();
+        String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
         int lab = teclat.nextInt();
         System.out.println("Indica amplada");
@@ -153,29 +153,29 @@ public class ProgramaPrincipal {
 /**
  * Mètode per afegir una impresora de resina
  */    
-    public void afegirImpresoraResina (){
+    public static void afegirImpresoraResina (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
         System.out.println("Indica el model");
-        String model = teclat.next();
+        String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
         int lab = teclat.nextInt();
         System.out.println("Indica la capacitat");
         double capacitat = teclat.nextDouble();
         System.out.println("Indica la resolució");
         double resolucio = teclat.nextDouble();
-        ImpresoraResina nova = new ImpresoraResina(codi, model, lab, false, capacitat, resolucio);
+        ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
         // Cridar a la funció per guardar la impresora a la llista
     }
 
 /**
  * Mètode per afegir una talladora làser
  */
-    public void afegirTalladoraLaser (){
+    public static void afegirTalladoraLaser (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
         System.out.println("Indica el model");
-        String model = teclat.next();
+        String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
         int lab = teclat.nextInt();
         System.out.println("Indica la potència");
@@ -190,22 +190,176 @@ public class ProgramaPrincipal {
 /**
  * Mètode per mostrar el detall d'una màquina a partir del seu codi
  */
-    public void mostrarMaquina (){
+    public static void mostrarMaquina (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
         // Completar funcio: String textDades = dadesMaquina(codi);
         // Cridar a la funció que mostra els detalls del treball en curs...
+        if(dades != null){
+            System.out.println(dades);
+        } else {
+            System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
+        }
     }
 
 /**
  * Mètode per mostrar el detall d'un usuari a partir del seu àlies
  */
-    public void mostrarUsuari (){
+    public static void mostrarUsuari (){
         System.out.println("Indica l'àlies de l'usuari");
-        String alies = teclat.next();
+        String alies = teclat.nextLine();
         // Cridar a la funció per saber les seves dades
         // Cridar a al funció per saber els seus treballs pendents
     }
 
-    public void llegirFitUsuaris()
+/**
+ * Mètode per enviar un treball a una màquina
+ */
+    public static void enviarTreball (){
+
+    }
+
+/**
+ * Mètode per cancel.lar un treball
+ */
+    public static void cancelarTreball (){
+
+    }
+
+/**
+ * Mètode per iniciar el següent treball d'una maquina
+ */
+    public static void iniciarSegTreball (){
+
+    }
+
+/**
+ * Mètode per finalitzar el treball en curs d'una màquina
+ */
+    public static void finalitzarTreball (){
+
+    }
+
+/**
+ * Mètode per mostrarels treballs pendents de tot el taller
+ */
+    public static void mostrarTreballsTaller (){
+
+    }
+
+/**
+ * Mètode per calcular la factura mensual d'un usuari
+ */
+    public static void facturaMensual (){
+
+    }
+
+
+/**
+ * Mètode per mostrar els treballs pendents de tot el taller
+ */
+    public static void recaptacioTaller (){
+
+    }
+
+
+/**
+ * Mètode per mostrar les hores d'ús per cada maquina entre dues dates
+ */
+    public static void horesUsMaquina (){
+
+    }
+
+
+/**
+ * Mètode per calcular l’usuari d’un cert tipus que ha fet servir més hores de màquina
+ */
+    public static void mesHoresUsuari (){
+
+    }
+
+// MAIN
+
+    public static void main(String[] args) {
+        int opcio = 0;
+
+        while(opcio != 17) {
+            mostrarMenu();
+            opcio = escollirOpcio();
+            if(opcio > 17 || opcio == 0){
+                System.out.println("Opció no correcta");
+            } else {
+                switch (opcio) {
+                case 1:
+                    dataIHoraAvui();
+                    break;
+
+                case 2:
+                    mostrarDadesLlista();
+                    break;
+                
+                case 3:
+                    afegirImpresoraFil();
+                    break;
+                
+                case 4:
+                    afegirImpresoraResina();
+                    break;
+                
+                case 5:
+                    afegirTalladoraLaser();
+                    break;
+                
+                case 6:
+                    mostrarMaquina();
+                    break;
+                
+                case 7:
+                    mostrarUsuari();
+                    break;
+                
+                case 8:
+                    enviarTreball();
+                    break;
+                
+                case 9:
+                    cancelarTreball();
+                    break;
+
+                case 10:
+                    iniciarSegTreball();
+                    break;
+                
+                case 11:
+                    finalitzarTreball();
+                    break;
+
+                case 12:
+                    mostrarTreballsTaller();
+                    break;
+
+                case 13:
+                    facturaMensual();
+                    break;
+
+                case 14:
+                    recaptacioTaller();
+                    break;
+
+                case 15:
+                    horesUsMaquina();
+                    break;
+
+                case 16:
+                    mesHoresUsuari();
+                    break;
+            
+                default:
+                    break;
+                }  
+            }
+            
+         }
+    }
+
 }

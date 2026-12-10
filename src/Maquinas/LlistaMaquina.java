@@ -54,13 +54,35 @@ public class LlistaMaquina {
  * @param novaMaquina   Instància a afegir a la llista
  */
     public void afegirMaquina (Maquina novaMaquina){
+<<<<<<< HEAD
         if (nElem < mida && novaMaquina != null){
             llistaMaquina[nElem] = novaMaquina ;
+=======
+        if (nElem < mida && novaMaquina != null && !existeixCodi(novaMaquina.getid())){
+            llistaMaquina[nElem] = novaMaquina ; 
+>>>>>>> Luis_G
             nElem ++;
         }
     }
 
 /**
+<<<<<<< HEAD
+=======
+ * 
+ * @param codi Codi identificador de la maquina
+ * @return booleà si existeix el codi o no
+ */
+    public boolean existeixCodi (int codi){
+        for (int i = 0; i < nElem; i++){
+            if(llistaMaquina[i].getid() == codi){
+                return false;
+            }
+        }
+        return true;
+    }
+
+/**
+>>>>>>> Luis_G
  * Mètode per mostrar la informació de tota la llista
  * 
  * @return Cadena de text amb la informació de totes les maquines de la llista
@@ -83,7 +105,11 @@ public class LlistaMaquina {
         String text = "";
         boolean trobat = false;
         for (int i = 0; i < nElem; i++){
+<<<<<<< HEAD
             if (llistaMaquina[i].getClass().getSimpleName().equals(tipus)){
+=======
+            if (llistaMaquina[i] instanceof tipus){
+>>>>>>> Luis_G
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
             }
