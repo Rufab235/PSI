@@ -15,8 +15,8 @@ public class FinestraPrincipal extends JFrame {
     private static final long serialVersionUID = 1L;
 
     private JPanel panellFiltres;
-    /**private PanellCuadri panellCuadri;
-    **/private JPanel panellDetalls;
+    private JPanel panellCuadri;
+    private JPanel panellDetalls;
     
 
     public FinestraPrincipal(String titol){
@@ -35,6 +35,7 @@ public class FinestraPrincipal extends JFrame {
         this.setLayout(new BorderLayout(10, 10));
         iniPanellFiltres();
         iniPanellDetalls();
+        iniGraellaMaquines();
     }
 
     public void iniPanellFiltres(){
@@ -68,6 +69,24 @@ public class FinestraPrincipal extends JFrame {
         panellDetalls.setBackground(new Color(245, 245, 245));
 
         this.add(panellDetalls, BorderLayout.WEST);
+    }
+
+    public void iniGraellaMaquines(){
+        /**int nfil = ;
+        int ncol = ;
+        **/
+       panellCuadri = new JPanel();
+
+       panellCuadri.setLayout(new GridLayout(5, 2, 10, 20));
+       panellCuadri.setBackground(new Color(245, 245, 245));
+        for(int i = 0; i < 15; i++){
+            JButton maquina = new JButton("Maquina a añadir " + i);
+            maquina.setFont(new Font("Verdana", Font.BOLD, 14));
+            maquina.setForeground(new Color(35, 55, 75));
+            panellCuadri.add(maquina);
+            
+        }   
+        this.add(panellCuadri, BorderLayout.CENTER);
     }
 
     
