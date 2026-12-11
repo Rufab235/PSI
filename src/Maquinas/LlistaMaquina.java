@@ -12,7 +12,7 @@ public class LlistaMaquina {
 /**
  * Constructor de la classe LListaMaquina
  * 
- * @param mida_taula    Mida màxima de la llista
+ * @param mida_llista[    Mida màxima de la llista
  */
     public LlistaMaquina (int mida_taula){
         if(mida_taula > 0){

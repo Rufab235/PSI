@@ -17,7 +17,7 @@ public class LlistaTreballs implements Serializable {
         nElem = 0;
     }
 
-    public void afegirTreball(Treball t){
+    public void afegirTreball(Treballs t){
         if(nElem < llista.length){
             llista[nElem] = t.copia();
             nElem++;
@@ -29,8 +29,8 @@ public class LlistaTreballs implements Serializable {
         int i = 0;
         Treballs t = null;
         while(!trobat && i<nElem){
-            if(id == taula[i].id){
-                t = taula[i].copia();
+            if(id == llista[i].getCodi()){
+                t = llista[i].copia();
                 trobat = true;
             }
             i++;
@@ -42,24 +42,24 @@ public class LlistaTreballs implements Serializable {
         boolean trobat = false;
         int i = 0;
         while(!trobat && i<nElem){
-            if(id == taula[i].id){
+            if(id == llista[i].id){
                 trobat = true;
             }
             i++;
         }
         if(trobat){
             for(i = i-1; i<nElem-1; i++){
-                taula[i] = taula[i+1];
+                llista[i] = llista[i+1];
             }
             nElem--;
-            taula[nElem] = null;
+            llista[nElem] = null;
         }
     }
 
     public String toString(){
         String string = "";
         for (int i = 0; i<nElem; i++){
-            string += llista[i].toString;
+            string += llista[i].toString();
         }
         return string;
     }
@@ -138,7 +138,7 @@ public class LlistaTreballs implements Serializable {
             Treballs treball;
             while(true){
                 treball = (Treballs) entrada.readObject();
-                afegirTreballs(treball);
+                afegirTreball(treball);
             }
 
         } catch (EOFException e) {

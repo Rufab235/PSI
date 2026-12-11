@@ -75,7 +75,7 @@ public class ProgramaPrincipal {
                     escollirTipusUsuari();
                 }
             } else if (opcioformat == 1 && opcio == 1){
-                // cridar a la funció per mostrar tota la taula de màquines
+                // cridar a la funció per mostrar tota la llista de màquines
             } else if (opcioformat == 1 && opcio == 2){
                 // cridar a la funció per mostrar tota la taula d'usuaris
             } else {
