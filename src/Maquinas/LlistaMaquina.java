@@ -69,12 +69,13 @@ public class LlistaMaquina {
  * @return booleà si existeix el codi o no
  */
     public boolean existeixCodi (int codi){
+        boolean existeix = false:
         for (int i = 0; i < nElem; i++){
             if(llistaMaquina[i].getid() == codi){
-                return false;
+                return true;
             }
         }
-        return true;
+        return existeix;
     }
 
 /**
@@ -108,11 +109,11 @@ public class LlistaMaquina {
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
             }
-            else if(tipus.equals("TalladoraLaser")&&llistaMaquina[i] instanceof TalladoraLaser)
+            else if(tipus.equals("TalladoraLaser")&&llistaMaquina[i] instanceof TalladoraLaser){
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
-        }
-        
+            }
+        }   
         if (trobat){
             return text;
         } else {

@@ -48,7 +48,7 @@ public class LlistaTreballs implements Serializable {
             i++;
         }
         if(trobat){
-            for(i = i-1; i<nElem; i++){
+            for(i = i-1; i<nElem-1; i++){
                 taula[i] = taula[i+1];
             }
             nElem--;
