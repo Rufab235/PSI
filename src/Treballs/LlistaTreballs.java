@@ -48,7 +48,7 @@ public class LlistaTreballs implements Serializable {
             i++;
         }
         if(trobat){
-            for(i = i-1; i<nElem; i++){
+            for(i = i-1; i<nElem-1; i++){
                 llista[i] = llista[i+1];
             }
             nElem--;
@@ -138,7 +138,7 @@ public class LlistaTreballs implements Serializable {
             Treballs treball;
             while(true){
                 treball = (Treballs) entrada.readObject();
-                afegirTreballs(treball);
+                afegirTreball(treball);
             }
 
         } catch (EOFException e) {

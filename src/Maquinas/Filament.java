@@ -44,7 +44,7 @@ public class Filament extends Maquina {
     public double calcularCost(double hores, double material){
         double cost = 0;
         if(hores>0 && hores <= MAX_HORA){
-            cost = hores*PREU_HORA + hores*PREU_FIL; 
+            cost = hores*PREU_HORA + material*PREU_FIL; 
         }
         return cost;
     }

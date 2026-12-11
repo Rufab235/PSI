@@ -156,6 +156,18 @@ public class Treballs implements Serializable {
         dataFi = data;
     }
 
+    public Treballs copia(){
+        Treballs t;
+        try{
+            t = new Treballs(codi, codiMaquina, aliesUsuari, material, dataSollicitud, durada, quantitatMaterial);
+        }
+        catch(TreballNoValidException e){
+            t = null;
+        }
+        return t;
+        
+    }
+
     /**
      * Retorna les dades del treball.
      * @return informació del treball
