@@ -77,7 +77,7 @@ public class FinestraPrincipal extends JFrame {
 
        panellCuadri.setLayout(new GridLayout(5, 2, 10, 20));
        panellCuadri.setBackground(new Color(245, 245, 245));
-        for(int i = 0; i < 15; i++){
+        for(int i = 0; i < 30; i++){
             JButton maquina = new JButton("Maquina a añadir " + i);
             maquina.setFont(new Font("Verdana", Font.BOLD, 14));
             maquina.setForeground(new Color(35, 55, 75));
@@ -90,7 +90,8 @@ public class FinestraPrincipal extends JFrame {
     
 
     public static void main (String [] args){
+        
         FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
-    
+        
     }
 }
