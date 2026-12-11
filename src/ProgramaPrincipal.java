@@ -220,9 +220,12 @@ public class ProgramaPrincipal {
        String alies = teclat.nextLine();
        if(cercar(alies) != null){
             demanarInfoUsuari();
-       } else {
+       } 
+       if(/**No maxim treballs */ && )
+    }
 
-       }
+    public static void treballCorrecte (){
+        
     }
 
 /**
@@ -249,6 +252,7 @@ public class ProgramaPrincipal {
                 String textEst = "Estudiant;" + alies + ";" + nom + ";" + correu + ";" + ensenyament + ";" + any;
                 Estudiant nouEst = liniaUsuaris(textEst);
                 // Funció per afegir la instància a la llista
+                
                 break;
 
             case 2: 
@@ -259,6 +263,7 @@ public class ProgramaPrincipal {
                 String textInv = "Investigador;" + alies + ";" + nom + ";" + correu + ";" + departament + ";" + codiProjecte;
                 Investigadors nouInv = lineaUsuaris(textInv);
                 //// Funció per afegir la instància a la llista
+                break;
             
             case 3: 
                 System.out.println("Indica el cif");
@@ -287,7 +292,7 @@ public class ProgramaPrincipal {
  * Mètode per iniciar el següent treball d'una maquina
  */
     public static void iniciarSegTreball (){
-
+        
     }
 
 /**
@@ -308,7 +313,7 @@ public class ProgramaPrincipal {
  * Mètode per calcular la factura mensual d'un usuari
  */
     public static void facturaMensual (){
-
+        
     }
 
 

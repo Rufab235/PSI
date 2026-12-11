@@ -5,6 +5,8 @@ import java.io.ObjectInputStream;
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
@@ -61,6 +63,67 @@ public class LlistaTreballs implements Serializable {
         }
         return string;
     }
+
+ /**
+  * Mètode que retorna la factura mensual d'un usuari
+  * @param alies alies de l'usuari
+  * @param mes mes per fer la comprobació
+  * @return factura mensual d'un usuari
+  */   
+    public double facturaMensual(String alies, int mes){
+        double cost = 0;
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
+                cost += llista[i].costTreball();
+
+            }
+        }
+        return cost;
+    }
+
+/**
+ * Mètode que retorna el numero de treballs fets en un mes
+ * @param alies alies de l'usuari
+ * @param mes mes per fer la comprobació
+ * @return num de treballs en un mes per un alies
+ */    
+    public int numTreballsUnMes(String alies, int mes){
+        int num = 0;
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
+                num ++; 
+            }
+        }
+        return num;
+    }
+
+/**
+ * Mètode que retorna el codi de cada treball i el seu import
+ * @param alies alies de l'usuari
+ * @param mes mes per fer la comprobació
+ * @return String amb el codi de cada treball i el seu import
+ */    
+    public String importTreball(String alies, int mes){
+        String text = "";
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
+                text += "\nTreball:" + llista[i].getCodi() + "Import: " + llista[i].costTreball(); 
+            }
+        }
+        return text;
+    }
+
+    public double costTreball(){
+        if(this.getMaterial().equals("Filament")){
+            //Calcular coste filament
+        } else if(this.getMaterial().equals("Resina"){
+            //Calcular coste resina
+        } else {
+            //Calcular coste láser
+        }
+    }
+
+    
 
 /**
  * Mètode per llegir els treballs d'un fitxer Serialitzable

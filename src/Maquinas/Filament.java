@@ -1,6 +1,7 @@
 package Maquinas;
 
-
+import Treballs.*;
+import Usuaris.*; 
 
 public class Filament extends Maquina {
     private double amplada;     //mm
@@ -46,6 +47,12 @@ public class Filament extends Maquina {
             cost = hores*PREU_HORA + hores*PREU_FIL; 
         }
         return cost;
+    }
+
+    public boolean superaLimits(double durada, double material, double diametre2){
+        if(material > volumMax() || diametre2 > getDiamFil() || durada > MAX_HORA){
+            return false;
+        } else return true;
     }
 
 

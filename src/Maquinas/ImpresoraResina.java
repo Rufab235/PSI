@@ -35,4 +35,10 @@ public class ImpresoraResina extends Maquina {
             return (hores * PREU) + (quantMaterial * PREUPERML);
         }
     }
+
+    public boolean superaLimits(double durada, double material){
+        if(material > capacitat || durada > MAXHORES){
+            return false;
+        } else return true;
+    }
 }

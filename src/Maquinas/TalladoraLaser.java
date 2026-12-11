@@ -43,5 +43,11 @@ public class TalladoraLaser extends Maquina{
         }
         return cost;
     }
+
+    public boolean superaLimits(double durada, double material){
+        if(material > amplada*profunditat || durada > MAX_HORA){
+            return false;
+        } else return true;
+    }
      
 }
