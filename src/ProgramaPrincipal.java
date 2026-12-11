@@ -209,14 +209,71 @@ public class ProgramaPrincipal {
         System.out.println("Indica l'àlies de l'usuari");
         String alies = teclat.nextLine();
         // Cridar a la funció per saber les seves dades
-        // Cridar a al funció per saber els seus treballs pendents
+        // Cridar a la funció per saber els seus treballs pendents
     }
 
 /**
  * Mètode per enviar un treball a una màquina
  */
     public static void enviarTreball (){
+       System.out.println("Indica l'àlies de l'usuari");
+       String alies = teclat.nextLine();
+       if(cercar(alies) != null){
+            demanarInfoUsuari();
+       } else {
 
+       }
+    }
+
+/**
+ * Mètode auxiliar per demanar la informació d'un usuari
+ */
+    public static void demanarInfoUsuari (){
+        System.out.println("Indica el seu alies");
+        String alies = teclat.nextLine();
+        System.out.println("Indica el seu nom");
+        String nom = teclat.nextLine();
+        System.out.println("Indica el seu correu");
+        String correu = teclat.nextLine();
+        System.out.println("Indica una opcio: 1. Estudiant; 2. Investigador; 3. Empresa Externa");
+        int opcio = teclat.nextInt();
+        if(opcio <= 0 || opcio > 3){
+            System.out.println("Opcio no vàlida");
+        } else {
+            switch (opcio) {
+            case 1:
+                System.out.println("Indica l'ensenyament");
+                String ensenyament = teclat.nextLine();
+                System.out.println("Indica l'any d'inici");
+                int any = teclat.nextInt();
+                String textEst = "Estudiant;" + alies + ";" + nom + ";" + correu + ";" + ensenyament + ";" + any;
+                Estudiant nouEst = liniaUsuaris(textEst);
+                // Funció per afegir la instància a la llista
+                break;
+
+            case 2: 
+                System.out.println("Indica el departament");
+                String departament = teclat.nextLine();
+                System.out.println("Indica el codi del projecte");
+                String codiProjecte = teclat.nextLine();
+                String textInv = "Investigador;" + alies + ";" + nom + ";" + correu + ";" + departament + ";" + codiProjecte;
+                Investigadors nouInv = lineaUsuaris(textInv);
+                //// Funció per afegir la instància a la llista
+            
+            case 3: 
+                System.out.println("Indica el cif");
+                String cif = teclat.nextLine();
+                System.out.println("Indica la persona de contacte");
+                String personaContacte = teclat.nextLine();
+                String textEmpresa = "EmpresaExterna;" + alies + ";" + nom + ";" + correu + ";" + cif + ";" + personaContacte;
+                Investigadors novaEmpresa = lineaUsuaris(textEmpresa);
+                //// Funció per afegir la instància a la llista
+        
+            default:
+                break;
+            }
+        }
+        
     }
     
 /**

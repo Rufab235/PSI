@@ -1,5 +1,8 @@
 package Maquinas;
 
+import Treballs.*;
+import Usuaris.*; 
+
 public class LlistaMaquina {
     private int mida;
     private Maquina llistaMaquina [];
@@ -97,11 +100,7 @@ public class LlistaMaquina {
         String text = "";
         boolean trobat = false;
         for (int i = 0; i < nElem; i++){
-<<<<<<< HEAD
             if (tipus.equals("Filament")&&llistaMaquina[i] instanceof Filament){
-=======
-            if (llistaMaquina[i].getClass().getSimpleName().equals(tipus)){
->>>>>>> cb07c4a29c4b0af9736fc95ad052277c501be72d
                 text += llistaMaquina[i].toString() + "\n";
                 trobat = true;
             }

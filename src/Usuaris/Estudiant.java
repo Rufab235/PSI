@@ -4,6 +4,7 @@ public class Estudiant extends Usuari{
    
     private String ensenyament;
     private int anyInici;
+    private static final int MAXTREBALLS = 2;
 
      public Estudiant(String alies, String nom, String correu, String ensenyament, int anyInici) {
         super(alies, nom, correu);
@@ -40,7 +41,7 @@ public class Estudiant extends Usuari{
      */
     @Override
     public int getMaxPendents() {
-        return 2;
+        return MAXTREBALLS;
     }
 
     /**

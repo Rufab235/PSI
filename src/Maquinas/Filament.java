@@ -1,5 +1,7 @@
 package Maquinas;
 
+
+
 public class Filament extends Maquina {
     private double amplada;     //mm
     private double profunditat; //mm

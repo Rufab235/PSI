@@ -23,8 +23,6 @@ public class FinestraPrincipal extends JFrame {
         super(titol);
         inicialitzarFinestra();
         this.setVisible(true);
-        
-
     }
 
     public void inicialitzarFinestra(){
