@@ -68,6 +68,7 @@ public class ProgramaPrincipal {
             System.out.println("Indica si es vol mostrar tots o un tipus");
             System.out.println("1. Tots; 2. Un tipus");
             int opcioformat = teclat.nextInt();
+            String text = "";
             if (opcioformat == 2){
                 if (opcio == 1){
                     escollirTipusMaquina();
@@ -75,9 +76,11 @@ public class ProgramaPrincipal {
                     escollirTipusUsuari();
                 }
             } else if (opcioformat == 1 && opcio == 1){
-                // cridar a la funció per mostrar tota la taula de màquines
+                text = mostrarTaulaCompleta();
+                System.out.println(text);
             } else if (opcioformat == 1 && opcio == 2){
                 // cridar a la funció per mostrar tota la taula d'usuaris
+                System.out.println(text);
             } else {
                 System.out.println("Indica una opció vàlida");
             }
@@ -96,19 +99,26 @@ public class ProgramaPrincipal {
         System.out.println("Indica quin tipus vols mostrar");
         System.out.println("1. Filament; 2. Resina; 3. Làser");
         int opcio = teclat.nextInt();
-        switch (opcio) {
+        String text = "";
+        if(opcio <= 0 || opcio > 3){
+            System.out.println("Opcio incorrecte");
+        } else {
+            switch (opcio) {
             case 1:
-                // Cridar a la funció amb el tipus "Filament"
+                text = mostrarTaulaTipus("Filament");
                 break;
             case 2: 
-                // Cridar a la funció amb el tipus "ImpresoraResina"
+                text = mostrarTaulaTipus("ImpresoraResina");
                 break;
             case 3: 
-                // Cridar a la funció amb el tipus "ImpresoraLàser"
+                text = mostrarTaulaTipus("TalladoraLaser");
                 break;
             default:
                 break;
         }
+        System.out.println(text);
+        }
+        
     }
 
 /**
@@ -146,7 +156,7 @@ public class ProgramaPrincipal {
         double alçada = teclat.nextDouble();
         System.out.println("Indica el diàmetre");
         double diametre = teclat.nextDouble();
-        // Cridar al constructor de la impresora de filament
+        Filament nova = new Filament(lab, model, codi, false, amplada, prof, alçada, diametre);
         // Cridar a la funció per guardar la impresora a la llista
     }
 
@@ -183,7 +193,8 @@ public class ProgramaPrincipal {
         System.out.println("Indica amplada");
         double amplada = teclat.nextDouble();
         System.out.println("Indica la profunditat");
-        // Cridar al constructor de Talladora Làser 
+        double prof = teclat.nextDouble();
+        TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
         // Cridar a la funció per guardar la impresora a la llista
     }
 
@@ -193,10 +204,10 @@ public class ProgramaPrincipal {
     public static void mostrarMaquina (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        // Completar funcio: String textDades = dadesMaquina(codi);
-        // Cridar a la funció que mostra els detalls del treball en curs...
-        if(dades != null){
-            System.out.println(dades);
+        String textDades = dadesMaquina(codi);
+        if(textDades != null){
+            // Cridar a la funció que mostra els detalls del treball en curs...
+            System.out.println(textDades);
         } else {
             System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
         }
