@@ -17,6 +17,11 @@ public class Filament extends Maquina {
         this.altura = altura;
         this.diamFil = diamFil;                
     }
+
+    public double volumMax(){
+        return amplada*profunditat*altura;
+    } 
+
     public double getAmplada() {
         return amplada;
     }
