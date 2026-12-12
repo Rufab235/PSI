@@ -192,7 +192,7 @@ a
      * Mètode que compta quants usuaris hi ha al fitxer.
      * @param nom_fit nom del fitxer d'usuaris
      */
-    public int comptarUsuaris(String nom_fit) throws IOException {
+    public static int comptarUsuaris(String nom_fit) throws IOException {
 
         BufferedReader entrada = null;
         int num_usuaris = 0;

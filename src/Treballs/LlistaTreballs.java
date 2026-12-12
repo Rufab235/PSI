@@ -211,7 +211,7 @@ public class LlistaTreballs implements Serializable {
      * 
      * @param nom_fit nom del fitxer de treballs
      */
-    public int comptarTreballs(String nom_fit) throws IOException, ClassNotFoundException {
+    public static int comptarTreballs(String nom_fit) throws IOException, ClassNotFoundException {
 
         ObjectInputStream entrada = null;
         int num_treballs = 0;
@@ -234,6 +234,19 @@ public class LlistaTreballs implements Serializable {
         }
 
         return num_treballs;
+    }
+
+    /**
+     * Funcio per saber quants treballs pendents té una maquina
+     * @param codi
+     * @return
+     */
+    public int treballsPendentsMaquina(int codiM){
+        int comp = 0;
+        for(int i = 0; i<nElem; i++){
+            if(llista[i].getCodiMaquina() == codiM) comp++;
+        }
+        return comp;
     }
 
     
