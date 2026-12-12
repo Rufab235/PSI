@@ -382,7 +382,7 @@ public class ProgramaPrincipal {
         System.out.println("Introdueix l'any:");
         int any = teclat.nextInt();
         if(cercar(alies) != null){
-
+            //Calcular la factura
         } else {
             System.out.println("No s'ha trobat a l'usuari");
         }
