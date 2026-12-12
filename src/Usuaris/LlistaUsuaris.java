@@ -1,6 +1,10 @@
 package Usuaris;
 import java.io.*;
 
+import Maquinas.Filament;
+import Maquinas.ImpresoraResina;
+import Maquinas.TalladoraLaser;
+
 public class LlistaUsuaris {
     private Usuari[] usuaris;
     private int numUsuaris;
@@ -15,7 +19,7 @@ public class LlistaUsuaris {
         usuaris = new Usuari[capacitat];
         numUsuaris = 0;
     }
-
+a
     /**
      * Busca la posició on és l'usuari amb el mateix àlies. 
      * 
@@ -29,6 +33,50 @@ public class LlistaUsuaris {
         }
         return i;
     }
+
+    /**
+     * Retorna tota la taula d'usuaris
+     * 
+     * @return
+     */
+    public String mostrarTaulaCompletaUsuaris (){
+        String text = "";
+        for(int i = 0; i < numUsuaris; i++){
+            text += usuaris[i].toString() + "\n";
+        }
+        return text;
+    }
+
+/**
+ * Mètode per mostrar la informació de les maquines d'un tipus
+ * 
+ * @param tipus     Tipus d'usuari que es vol mostrar
+ * @return Cadena de text amb la informació del tipus d'usuari que es passa per paràmetre
+ */
+    public String mostrarTaulaTipusUsuari (String tipus){
+        String text = "";
+        boolean trobat = false;
+        for (int i = 0; i < numUsuaris; i++){
+            if (tipus.equals("Estudiant")&&usuaris[i] instanceof Estudiant){
+                text += usuaris[i].toString() + "\n";
+                trobat = true;
+            }
+            else if(tipus.equals("Investigador")&&usuaris[i] instanceof Investigadors){
+                text += usuaris[i].toString() + "\n";
+                trobat = true;
+            }
+            else if(tipus.equals("EmpresaExterna")&&usuaris[i] instanceof EmpresaExterna){
+                text += usuaris[i].toString() + "\n";
+                trobat = true;
+            }
+        }   
+        if (trobat){
+            return text;
+        } else {
+            return "No s'ha trobat cap usuari el tipus indicat";
+        }
+    }
+
 
     /**
      * Cerca un usuari per àlies.

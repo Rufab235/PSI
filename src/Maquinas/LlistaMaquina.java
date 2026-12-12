@@ -78,12 +78,24 @@ public class LlistaMaquina {
         return existeix;
     }
 
+    public boolean maquinaDisponible(int codi){
+        boolean disponible = true;
+        for(int i = 0; i < nElem; i++){
+            if(llistaMaquina[i].getid() == codi){
+                if(llistaMaquina[i].getUsant() == true){
+                    disponible = false;
+                }
+            }
+        }
+        return disponible;
+    }
+
 /**
  * Mètode per mostrar la informació de tota la llista
  * 
  * @return Cadena de text amb la informació de totes les maquines de la llista
  */    
-    public String mostrarTaulaCompleta (){
+    public String mostrarTaulaCompletaMaquines (){
         String text = "";
         for(int i = 0; i < nElem; i++){
             text += llistaMaquina[i].toString() + "\n";
@@ -97,7 +109,7 @@ public class LlistaMaquina {
  * @param tipus     Tipus de maquina que es vol mostrar
  * @return Cadena de text amb la informació del tipus de màquina que es passa per paràmetre
  */
-    public String mostrarTaulaTipus (String tipus){
+    public String mostrarTaulaTipusMaquina (String tipus){
         String text = "";
         boolean trobat = false;
         for (int i = 0; i < nElem; i++){

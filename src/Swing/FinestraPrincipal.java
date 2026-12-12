@@ -90,6 +90,7 @@ public class FinestraPrincipal extends JFrame {
     
 
     public static void main (String [] args){
+        // Carregar dades
         
         FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
         
