@@ -1,6 +1,4 @@
-import java.io.EOFException;
-import java.io.IOException;
-
+import java.io.*;
 import Maquinas.*;
 import Treballs.*;
 import Usuaris.*;
@@ -8,21 +6,39 @@ import Usuaris.*;
 package Tractament_fitxers;
 
 public class TractamentFitxers {
-    LlistaUsuaris llista_u;
-    LlistaMaquina llista_m;
-    LlistaTreballs llista_t;
+    private LlistaUsuaris llistaU;
+    private LlistaMaquina llistaM;
+    private LlistaTreballs llistaT;
+    final static int MAX = 50;
+    
 
-    public TractamentFitxers(String doc_u, int num_lin_u, String doc_m, int num_lin_m,
-         String doc_t, int num_lin_t) throws EOFException, ClassNotFoundException, IOException{
-        llista_u = new LlistaUsuaris(num_lin_u);
-        llista_m = new LlistaMaquina(num_lin_m);
-        llista_t = new LlistaTreballs(num_lin_t);
-        llista_u.llegirUsuaris(doc_u, num_lin_u);
-        llista_m.llegirMaquines(doc_m, num_lin_m);
-        llista_t.llegirTreballs(doc_t, num_lin_t);
+    public TractamentFitxers(String docU, int numLinU, String docM, int numLinM,
+         String docT, int numLinT) throws EOFException, ClassNotFoundException, IOException{
+        llistaU = new LlistaUsuaris(MAX);
+        llistaM = new LlistaMaquina(MAX);
+        llistaT = new LlistaTreballs(MAX);
+        llistaU.llegirUsuaris(docU, numLinU);
+        llistaM.llegirMaquines(docM, numLinM);
+        llistaT.llegirTreballs(docT, numLinT);
         
-        
+    }
 
+    public LlistaUsuaris getLlistaU() {
+        return llistaU;
+    }
+
+    public LlistaMaquina getLlistaM() {
+        return llistaM;
+    }
+
+    public LlistaTreballs getLlistaT() {
+        return llistaT;
+    }
+
+    public void guardarDocuments(String docU, String docM, String docT) throws IOException{
+        llistaU.escriureUsuaris(docU);
+        llistaM.escriureMaquines(docM);
+        llistaT.escriureTreballs(docT);
     }
 
 }

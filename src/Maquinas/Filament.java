@@ -1,7 +1,5 @@
 package Maquinas;
 
-import Treballs.*;
-import Usuaris.*; 
 
 public class Filament extends Maquina {
     private double amplada;     //mm
