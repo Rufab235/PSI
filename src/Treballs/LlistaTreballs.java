@@ -123,44 +123,57 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
-    
+    /** Mètode per llegir el fitxer de treballs
+     * 
+     * @param nom_fit nom del fitxer
+     * @param numtreballs número de lineas a llegir
+     */
+    public void llegirTreballs(String nom_fit, int num_treballs) throws EOFException, ClassNotFoundException, IOException {
 
-/**
- * Mètode per llegir els treballs d'un fitxer Serialitzable
- */
-    public void llegirTreballs() {
-        
-        ObjectInputStream entrada;
+        ObjectInputStream entrada = null;
 
         try {
-            entrada = new ObjectInputStream(new FileInputStream("treballs.dat"));
+            entrada = new ObjectInputStream(new FileInputStream(nom_fit));
 
-            Treballs treball;
-            while(true){
-                treball = (Treballs) entrada.readObject();
+            for (int i = 0; i < num_lin; i++) {
+                Treballs treball = (Treballs) entrada.readObject();
                 afegirTreball(treball);
             }
 
-        } catch (EOFException e) {
-
-            System.out.println("S'han llegit tots els treballs.");
-
-        } catch (IOException e) {
-
-            System.out.println("Error en llegir el fitxer de treballs.");
-
-        } catch (ClassNotFoundException e) {
-
-            System.out.println("No s'ha trobat la classe Treball.");
         } finally {
-           try {
-            if(entrada != null){
-                 entrada.close();
+            if (entrada != null) {
+                entrada.close();
             }
-           } catch (IOException e) {
-             System.out.println("Error en obrir el fitxer de treballs.");
-           }
         }
+    }
+
+    /** Mètode per llegir el nº de treballs al fitxer serialitzat
+     * 
+     * @param nom_fit nom del fitxer de treballs
+     */
+    public int comptarTreballs(String nom_fit) throws IOException, ClassNotFoundException {
+
+        ObjectInputStream entrada = null;
+        int num_treballs = 0;
+
+        try {
+            entrada = new ObjectInputStream(new FileInputStream(nom_fit));
+
+            while (true) {
+                entrada.readObject();
+                num_treballs++;
+            }
+
+        } catch (EOFException e) {
+            // Hem arribat al final del fitxer.
+
+        } finally {
+            if (entrada != null) {
+                entrada.close();
+            }
+        }
+
+        return num_treballs;
     }
 
     

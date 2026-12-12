@@ -2,14 +2,34 @@ import java.util.Scanner;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.io.*;
+import java.sql.Date;
 
 import Maquinas.*;
 import Usuaris.*;
 import Treballs.*;
+import Treballs.LlistaTreballs;
+
 
 public class ProgramaPrincipal {  
 
     static Scanner teclat = new Scanner(System.in);
+    static LlistaUsuaris llistaUsuaris;
+    static LlistaTreballs llistaTreballs;
+
+    public static void carregarDades(){
+        llistaUsuaris = new LListaUsuaris();
+        llistaTreballs = new LlistaTreballs();
+        int numTreballs, nLineasUsuaris;
+
+        try {
+        nLineasUsuaris = llistaUsuaris.comptarUsuaris("usuaris.txt");
+        llistaUsuaris.llegirUsuaris("usuaris.txt", nLineasUsuaris);
+        numTreballs = llistaTreballs.comptarTreballs("treballs.dat");
+        llistaTreballs.llegirTreballs("treballs.dat", numTreballs);
+        } catch (EOFException | ClassNotFoundException | IOException e) {
+        e.printStackTrace();
+    }
+    }
 /**
  * Mètode per mostrar el menu d'opcions 
  */
@@ -219,7 +239,10 @@ public class ProgramaPrincipal {
     public static void mostrarUsuari (){
         System.out.println("Indica l'àlies de l'usuari");
         String alies = teclat.nextLine();
-        // Cridar a la funció per saber les seves dades
+        Usuari usuari = cercar(alies);
+        if(usuari != null){
+            System.out.println(usuari.toString());
+        }
         // Cridar a la funció per saber els seus treballs pendents
     }
 
@@ -235,9 +258,6 @@ public class ProgramaPrincipal {
        if(/**No maxim treballs */ && )
     }
 
-    public static void treballCorrecte (){
-        
-    }
 
 /**
  * Mètode auxiliar per demanar la informació d'un usuari
@@ -324,7 +344,8 @@ public class ProgramaPrincipal {
  * Mètode per calcular la factura mensual d'un usuari
  */
     public static void facturaMensual (){
-        
+        System.out.println("Indica el mes a consultar");
+        Date data = 
     }
 
 

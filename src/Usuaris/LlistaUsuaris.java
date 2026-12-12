@@ -140,6 +140,33 @@ public class LlistaUsuaris {
         }
     }
 
+    /**
+     * Mètode que compta quants usuaris hi ha al fitxer.
+     * @param nom_fit nom del fitxer d'usuaris
+     */
+    public int comptarUsuaris(String nom_fit) throws IOException {
+
+        BufferedReader entrada = null;
+        int num_usuaris = 0;
+
+        try {
+            entrada = new BufferedReader(new FileReader(nom_fit));
+
+            entrada.readLine(); // Saltem la primera línia (format)
+
+            while (entrada.readLine() != null) {
+                num_usuaris++;
+            }
+
+        } finally {
+            if (entrada != null) {
+                entrada.close();
+            }
+        }
+
+        return num_usuaris;
+    }
+
     public void escriureUsuaris(String nom_fit) throws FileNotFoundException, IOException{
         BufferedWriter sortida = null;
         String linea = "";

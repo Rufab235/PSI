@@ -69,7 +69,7 @@ public class LlistaMaquina {
  * @return booleà si existeix el codi o no
  */
     public boolean existeixCodi (int codi){
-        boolean existeix = false:
+        boolean existeix = false;
         for (int i = 0; i < nElem; i++){
             if(llistaMaquina[i].getid() == codi){
                 return true;
