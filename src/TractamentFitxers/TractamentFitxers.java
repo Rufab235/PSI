@@ -16,12 +16,13 @@ public class TractamentFitxers {
     final static int MAX = 50;
     
 
-    public TractamentFitxers(String docU, String docM, String docT) throws EOFException, IOException{
+    public TractamentFitxers(String docU, String docM, String docT) throws EOFException, IOException,
+    ClassNotFoundException{
         llistaU = new LlistaUsuaris(MAX);
         llistaM = new LlistaMaquina(MAX);
         llistaT = new LlistaTreballs(MAX);
         llistaU.llegirUsuaris(docU, LlistaUsuaris.comptarUsuaris(docU));
-        llistaM.llegirMaquines(docM, LlistaMaquina.comptarMaquines(docM));
+        llistaM.llegirMaquines(docM);
         llistaT.llegirTreballs(docT, LlistaTreballs.comptarTreballs(docT));
         
     }
@@ -37,12 +38,12 @@ public class TractamentFitxers {
     public LlistaTreballs getLlistaT() {
         return llistaT;
     }
-
+/** 
     public void guardarDocuments(String docU, String docM, String docT) throws IOException{
         llistaU.escriureUsuaris(docU);
         llistaM.escriureMaquines(docM);
         llistaT.escriureTreballs(docT);
     }
-
+*/
 }
 

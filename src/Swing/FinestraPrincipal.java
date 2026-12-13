@@ -37,7 +37,6 @@ public class FinestraPrincipal extends JFrame {
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().setBackground(new Color(245, 245, 245));
         this.setLayout(new BorderLayout(10, 10));
-        iniPanellFiltres();
         iniPanellDetalls();
         iniLlegenda();
     }
@@ -87,8 +86,9 @@ public class FinestraPrincipal extends JFrame {
 
         this.add(panellDetalls, BorderLayout.WEST);
     }
-    panellCuadri.removeAll();
+    
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
+        panellCuadri.removeAll();
         for(int i = 0; i<numMaquines; i++){
             maquines[i].setText("Codi Maquina: " + llistaM.getMaquina(i).getid()+
                                         "\n Num. treballs pendents: "+ llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid()));
@@ -131,13 +131,17 @@ public class FinestraPrincipal extends JFrame {
         TractamentFitxers info;
         try{ 
             info = new TractamentFitxers("usuaris_exemple.txt"
-                                                        , "maquines_exemple.txt", "treballs_exemple.txt");
+                                                        , "maquines_impressio.txt", "treballs_exemple.txt");
+            f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
             f.iniGraellaMaquines(info.getLlistaM(), info.getLlistaT());
             f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
-        }catch(IOException E){
+        }catch(IOException e){
             System.out.println("Error en tractar els fitxers");
             return;
+        }catch(ClassNotFoundException e){
+            System.out.println("Error de classe");
         }
+
         
 
     }
