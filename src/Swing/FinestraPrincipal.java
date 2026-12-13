@@ -20,7 +20,7 @@ public class FinestraPrincipal extends JFrame {
 
     private PanellFiltres panellFiltres; 
     private JPanel panellCuadri;
-    private JPanel panellDetalls;
+    private PanellDetall panellDetalls;
     private JButton[] maquines;
     private int numMaquines;
     
@@ -72,19 +72,9 @@ public class FinestraPrincipal extends JFrame {
     }
 
     public void iniPanellDetalls(){
-        panellDetalls = new JPanel();
-        JButton detalls = new JButton("Detalls");
-    
-        detalls.setPreferredSize(new Dimension(150, 50));
-        detalls.setFont(new Font("Verdana", Font.BOLD, 18));
-        detalls.setBackground(new Color(173, 205, 230));
-        detalls.setForeground(new Color(35, 55, 75));       //35, 55, 75
-
-        panellDetalls.setLayout(new FlowLayout());
-        panellDetalls.add(detalls);
-        panellDetalls.setBackground(new Color(245, 245, 245));
-
+        panellDetalls = new PanellDetall();
         this.add(panellDetalls, BorderLayout.WEST);
+
     }
     
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
@@ -114,6 +104,8 @@ public class FinestraPrincipal extends JFrame {
         for(int i = 0; i < numMaquines; i++){
             JButton maquina = new JButton("Codi Maquina: " + llistaM.getMaquina(i).getid()+
                                         "\n Num. treballs pendents: "+ llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid()));
+            Maquina m = llistaM.getMaquina(i);
+            maquina.addActionListener(e -> panellDetalls.mostrarMaquina(m, llistaT));
             maquines[i] = maquina;    
             maquina.setFont(new Font("Verdana", Font.BOLD, 14));
             panellCuadri.add(maquina);

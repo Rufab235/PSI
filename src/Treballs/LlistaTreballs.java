@@ -92,7 +92,6 @@ public class LlistaTreballs implements Serializable {
         return string;
     }
 
-<<<<<<< HEAD
  /**
   * Mètode que retorna la factura mensual d'un usuari
   * @param alies alies de l'usuari
@@ -114,8 +113,6 @@ public class LlistaTreballs implements Serializable {
         return factura;
     }
 
-=======
->>>>>>> aab0ddd1c0edf9a042504ee3fff3d57b4da32622
 /**
  * Mètode per mostrar la taula completa de LlistaTreballs
  * @return cadena de text amb la informació
@@ -297,7 +294,8 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
-    /** Mètode per llegir el nº de treballs al fitxer serialitzat
+    /**
+     * Mètode per llegir el nº de treballs al fitxer serialitzat
      * 
      * @param nom_fit nom del fitxer de treballs
      */
@@ -338,7 +336,72 @@ public class LlistaTreballs implements Serializable {
         }
         return comp;
     }
+    /**
+     * Busca el treball en curs d'una màquina.
+     *
+     * @param codiMaquina codi de la màquina
+     * @return el treball en curs, o null si la màquina està lliure
+     */
+    public Treballs treballEnCurs(int codiMaquina){
+        Treballs t = null;
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getCodiMaquina() == codiMaquina && llista[i].getEstat() == EstatTreball.EN_CURS){
+                t = llista[i];
+            }
+        }
+        return t;
+    }
+    /**
+     * Retorna els treballs pendents d'una màquina, ordenats per data de sol·licitud
+     *
+     * @param codiMaquina codi de la màquina
+     * @return nova llista amb els treballs pendents de la màquina
+     */
+    public LlistaTreballs pendentsMaquina(int codiMaquina){
+        LlistaTreballs llistaPendents = new LlistaTreballs(nElem);
+        for(int i = 0; i < nElem; i++){
+            if (llista[i].getCodiMaquina() == codiMaquina && llista[i].getEstat() == EstatTreball.PENDENT){
+                llistaPendents.afegirTreball(llista[i]);
+            }
+        }
+        llistaPendents.ordenarPerData();
+        return llistaPendents;
+    }
+    /**
+     * Ordena la llista per data de sol·licitud, del més antic al més recent.
+     */
+    private void ordenarPerData(){
+        for(int i = 0; i < nElem - 1; i++){
+            int min = i;
+            for(int j = i + 1; j < nElem; j++){
+                if(llista[j].getDataSollicitud().isBefore(llista[min].getDataSollicitud())){
+                    min = j;
+                }
+            }
+            Treballs aux = llista[i];
+            llista[i] = llista[min];
+            llista[min] = aux;
+        }
+    }
 
+    /**
+     * Retorna el nombre de treballs de la llista.
+     *
+     * @return nombre d'elements
+     */
+    public int getNelem(){
+        return nElem;
+    }
+
+    /**
+     * Retorna el treball d'una posició.
+     *
+     * @param i posició
+     * @return treball de la posició i
+     */
+    public Treballs getTreball(int i){
+        return llista[i];
+    }
     
 }
 
