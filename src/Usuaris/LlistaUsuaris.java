@@ -80,8 +80,6 @@ public class LlistaUsuaris {
         return usuaris[i];
     }
     /**
-<<<<<<< HEAD
-=======
     * Retorna una nova llista només amb els usuaris d'un tipus.
     *
     * @param tipus nom de la classe a filtrar (per exemple "Estudiant")
@@ -97,7 +95,6 @@ public class LlistaUsuaris {
         return filtrada;
     }
     /**
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
      * Funcio que rep una linia y transforma amb els parametres en classe Usuari
      * @param linia
      * @return
@@ -158,7 +155,6 @@ public class LlistaUsuaris {
         }
     }
 
-<<<<<<< HEAD
     /**
      * Mètode que compta quants usuaris hi ha al fitxer.
      * @param nom_fit nom del fitxer d'usuaris
@@ -186,8 +182,6 @@ public class LlistaUsuaris {
         return num_usuaris;
     }
 
-=======
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
     public void escriureUsuaris(String nom_fit) throws FileNotFoundException, IOException{
         BufferedWriter sortida = null;
         String linea = "";

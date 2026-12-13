@@ -3,7 +3,6 @@ package Swing;
 import javax.imageio.plugins.jpeg.JPEGHuffmanTable;
 import javax.swing.*;
 import java.awt.*;
-<<<<<<< HEAD
 import java.io.IOException;
 import java.security.Principal;
 import java.util.concurrent.Flow;
@@ -12,12 +11,6 @@ import java.awt.event.ActionEvent;
 
 import Maquinas.*;
 import TractamentFitxers.TractamentFitxers;
-=======
-import java.security.Principal;
-import java.util.concurrent.Flow;
-
-import Maquinas.*;
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
 import Usuaris.*;
 import Treballs.*;
 
@@ -25,17 +18,11 @@ import Treballs.*;
 public class FinestraPrincipal extends JFrame {
     private static final long serialVersionUID = 1L;
 
-<<<<<<< HEAD
     private PanellFiltres panellFiltres; 
     private JPanel panellCuadri;
     private JPanel panellDetalls;
     private JButton[] maquines;
     private int numMaquines;
-=======
-    private JPanel panellFiltres;
-    private JPanel panellCuadri;
-    private JPanel panellDetalls;
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
     
 
     public FinestraPrincipal(String titol){
@@ -52,7 +39,6 @@ public class FinestraPrincipal extends JFrame {
         this.setLayout(new BorderLayout(10, 10));
         iniPanellFiltres();
         iniPanellDetalls();
-<<<<<<< HEAD
         iniLlegenda();
     }
 
@@ -84,26 +70,6 @@ public class FinestraPrincipal extends JFrame {
         this.add(panellFiltres, BorderLayout.NORTH);
         this.revalidate();
         this.repaint();
-=======
-        iniGraellaMaquines();
-    }
-
-    public void iniPanellFiltres(){
-        panellFiltres = new JPanel();
-        JButton filtres = new JButton("Filtres");
-
-        filtres.setPreferredSize(new Dimension(150, 50));
-        filtres.setFont(new Font("Verdana", Font.BOLD, 18));
-        filtres.setBackground(new Color(173, 205, 230));
-        filtres.setForeground(new Color(35, 55, 75));
-        
-        panellFiltres.setLayout(new FlowLayout());
-        panellFiltres.add(filtres);
-        panellFiltres.setBackground(new Color(245, 245, 245));
-        this.setLayout(new BorderLayout(10, 10));
-        this.add(panellFiltres, BorderLayout.NORTH);
-        
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
     }
 
     public void iniPanellDetalls(){
@@ -113,11 +79,7 @@ public class FinestraPrincipal extends JFrame {
         detalls.setPreferredSize(new Dimension(150, 50));
         detalls.setFont(new Font("Verdana", Font.BOLD, 18));
         detalls.setBackground(new Color(173, 205, 230));
-<<<<<<< HEAD
         detalls.setForeground(new Color(35, 55, 75));       //35, 55, 75
-=======
-        detalls.setForeground(new Color(35, 55, 75));
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
 
         panellDetalls.setLayout(new FlowLayout());
         panellDetalls.add(detalls);
@@ -125,7 +87,6 @@ public class FinestraPrincipal extends JFrame {
 
         this.add(panellDetalls, BorderLayout.WEST);
     }
-<<<<<<< HEAD
     panellCuadri.removeAll();
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
         for(int i = 0; i<numMaquines; i++){
@@ -159,31 +120,12 @@ public class FinestraPrincipal extends JFrame {
             
         }   
         refrescCuadricula(llistaM, llistaT);
-=======
-
-    public void iniGraellaMaquines(){
-        /**int nfil = ;
-        int ncol = ;
-        **/
-       panellCuadri = new JPanel();
-
-       panellCuadri.setLayout(new GridLayout(5, 2, 10, 20));
-       panellCuadri.setBackground(new Color(245, 245, 245));
-        for(int i = 0; i < 15; i++){
-            JButton maquina = new JButton("Maquina a añadir " + i);
-            maquina.setFont(new Font("Verdana", Font.BOLD, 14));
-            maquina.setForeground(new Color(35, 55, 75));
-            panellCuadri.add(maquina);
-            
-        }   
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
         this.add(panellCuadri, BorderLayout.CENTER);
     }
 
     
 
     public static void main (String [] args){
-<<<<<<< HEAD
         
         FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
         TractamentFitxers info;
@@ -198,9 +140,5 @@ public class FinestraPrincipal extends JFrame {
         }
         
 
-=======
-        FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
-    
->>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
     }
 }
