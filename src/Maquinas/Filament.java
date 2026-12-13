@@ -10,6 +10,17 @@ public class Filament extends Maquina {
     private static final double PREU_FIL = 0.05;
     private static final int MAX_HORA = 24;
 
+/**
+ * Constructor de la classe Filament
+ * @param laboratori num de laboratori
+ * @param model model de la maquina
+ * @param id codi identificador de la maquina
+ * @param usant booleà que indica si s'està utilitzant o no la maquina
+ * @param amplada amplada de la maquina
+ * @param profunditat profunditat de la maquina
+ * @param altura altura de la maquina
+ * @param diamFil diàmetre de la maquina
+ */    
     public Filament(int laboratori, String model, int id, boolean usant, double amplada, 
                     double profunditat, double altura, double diamFil){
         super(id, model, laboratori, usant);
@@ -19,26 +30,50 @@ public class Filament extends Maquina {
         this.diamFil = diamFil;                
     }
 
+/**
+ * Getter del volum max
+ * @return volum max 
+ */    
     public double volumMax(){
         return amplada*profunditat*altura;
     } 
 
+/**
+ * Getter de l'amplada
+ * @return amplada
+ */    
     public double getAmplada() {
         return amplada;
     }
 
+/**
+ * Getter de la profunditat
+ * @return profunditat
+ */    
     public double getProfunditat() {
         return profunditat;
     }
 
+/**
+ * Getter de l'altura
+ * @return altura
+ */    
     public double getAltura() {
         return altura;
     }
 
+/**
+ * Getter del diàmetre
+ * @return diametre filament
+ */    
     public double getDiamFil() {
         return diamFil;
     }
 
+/**(non-Javadoc)
+ * Mètode per calcular el cost d'un treball
+ * @see Maquinas.Maquina#calcularCost(double, double)
+ */    
     public double calcularCost(double hores, double material){
         double cost = 0;
         if(hores>0 && hores <= MAX_HORA){
@@ -47,6 +82,13 @@ public class Filament extends Maquina {
         return cost;
     }
 
+/**
+ * Mètode per veure si un treball supera el límit
+ * @param durada durada del treball en hores
+ * @param material material a utilitzar
+ * @param diametre2 diametre del treball
+ * @return un booleà que indica si supera el límit o no
+ */    
     public boolean superaLimits(double durada, double material, double diametre2){
         if(material > volumMax() || diametre2 > getDiamFil() || durada > MAX_HORA){
             return false;

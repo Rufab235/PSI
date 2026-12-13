@@ -215,6 +215,12 @@ public class LlistaUsuaris {
         return num_usuaris;
     }
 
+/**
+ * Mètode per escriure els usuaris al fitxer
+ * @param nom_fit nom del fitxer
+ * @throws FileNotFoundException
+ * @throws IOException
+ */    
     public void escriureUsuaris(String nom_fit) throws FileNotFoundException, IOException{
         BufferedWriter sortida = null;
         String linea = "";

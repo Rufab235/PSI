@@ -78,6 +78,11 @@ public class LlistaMaquina {
         return existeix;
     }
 
+/**
+ * Mètode que indica si una maquina es troba disponible o no
+ * @param codi codi identificador de la maquina
+ * @return un booleà que indica si es troba disponible o no
+ */    
     public boolean maquinaDisponible(int codi){
         boolean disponible = true;
         for(int i = 0; i < nElem; i++){

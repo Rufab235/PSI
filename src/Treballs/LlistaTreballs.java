@@ -14,11 +14,19 @@ public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
     private int nElem;
 
+/**
+ * Constructor de la classe LlistaTreballs
+ * @param mida mida de la llista
+ */    
     public LlistaTreballs(int mida){
         llista = new Treballs[mida];
         nElem = 0;
     }
 
+/**
+ * Mètode per afegir un treball
+ * @param t Instància de treball a afegir
+ */    
     public void afegirTreball(Treballs t){
         if(nElem < llista.length){
             llista[nElem] = t.copia();
@@ -26,6 +34,11 @@ public class LlistaTreballs implements Serializable {
         }
     }
     
+/**
+ * Mètode per obtenir un treball
+ * @param id codi identificador del treball
+ * @return Instància trobada o null si no s'ha trobat
+ */    
     public Treballs obtenirTreball(int id){
         boolean trobat = false;
         int i = 0;
@@ -40,7 +53,12 @@ public class LlistaTreballs implements Serializable {
         return t;
     }
 
-    public boolean eliminarTeball(int id){
+/**
+ * Mètode per eliminar un treball de la llista
+ * @param id codi identificador del treball
+ * @return Un booleà indicant si s'ha eliminat o no
+ */    
+    public boolean eliminarTreball(int id){
         boolean trobat = false;
         int i = 0;
         while(!trobat && i<nElem){
@@ -59,6 +77,10 @@ public class LlistaTreballs implements Serializable {
         return trobat;
     }
 
+/**
+ * Mètode toString
+ * @see java.lang.Object#toString()
+ */    
     public String toString(){
         String string = "";
         for (int i = 0; i<nElem; i++){
@@ -67,6 +89,10 @@ public class LlistaTreballs implements Serializable {
         return string;
     }
 
+/**
+ * Mètode per mostrar la taula completa de LlistaTreballs
+ * @return cadena de text amb la informació
+ */    
     public String mostrarTaulaCompletaTreballs (){
         String text = "";
         for(int i = 0; i < nElem; i++){
@@ -75,16 +101,25 @@ public class LlistaTreballs implements Serializable {
         return text;
     }
 
-    public String treballsPendentsUsuari (String nom){
+/**
+ * Mètode que retorna els treballs pendents d'un usuari
+ * @param alies alies de l'usuari
+ * @return cadena de text amb els treballs pendents
+ */  
+    public String treballsPendentsUsuari (String alies){
         String text = "";
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getAliesUsuari().equals(nom) && llista[i].getEstat() == EstatTreball.PENDENT){
+            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getEstat() == EstatTreball.PENDENT){
                 text+= "\n" + llista[i].toString();
             }
         }
         return text;
     }
 
+/**
+ * Mètode per iniciar un treball que estaba pendent
+ * @param id codi identificador del treball
+ */    
     public void iniciarTreball(int id){
         for(int i = 0; i < nElem; i++){
             if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.PENDENT){
@@ -98,6 +133,10 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
+/**
+ * Mètode per finalitzar un treball en curs
+ * @param id codi identificador del treball
+ */    
     public void finalitzarTreball(int id){
         for(int i = 0; i < nElem; i++){
             if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.EN_CURS){
@@ -110,6 +149,10 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
+/**
+ * Mètode per mostrar els treballs pendents agrupats per tipus de màquina
+ * @return cadena de text amb els treballs pendents per tipus de màquina
+ */    
     public String treballsPendents(){
         String treballsFil = "\n Maquina de filament: \n";
         String treballsResina = "\n Maquina de resina: \n";
@@ -134,6 +177,13 @@ public class LlistaTreballs implements Serializable {
         return text;
     }
 
+/**
+ * Mètode per calcular la factura mensual d'un usuari
+ * @param alies alies de l'usuari
+ * @param mes mes que es vol consultar
+ * @param any any que es vol consultar
+ * @return total de la factura mensual
+ */    
     public String facturaMensualUsuari(String alies, int mes, int any){
         double total = 0;
         String text = "";
@@ -147,6 +197,12 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
+/**
+ * Mètode per mostrar les hores d'us entre dues dates de cada màquina
+ * @param data1 primera data
+ * @param data2 segona data
+ * @return cadena de text amb les hores d'us de cada màquina
+ */    
     public String horesUsEntreDuesDates(LocalDateTime data1, LocalDateTime data2){
         String text = "";
         double hores = 0;
@@ -172,6 +228,13 @@ public class LlistaTreballs implements Serializable {
         return text;
     }
 
+/**
+ * Mètode auxiliar per comprobar si ja s'ha consultat una maquina
+ * @param codi codi identificador de la màquina
+ * @param maquines taula amb les maquines consultades
+ * @param nMaquines número de màquines consultades
+ * @return un booleà indicant si s'ha consultat o no una maquina
+ */    
     public boolean maquinaConsultada(int codi, int[] maquines, int nMaquines){
         for(int i = 0; i < nMaquines; i++){
             if(maquines[i] == codi){
