@@ -292,11 +292,8 @@ public class ProgramaPrincipal {
        if(usuaris.cercar(alies) == null){ 
             demanarInfoUsuari();
        } 
-       if(/**No maxim treballs */ && )
-    }
-
-    public static void treballCorrecte (){
-        
+       if(/**No maxim treballs */ &&)
+        // Acabar funcion
     }
 
 /**
@@ -372,8 +369,8 @@ public class ProgramaPrincipal {
     public static void iniciarSegTreball (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        if(maquines.maquinaDisponible(codi)){ // Añadir lista maquinas
-            treballs.iniciarTreball(codi); // Añadir lista treballs
+        if(maquines.maquinaDisponible(codi)){ 
+            treballs.iniciarSeguentTreballPendent(maquines.obtenirMaquina(codi));
             System.out.println("S'ha iniciat correctament");
         } else {
             System.out.println("No s'ha trobat el codi de la maquina o no es troba disponible");
@@ -386,8 +383,8 @@ public class ProgramaPrincipal {
     public static void finalitzarTreball (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        if(!maquines.maquinaDisponible(codi)){ // Añadir lista maquinas
-            treballs.finalitzarTreball(codi); // Añadir lista treballs
+        if(!maquines.maquinaDisponible(codi)){ 
+            treballs.finalitzarTreball(maquines.obtenirMaquina(codi));
             System.out.println("S'ha finalitzar correctament");
         } else {
             System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
@@ -398,7 +395,7 @@ public class ProgramaPrincipal {
  * Mètode per mostrar els treballs pendents de tot el taller
  */
     public static void mostrarTreballsTaller (){
-        System.out.println(treballs.treballsPendents()); // Añadir lista treballs
+        System.out.println(treballs.treballsPendents()); 
     }
 
 /**
@@ -412,7 +409,7 @@ public class ProgramaPrincipal {
         System.out.println("Introdueix l'any:");
         int any = teclat.nextInt();
         if(usuaris.cercar(alies) != null){
-            //Calcular la factura
+            System.out.println(treballs.facturaMensual(alies, mes, any, maquines, usuaris));
         } else {
             System.out.println("No s'ha trobat a l'usuari");
         }
@@ -420,9 +417,24 @@ public class ProgramaPrincipal {
 
 
 /**
- * Mètode per mostrar els treballs pendents de tot el taller
+ * Mètode per mostrar la recaptacio del taller entre dues dates
  */
     public static void recaptacioTaller (){
+        System.out.println("Indica la data mes antiga");
+        System.out.println("Indica el dia");
+        int dia1 = teclat.nextInt();
+        System.out.println("Indica el mes");
+        int mes1 = teclat.nextInt();
+        System.out.println("Indica l'any");
+        int any1 = teclat.nextInt();
+        System.out.println("Indica la data posterior");
+        System.out.println("Indica el dia");
+        int dia2 = teclat.nextInt();
+        System.out.println("Indica el mes");
+        int mes2 = teclat.nextInt();
+        System.out.println("Indica l'any");
+        int any2 = teclat.nextInt();
+        // Acabar funcion
 
     }
 
@@ -456,7 +468,7 @@ public class ProgramaPrincipal {
  * Mètode per calcular l’usuari d’un cert tipus que ha fet servir més hores de màquina
  */
     public static void mesHoresUsuari (){
-
+        // Acabar funcion
     }
 
 // MAIN
