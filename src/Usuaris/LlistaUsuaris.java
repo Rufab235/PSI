@@ -263,7 +263,22 @@ public class LlistaUsuaris {
         }
         
         
-    }    
+    }
+    
+/**
+ * Mostra per consola tots els usuaris d'una llista.
+ *
+ * @param llista llista d'usuaris a mostrar
+ */
+    public static void mostrarUsuaris(LlistaUsuaris llista){
+    if (llista.getNumUsuaris() == 0){
+        System.out.println("No hi ha usuaris per mostrar");
+    } else {
+        for (int i = 0; i < llista.getNumUsuaris(); i++){
+            System.out.println(llista.getUsuari(i));
+        }
+    }
+    }
     
 }
 

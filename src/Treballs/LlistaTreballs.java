@@ -357,15 +357,16 @@ public class LlistaTreballs implements Serializable {
      * @param codiMaquina codi de la màquina
      * @return nova llista amb els treballs pendents de la màquina
      */
-    public LlistaTreballs pendentsMaquina(int codiMaquina){
+    public String pendentsMaquina(int codiMaquina){
+        String text = "";
         LlistaTreballs llistaPendents = new LlistaTreballs(nElem);
         for(int i = 0; i < nElem; i++){
-            if (llista[i].getCodiMaquina() == codiMaquina && llista[i].getEstat() == EstatTreball.PENDENT){
+            if (llista[i].getCodiMaquina() == codiMaquina && (llista[i].getEstat() == EstatTreball.PENDENT || llista[i].getEstat() == EstatTreball.EN_CURS)){
                 llistaPendents.afegirTreball(llista[i]);
             }
         }
         llistaPendents.ordenarPerData();
-        return llistaPendents;
+        return llistaPendents.toString();
     }
     /**
      * Ordena la llista per data de sol·licitud, del més antic al més recent.

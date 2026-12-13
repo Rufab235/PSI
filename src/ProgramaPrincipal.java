@@ -189,20 +189,6 @@ public class ProgramaPrincipal {
         }
         }
     }
-    /**
- * Mostra per consola tots els usuaris d'una llista.
- *
- * @param llista llista d'usuaris a mostrar
- */
-    public static void mostrarUsuaris(LlistaUsuaris llista){
-    if (llista.getNumUsuaris() == 0){
-        System.out.println("No hi ha usuaris per mostrar");
-    } else {
-        for (int i = 0; i < llista.getNumUsuaris(); i++){
-            System.out.println(llista.getUsuari(i));
-        }
-    }
-    }
 
 /**
  * Mètode per afegir una impresora de filament
@@ -275,7 +261,7 @@ public class ProgramaPrincipal {
         int codi = teclat.nextInt();
         String textDades = maquines.dadesMaquina(codi);
         if(textDades != null){
-            //Indicar trabajo en curso y pendientes por orden y el tiempo de espera
+            System.out.println(treballs.pendentsMaquina(codi));
             System.out.println(textDades);
         } else {
             System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
@@ -303,7 +289,7 @@ public class ProgramaPrincipal {
     public static void enviarTreball (){
        System.out.println("Indica l'àlies de l'usuari");
        String alies = teclat.nextLine();
-       if(usuaris.cercar(alies) != null){ 
+       if(usuaris.cercar(alies) == null){ 
             demanarInfoUsuari();
        } 
        if(/**No maxim treballs */ && )
