@@ -202,26 +202,6 @@ public class LlistaTreballs implements Serializable {
     }
 
 /**
- * Mètode per calcular la factura mensual d'un usuari
- * @param alies alies de l'usuari
- * @param mes mes que es vol consultar
- * @param any any que es vol consultar
- * @return total de la factura mensual
- */    
-    public String facturaMensualUsuari(String alies, int mes, int any){
-        double total = 0;
-        String text = "";
-        for(int i = 0; i < nElem; i++){
-            if(llista[i].getAliesUsuari().equals(alies)){
-                LocalDateTime data = llista[i].getDataFi();
-                if(data != null && data.getMonthValue() == mes && data.getYear() == any){
-                    total +=  // Falta acabar esta funcion
-                }
-            }
-        }
-    }
-
-/**
  * Mètode per mostrar les hores d'us entre dues dates de cada màquina
  * @param data1 primera data
  * @param data2 segona data
