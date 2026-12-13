@@ -1,0 +1,15 @@
+Filament;1001;Prusa i3 MK3S+;1;true;250.0;210.0;210.0;1.75
+Filament;1002;Creality Ender 3 V2;1;false;220.0;220.0;250.0;1.75
+Filament;1003;Bambu Lab P1S;2;true;256.0;256.0;256.0;1.75
+Filament;1004;Ultimaker S3;2;false;230.0;190.0;200.0;2.85
+Filament;1005;Anycubic Kobra 2;3;false;220.0;220.0;250.0;1.75
+ImpresoraResina;2001;Elegoo Mars 4;3;true;0.07;18.0
+ImpresoraResina;2002;Anycubic Photon Mono X;3;false;0.19;50.0
+ImpresoraResina;2003;Formlabs Form 3;4;true;0.15;25.0
+ImpresoraResina;2004;Elegoo Saturn 2;4;false;0.075;28.5
+ImpresoraResina;2005;Phrozen Sonic Mini 8K;2;false;0.06;22.0
+TalladoraLaser;3001;xTool P2;4;true;55.0;600.0;308.0
+TalladoraLaser;3002;OMTech K40;1;false;40.0;300.0;200.0
+TalladoraLaser;3003;Glowforge Pro;2;false;45.0;495.0;279.0
+TalladoraLaser;3004;LaserPecker 4;3;true;10.0;160.0;120.0
+TalladoraLaser;3005;Trotec Speedy 100;4;false;60.0;610.0;305.0

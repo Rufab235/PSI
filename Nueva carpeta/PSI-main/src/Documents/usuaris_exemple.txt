@@ -1,0 +1,36 @@
+Tipus;Alies;Nom;Correu;Fill1;Fill2
+Estudiant;anna_serra;Anna Serra Pujol;anna.serra@example.com;Enginyeria Informàtica;2022
+Estudiant;marc_vidal;Marc Vidal Costa;marc.vidal@example.com;Biologia;2021
+Estudiant;laia_roca;Laia Roca Ferrer;laia.roca@example.com;Matemàtiques;2023
+Estudiant;pol_marti;Pol Martí Soler;pol.marti@example.com;Enginyeria Industrial;2020
+Estudiant;aina_camps;Aina Camps Puig;aina.camps@example.com;Física;2024
+Estudiant;nil_ferrer;Nil Ferrer Rius;nil.ferrer@example.com;Dret;2022
+Estudiant;clara_pujol;Clara Pujol Vila;clara.pujol@example.com;Psicologia;2021
+Estudiant;jan_grau;Jan Grau Mas;jan.grau@example.com;Química;2023
+Estudiant;berta_roig;Berta Roig Solé;berta.roig@example.com;Comunicació Audiovisual;2020
+Estudiant;oriol_costa;Oriol Costa Prat;oriol.costa@example.com;Enginyeria Biomèdica;2024
+Estudiant;irene_sala;Irene Sala Font;irene.sala@example.com;Economia;2022
+Estudiant;adria_moya;Adrià Moya Bosch;adria.moya@example.com;Arquitectura;2021
+Estudiant;emma_nadal;Emma Nadal Roca;emma.nadal@example.com;Ciències Ambientals;2023
+Estudiant;guim_torras;Guim Torras Riera;guim.torras@example.com;Filosofia;2020
+Estudiant;marina_bosch;Marina Bosch Esteve;marina.bosch@example.com;Infermeria;2024
+Investigadors;joan_ribas;Joan Ribas Soler;joan.ribas@example.com;Departament de Física;PRJ-2025-014
+Investigadors;merce_casals;Mercè Casals Puig;merce.casals@example.com;Departament de Biologia;BIO-2024-008
+Investigadors;david_mas;David Mas Ferrer;david.mas@example.com;Departament d'Enginyeria Informàtica;INF-2025-021
+Investigadors;elena_prat;Elena Prat Vidal;elena.prat@example.com;Departament de Química;QUI-2023-006
+Investigadors;sergi_font;Sergi Font Roca;sergi.font@example.com;Departament de Matemàtiques;MAT-2024-011
+Investigadors;nuria_puig;Núria Puig Serra;nuria.puig@example.com;Departament de Medicina;MED-2025-003
+Investigadors;albert_roig;Albert Roig Camps;albert.roig@example.com;Departament d'Economia;ECO-2023-019
+Investigadors;gemma_vila;Gemma Vila Costa;gemma.vila@example.com;Departament de Ciències Ambientals;AMB-2024-015
+Investigadors;miquel_soler;Miquel Soler Grau;miquel.soler@example.com;Departament d'Història;HIS-2022-007
+Investigadors;paula_esteve;Paula Esteve Martí;paula.esteve@example.com;Departament de Psicologia;PSI-2025-009
+EmpresaExterna;empresa_nova;Núria Casas;contacte@tecnologianova.example;B12345678;Núria Casas
+EmpresaExterna;bioverd;Pere Solà;info@bioverd.example;B87654321;Pere Solà
+EmpresaExterna;dataxarxa;Marta Rius;projectes@dataxarxa.example;B23456789;Marta Rius
+EmpresaExterna;enginyeria_delta;Oriol Prat;contacte@deltaenginyeria.example;B34567890;Oriol Prat
+EmpresaExterna;salut_integral;Clàudia Ferrer;info@salutintegral.example;B45678901;Clàudia Ferrer
+EmpresaExterna;ecoindustria;Jordi Pons;projectes@ecoindustria.example;B56789012;Jordi Pons
+EmpresaExterna;mobilitat_futura;Laia Soler;contacte@mobilitatfutura.example;B67890123;Laia Soler
+EmpresaExterna;consulting_terra;Arnau Vidal;info@consultingterra.example;B78901234;Arnau Vidal
+EmpresaExterna;robotica_avancada;Sílvia Mas;projectes@roboticaavancada.example;B89012345;Sílvia Mas
+EmpresaExterna;serveis_digitals;Roger Puig;contacte@serveisdigitals.example;B90123456;Roger Puig
