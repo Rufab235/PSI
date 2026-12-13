@@ -7,7 +7,7 @@ import java.sql.Date;
 import Maquinas.*;
 import Usuaris.*;
 import Treballs.*;
-import Tractament_fitxers.*;
+import TractamentFitxers.*;
 
 
 

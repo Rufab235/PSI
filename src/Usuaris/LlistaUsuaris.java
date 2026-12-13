@@ -19,7 +19,7 @@ public class LlistaUsuaris {
         usuaris = new Usuari[capacitat];
         numUsuaris = 0;
     }
-a
+
     /**
      * Busca la posició on és l'usuari amb el mateix àlies. 
      * 
