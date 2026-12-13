@@ -7,26 +7,48 @@ import java.sql.Date;
 import Maquinas.*;
 import Usuaris.*;
 import Treballs.*;
+import TractamentFitxers.*;
+
+
 
 public class ProgramaPrincipal {  
 
     static Scanner teclat = new Scanner(System.in);
-    static LlistaUsuaris llistaUsuaris;
-    static LlistaTreballs llistaTreballs;
+    private static TractamentFitxers fitxers;
+    private static LlistaUsuaris usuaris;
+    private static LlistaMaquina maquines;
+    private static LlistaTreballs treballs;
 
-    public static void carregarDades(){
-        llistaUsuaris = new LListaUsuaris();
-        llistaTreballs = new LlistaTreballs();
-        int numTreballs, nLineasUsuaris;
-
+/**
+*  Mètode per carregar les dades dels fitxers
+*/    
+    public static void carregarDades(){ 
         try {
-        nLineasUsuaris = llistaUsuaris.comptarUsuaris("usuaris.txt");
-        llistaUsuaris.llegirUsuaris("usuaris.txt", nLineasUsuaris);
-        numTreballs = llistaTreballs.comptarTreballs("treballs.dat");
-        llistaTreballs.llegirTreballs("treballs.dat", numTreballs);
-        } catch (EOFException | ClassNotFoundException | IOException e) {
-        e.printStackTrace();
+            fitxers = new TractamentFitxers("usuaris_exemple.txt", "maquines_impressio.txt", "treballs.txt");
+            usuaris = fitxers.getLlistaU();
+            maquines = fitxers.getLlistaM();
+            treballs = fitxers.getLlistaT();
+        } catch (Exception e){
+            System.out.println("Error en carregar les dades: " + e.getMessage());
+        }
     }
+
+/**
+ * Mètode per guardades les dades als fitxers 
+*/    
+    public static void guardarDades(){
+        System.out.println("Vols guardar les dades modificades?");
+        System.out.println("1. SI; 2. NO");
+        int opcio = teclat.nextInt();
+        teclat.nextLine();
+        if(opcio == 1){
+            try{
+                fitxers.guardarDocuments("usuaris_exemple.txt", "maquines_exemple.txt", "treballs_exemple.txt");
+                System.out.println("Dades guardades correctament");
+            } catch (IOException e){
+                System.out.println("Error en guardar les dades: " + e.getMessage());
+            }
+        }
     }
 /**
  * Mètode per mostrar el menu d'opcions 
@@ -59,6 +81,7 @@ public class ProgramaPrincipal {
  */
     public static int escollirOpcio (){
         int opcio = teclat.nextInt();
+        teclat.nextLine();
 
         return opcio;
     }
@@ -81,12 +104,12 @@ public class ProgramaPrincipal {
         System.out.println("Indica de quina llista es vol mostrar la informació");
         System.out.println("1. Maquines; 2. Usuaris; 3. Treballs");
         int opcio = teclat.nextInt();
+        String text = "";
 
         if (opcio == 1 || opcio == 2){
             System.out.println("Indica si es vol mostrar tots o un tipus");
             System.out.println("1. Tots; 2. Un tipus");
             int opcioformat = teclat.nextInt();
-            String text = "";
             if (opcioformat == 2){
                 if (opcio == 1){
                     escollirTipusMaquina();
@@ -94,17 +117,17 @@ public class ProgramaPrincipal {
                     escollirTipusUsuari();
                 }
             } else if (opcioformat == 1 && opcio == 1){
-                text = mostrarTaulaCompleta();
+                text = maquines.mostrarTaulaCompletaMaquines(); 
                 System.out.println(text);
             } else if (opcioformat == 1 && opcio == 2){
-                // cridar a la funció per mostrar tota la taula d'usuaris
+                text = usuaris.mostrarTaulaCompletaUsuaris(); 
                 System.out.println(text);
             } else {
                 System.out.println("Indica una opció vàlida");
             }
             
         } else if (opcio == 3) {
-            // Cridar a la funcio per mostrar la llista de treballs
+            text = treballs.mostrarTaulaCompletaTreballs(); 
         } else {
             System.out.println("Indica una opció vàlida");
         }
@@ -123,13 +146,13 @@ public class ProgramaPrincipal {
         } else {
             switch (opcio) {
             case 1:
-                text = mostrarTaulaTipus("Filament");
+                text = maquines.mostrarTaulaTipusMaquina("Filament"); 
                 break;
             case 2: 
-                text = mostrarTaulaTipus("ImpresoraResina");
+                text = maquines.mostrarTaulaTipusMaquina("ImpresoraResina"); 
                 break;
             case 3: 
-                text = mostrarTaulaTipus("TalladoraLaser");
+                text = maquines.mostrarTaulaTipusMaquina("TalladoraLaser"); 
                 break;
             default:
                 break;
@@ -144,21 +167,26 @@ public class ProgramaPrincipal {
  */
     public static void escollirTipusUsuari (){
         System.out.println("Indica quin tipus vols mostrar");
-        System.out.println(""); // Indicar els tipus d'usuaris i les opcions
+        System.out.println("1. Estudiant; 2. Investigador; 3. Empresa Externa"); 
         int opcio = teclat.nextInt();
-        switch (opcio) {    // Completar el switch 
+        String text = "";
+        if(opcio <= 0 || opcio > 3){
+            System.out.println("Opcio incorrecte");
+        } else {
+            switch (opcio) {     
             case 1:
-                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("Estudiant"));
+                text = usuaris.mostrarTaulaTipusUsuari("Estudiant");
                 break;
-            case 2:
-                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("Investigadors"));
+            case 2: 
+                text = usuaris.mostrarTaulaTipusUsuari("Investigador");
                 break;
-        case 3:
-                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("EmpresaExterna")); 
+            case 3: 
+                text = usuaris.mostrarTaulaTipusUsuari("EmpresaExterna");
                 break;
         default:
                 System.out.println("Indica una opció vàlida");
             break;
+        }
         }
     }
     /**
@@ -182,6 +210,7 @@ public class ProgramaPrincipal {
     public static void afegirImpresoraFil (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
+        teclat.nextLine();
         System.out.println("Indica el model");
         String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
@@ -195,7 +224,7 @@ public class ProgramaPrincipal {
         System.out.println("Indica el diàmetre");
         double diametre = teclat.nextDouble();
         Filament nova = new Filament(lab, model, codi, false, amplada, prof, alçada, diametre);
-        // Cridar a la funció per guardar la impresora a la llista
+        maquines.afegirMaquina(nova);
     }
 
 /**
@@ -204,6 +233,7 @@ public class ProgramaPrincipal {
     public static void afegirImpresoraResina (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
+        teclat.nextLine();
         System.out.println("Indica el model");
         String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
@@ -213,7 +243,7 @@ public class ProgramaPrincipal {
         System.out.println("Indica la resolució");
         double resolucio = teclat.nextDouble();
         ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
-        // Cridar a la funció per guardar la impresora a la llista
+        maquines.afegirMaquina(nova);
     }
 
 /**
@@ -222,6 +252,7 @@ public class ProgramaPrincipal {
     public static void afegirTalladoraLaser (){
         System.out.println("Indica el codi que l'identifica");
         int codi = teclat.nextInt();
+        teclat.nextLine();
         System.out.println("Indica el model");
         String model = teclat.nextLine();
         System.out.println("Indica el laboratori on es troba");
@@ -233,7 +264,7 @@ public class ProgramaPrincipal {
         System.out.println("Indica la profunditat");
         double prof = teclat.nextDouble();
         TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
-        // Cridar a la funció per guardar la impresora a la llista
+        maquines.afegirMaquina(nova);
     }
 
 /**
@@ -242,9 +273,9 @@ public class ProgramaPrincipal {
     public static void mostrarMaquina (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        String textDades = dadesMaquina(codi);
+        String textDades = maquines.dadesMaquina(codi);
         if(textDades != null){
-            // Cridar a la funció que mostra els detalls del treball en curs...
+            //Indicar trabajo en curso y pendientes por orden y el tiempo de espera
             System.out.println(textDades);
         } else {
             System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
@@ -257,11 +288,13 @@ public class ProgramaPrincipal {
     public static void mostrarUsuari (){
         System.out.println("Indica l'àlies de l'usuari");
         String alies = teclat.nextLine();
-        Usuari usuari = cercar(alies);
+        String treballsPendents;
+        treballsPendents = treballs.treballsPendentsUsuari(alies); 
+        Usuari usuari = usuaris.cercar(alies);
         if(usuari != null){
             System.out.println(usuari.toString());
+            System.out.println(treballsPendents);
         }
-        // Cridar a la funció per saber els seus treballs pendents
     }
 
 /**
@@ -270,7 +303,7 @@ public class ProgramaPrincipal {
     public static void enviarTreball (){
        System.out.println("Indica l'àlies de l'usuari");
        String alies = teclat.nextLine();
-       if(cercar(alies) != null){
+       if(usuaris.cercar(alies) != null){ 
             demanarInfoUsuari();
        } 
        if(/**No maxim treballs */ && )
@@ -292,6 +325,7 @@ public class ProgramaPrincipal {
         String correu = teclat.nextLine();
         System.out.println("Indica una opcio: 1. Estudiant; 2. Investigador; 3. Empresa Externa");
         int opcio = teclat.nextInt();
+        teclat.nextLine();
         if(opcio <= 0 || opcio > 3){
             System.out.println("Opcio no vàlida");
         } else {
@@ -302,8 +336,8 @@ public class ProgramaPrincipal {
                 System.out.println("Indica l'any d'inici");
                 int any = teclat.nextInt();
                 String textEst = "Estudiant;" + alies + ";" + nom + ";" + correu + ";" + ensenyament + ";" + any;
-                Estudiant nouEst = liniaUsuaris(textEst);
-                // Funció per afegir la instància a la llista
+                Estudiant nouEst = (Estudiant) usuaris.liniaUsuaris(textEst);
+                usuaris.afegir(nouEst);
                 
                 break;
 
@@ -313,8 +347,8 @@ public class ProgramaPrincipal {
                 System.out.println("Indica el codi del projecte");
                 String codiProjecte = teclat.nextLine();
                 String textInv = "Investigador;" + alies + ";" + nom + ";" + correu + ";" + departament + ";" + codiProjecte;
-                Investigadors nouInv = lineaUsuaris(textInv);
-                //// Funció per afegir la instància a la llista
+                Investigadors nouInv = (Investigadors) usuaris.liniaUsuaris(textInv);
+                usuaris.afegir(nouInv);
                 break;
             
             case 3: 
@@ -323,8 +357,8 @@ public class ProgramaPrincipal {
                 System.out.println("Indica la persona de contacte");
                 String personaContacte = teclat.nextLine();
                 String textEmpresa = "EmpresaExterna;" + alies + ";" + nom + ";" + correu + ";" + cif + ";" + personaContacte;
-                Investigadors novaEmpresa = lineaUsuaris(textEmpresa);
-                //// Funció per afegir la instància a la llista
+                EmpresaExterna novaEmpresa =(EmpresaExterna) usuaris.liniaUsuaris(textEmpresa);
+                usuaris.afegir(novaEmpresa);
         
             default:
                 break;
@@ -337,36 +371,65 @@ public class ProgramaPrincipal {
  * Mètode per cancel.lar un treball
  */
     public static void cancelarTreball (){
-
+        System.out.println("Indica el codi del treball");
+        int codi = teclat.nextInt();
+        if(treballs.eliminarTreball(codi) == true){ 
+            System.out.println("Treball eliminat correctament");
+        } else{
+            System.out.println("No s'ha trobat cap treball pendent amb el codi indicat");
+        }
     }
 
 /**
  * Mètode per iniciar el següent treball d'una maquina
  */
     public static void iniciarSegTreball (){
-        
+        System.out.println("Indica el codi de la maquina");
+        int codi = teclat.nextInt();
+        if(maquines.maquinaDisponible(codi)){ // Añadir lista maquinas
+            treballs.iniciarTreball(codi); // Añadir lista treballs
+            System.out.println("S'ha iniciat correctament");
+        } else {
+            System.out.println("No s'ha trobat el codi de la maquina o no es troba disponible");
+        }
     }
 
 /**
  * Mètode per finalitzar el treball en curs d'una màquina
  */
     public static void finalitzarTreball (){
-
+        System.out.println("Indica el codi de la maquina");
+        int codi = teclat.nextInt();
+        if(!maquines.maquinaDisponible(codi)){ // Añadir lista maquinas
+            treballs.finalitzarTreball(codi); // Añadir lista treballs
+            System.out.println("S'ha finalitzar correctament");
+        } else {
+            System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
+        }
     }
 
 /**
- * Mètode per mostrarels treballs pendents de tot el taller
+ * Mètode per mostrar els treballs pendents de tot el taller
  */
     public static void mostrarTreballsTaller (){
-
+        System.out.println(treballs.treballsPendents()); // Añadir lista treballs
     }
 
 /**
  * Mètode per calcular la factura mensual d'un usuari
  */
     public static void facturaMensual (){
-        System.out.println("Indica el mes a consultar");
-        Date data = 
+        System.out.println("Indica l'alies de l'usuari");
+        String alies = teclat.nextLine();
+        System.out.println("Introdueix el mes que vols consultar (1-12):");
+        int mes = teclat.nextInt();
+        System.out.println("Introdueix l'any:");
+        int any = teclat.nextInt();
+        if(usuaris.cercar(alies) != null){
+            //Calcular la factura
+        } else {
+            System.out.println("No s'ha trobat a l'usuari");
+        }
     }
 
 
@@ -382,6 +445,23 @@ public class ProgramaPrincipal {
  * Mètode per mostrar les hores d'ús per cada maquina entre dues dates
  */
     public static void horesUsMaquina (){
+        System.out.println("Indica la data mes antiga");
+        System.out.println("Indica el dia");
+        int dia1 = teclat.nextInt();
+        System.out.println("Indica el mes");
+        int mes1 = teclat.nextInt();
+        System.out.println("Indica l'any");
+        int any1 = teclat.nextInt();
+        System.out.println("Indica la data posterior");
+        System.out.println("Indica el dia");
+        int dia2 = teclat.nextInt();
+        System.out.println("Indica el mes");
+        int mes2 = teclat.nextInt();
+        System.out.println("Indica l'any");
+        int any2 = teclat.nextInt();
+        LocalDateTime data1 = LocalDateTime.of(any1, mes1, dia1, 0, 0);
+        LocalDateTime data2 = LocalDateTime.of(any2, mes2, dia2, 0, 0);
+        System.out.println(treballs.horesUsEntreDuesDates(data1, data2));
 
     }
 
@@ -398,6 +478,7 @@ public class ProgramaPrincipal {
     public static void main(String[] args) {
         int opcio = 0;
 
+        carregarDades();
         while(opcio != 17) {
             mostrarMenu();
             opcio = escollirOpcio();
@@ -475,6 +556,7 @@ public class ProgramaPrincipal {
             }
             
          }
+        guardarDades();
     }
 
 }

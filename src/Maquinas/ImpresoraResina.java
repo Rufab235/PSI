@@ -7,8 +7,16 @@ public class ImpresoraResina extends Maquina {
     private static final double PREUPERML = 0.15;
     private static final int MAXHORES = 12;
 
-// Constructor
 
+/**
+ * Constructor de la classe ImpresoraResina
+ * @param laboratori num de laboratori
+ * @param model model de la maquina
+ * @param id codi identificador de la maquina
+ * @param usant booleà que indica si s'està utilitzant o no la maquina
+ * @param capacitat capacitat del tanc
+ * @param resolucio resolució de la maquina
+ */
     public ImpresoraResina (int laboratori, String model, int id, boolean usant, double capacitat, double resolucio){
         
         super(id, model, laboratori, usant);
@@ -16,18 +24,27 @@ public class ImpresoraResina extends Maquina {
         this.resolucio = resolucio;
     }
 
-// Getters
-
+/**
+ * Getter de capacitat
+ * @return capacitat
+ */
     public double getCapacitat (){
         return capacitat;
     }
 
+/**
+ * Getter de resolució
+ * @return resolució
+ */    
     public double getResolucio (){
         return resolucio;
     }
 
-// Mètodes
 
+/**(non-Javadoc)
+ * Mètode per calcular el cost d'un treball
+ * @see Maquinas.Maquina#calcularCost(double, double)
+ */
     public double calcularCost(double hores, double quantMaterial){
         if (hores > MAXHORES || quantMaterial > capacitat){
             return -1;
@@ -36,6 +53,12 @@ public class ImpresoraResina extends Maquina {
         }
     }
 
+/**
+ * Mètode per veure si es supera els límits de la maquina
+ * @param durada durada del treball en hores
+ * @param material capacitat del treball
+ * @return un booleà que indica si es supera els límits o no
+ */    
     public boolean superaLimits(double durada, double material){
         if(material > capacitat || durada > MAXHORES){
             return false;

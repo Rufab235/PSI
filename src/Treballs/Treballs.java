@@ -73,6 +73,7 @@ public class Treballs implements Serializable {
         estat = EstatTreball.PENDENT;
         dataFi = null;
     }
+    
 
     /** @return codi del treball */
     public int getCodi() {

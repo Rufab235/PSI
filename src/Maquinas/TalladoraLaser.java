@@ -7,6 +7,16 @@ public class TalladoraLaser extends Maquina{
     private final static double PREU_HORA = 15;
     private final static double MAX_HORA = 2;
 
+/**
+ * Constructor de la classe TalladoraLaser
+ * @param laboratori num laboratori
+ * @param model model de la maquina
+ * @param id codi identificador de la maquina
+ * @param usant booleà que indica si s'està utilitzant o no la maquina
+ * @param potencia potència en W de la màquina
+ * @param amplada amplda de la mqaquina
+ * @param profunditat profunditat de la maquina
+ */    
     public TalladoraLaser(int laboratori, String model, int id, boolean usant, double potencia, 
                             double amplada, double profunditat){
         super(id, model, laboratori, usant);
@@ -15,27 +25,43 @@ public class TalladoraLaser extends Maquina{
         this.profunditat = profunditat;
     }
 
+/**
+ * Getter de potència
+ * @return potencia
+ */    
     public double getPotencia() {
         return potencia;
     }
 
+/**
+ * Getter d'amplada
+ * @return amplada
+ */    
     public double getAmplada() {
         return amplada;
     }
 
+/**
+ * Getter de profunditat
+ * @return profunditat
+ */    
     public double getProfunditat() {
         return profunditat;
     }
     
-    /**
-     * Funcio embolcall perquè no necessito el paràmetre quantMaterial en aquest cas 
-     * @param hores
-     * @return
-     */
+/**
+* Funcio embolcall perquè no necessito el paràmetre quantMaterial en aquest cas 
+* @param hores hores de treball
+* @return el cost d'un treball
+*/
     public double calcularCost(double hores){
         return calcularCost(hores, 0);
     }
 
+/**(non-Javadoc)
+ * Mètode per calcular el cost d'un treball
+ * @see Maquinas.Maquina#calcularCost(double, double)
+ */    
     public double calcularCost(double hores, double quantMaterial){
         double cost = 0;
         if(hores>0 && hores<=MAX_HORA){
@@ -44,6 +70,12 @@ public class TalladoraLaser extends Maquina{
         return cost;
     }
 
+/**
+ * Mètode per veure si es supera els límits d'un treball o no
+ * @param durada durada en hores del treball
+ * @param material dimensions del treball
+ * @return un booleà que indica si s'ha superat o el límit
+ */    
     public boolean superaLimits(double durada, double material){
         if(material > amplada*profunditat || durada > MAX_HORA){
             return false;

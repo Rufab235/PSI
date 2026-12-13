@@ -7,6 +7,8 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 import Maquinas.LlistaMaquina;
 import Usuaris.LlistaUsuaris;
@@ -15,11 +17,19 @@ public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
     private int nElem;
 
+/**
+ * Constructor de la classe LlistaTreballs
+ * @param mida mida de la llista
+ */    
     public LlistaTreballs(int mida){
         llista = new Treballs[mida];
         nElem = 0;
     }
 
+/**
+ * Mètode per afegir un treball
+ * @param t Instància de treball a afegir
+ */    
     public void afegirTreball(Treballs t){
         if(nElem < llista.length){
             llista[nElem] = t.copia();
@@ -27,6 +37,11 @@ public class LlistaTreballs implements Serializable {
         }
     }
     
+/**
+ * Mètode per obtenir un treball
+ * @param id codi identificador del treball
+ * @return Instància trobada o null si no s'ha trobat
+ */    
     public Treballs obtenirTreball(int id){
         boolean trobat = false;
         int i = 0;
@@ -41,11 +56,16 @@ public class LlistaTreballs implements Serializable {
         return t;
     }
 
-    public void eliminarTeball(int id){
+/**
+ * Mètode per eliminar un treball de la llista
+ * @param id codi identificador del treball
+ * @return Un booleà indicant si s'ha eliminat o no
+ */    
+    public boolean eliminarTreball(int id){
         boolean trobat = false;
         int i = 0;
         while(!trobat && i<nElem){
-            if(id == llista[i].getCodi()){
+            if(id == llista[i].getCodi() && llista[i].getEstat() == EstatTreball.PENDENT){
                 trobat = true;
             }
             i++;
@@ -57,8 +77,13 @@ public class LlistaTreballs implements Serializable {
             nElem--;
             llista[nElem] = null;
         }
+        return trobat;
     }
 
+/**
+ * Mètode toString
+ * @see java.lang.Object#toString()
+ */    
     public String toString(){
         String string = "";
         for (int i = 0; i<nElem; i++){
@@ -67,6 +92,7 @@ public class LlistaTreballs implements Serializable {
         return string;
     }
 
+<<<<<<< HEAD
  /**
   * Mètode que retorna la factura mensual d'un usuari
   * @param alies alies de l'usuari
@@ -88,47 +114,164 @@ public class LlistaTreballs implements Serializable {
         return factura;
     }
 
+=======
+>>>>>>> aab0ddd1c0edf9a042504ee3fff3d57b4da32622
 /**
- * Mètode que retorna el numero de treballs fets en un mes
- * @param alies alies de l'usuari
- * @param mes mes per fer la comprobació
- * @return num de treballs en un mes per un alies
+ * Mètode per mostrar la taula completa de LlistaTreballs
+ * @return cadena de text amb la informació
  */    
-    public int numTreballsUnMes(String alies, int mes){
-        int num = 0;
+    public String mostrarTaulaCompletaTreballs (){
+        String text = "";
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
-                num ++; 
-            }
+            text += llista[i].toString() + "\n";
         }
-        return num;
+        return text;
     }
 
 /**
- * Mètode que retorna el codi de cada treball i el seu import
+ * Mètode que retorna els treballs pendents d'un usuari
  * @param alies alies de l'usuari
- * @param mes mes per fer la comprobació
- * @return String amb el codi de cada treball i el seu import
- */    
-    public String importTreball(String alies, int mes){
+ * @return cadena de text amb els treballs pendents
+ */  
+    public String treballsPendentsUsuari (String alies){
         String text = "";
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
-                text += "\nTreball:" + llista[i].getCodi() + "Import: " + llista[i].costTreball(); 
+            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getEstat() == EstatTreball.PENDENT){
+                text+= "\n" + llista[i].toString();
             }
         }
         return text;
     }
 
-    public double costTreball(){
-        if(this.getMaterial().equals("Filament")){
-            //Calcular coste filament
-        } else if(this.getMaterial().equals("Resina"){
-            //Calcular coste resina
-        } else {
-            //Calcular coste láser
+/**
+ * Mètode per iniciar un treball que estaba pendent
+ * @param id codi identificador del treball
+ */    
+    public void iniciarTreball(int id){
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.PENDENT){
+                try {
+                llista[i].iniciar();
+                } catch (Exception e) {
+                e.printStackTrace();
+                }
+                break;
+            }    
         }
     }
+
+/**
+ * Mètode per finalitzar un treball en curs
+ * @param id codi identificador del treball
+ */    
+    public void finalitzarTreball(int id){
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.EN_CURS){
+                try{
+                    llista[i].finalitzar(LocalDateTime.now());
+                }catch (Exception e){
+                     e.printStackTrace();
+                }
+            }
+        }
+    }
+
+/**
+ * Mètode per mostrar els treballs pendents agrupats per tipus de màquina
+ * @return cadena de text amb els treballs pendents per tipus de màquina
+ */    
+    public String treballsPendents(){
+        String treballsFil = "\n Maquina de filament: \n";
+        String treballsResina = "\n Maquina de resina: \n";
+        String treballsLaser = "\n Maquina de laser: \n";
+        String text = "";
+        long datatreball;
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() == EstatTreball.PENDENT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+                treballsFil += llista[i].toString() + "Han passat" + datatreball + "dies";
+            }
+            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() == EstatTreball.PENDENT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+                treballsResina += llista[i].toString() + "Han passat" + datatreball + "dies";
+            }
+            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() == EstatTreball.PENDENT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+                treballsLaser += llista[i].toString() + "Han passat" + datatreball + "dies";
+            }
+        }
+        text = treballsFil + treballsResina + treballsLaser;
+        return text;
+    }
+
+/**
+ * Mètode per calcular la factura mensual d'un usuari
+ * @param alies alies de l'usuari
+ * @param mes mes que es vol consultar
+ * @param any any que es vol consultar
+ * @return total de la factura mensual
+ */    
+    public String facturaMensualUsuari(String alies, int mes, int any){
+        double total = 0;
+        String text = "";
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getAliesUsuari().equals(alies)){
+                LocalDateTime data = llista[i].getDataFi();
+                if(data != null && data.getMonthValue() == mes && data.getYear() == any){
+                    total +=  // Falta acabar esta funcion
+                }
+            }
+        }
+    }
+
+/**
+ * Mètode per mostrar les hores d'us entre dues dates de cada màquina
+ * @param data1 primera data
+ * @param data2 segona data
+ * @return cadena de text amb les hores d'us de cada màquina
+ */    
+    public String horesUsEntreDuesDates(LocalDateTime data1, LocalDateTime data2){
+        String text = "";
+        double hores = 0;
+        int nMaquines = 0;
+        int maquines[] = new int[nElem];
+        for(int i = 0; i < nElem; i++){
+            int codi = llista[i].getCodiMaquina();
+            if(!maquinaConsultada(codi, maquines, nMaquines)){
+                maquines[nMaquines] = codi;
+                nMaquines++;
+                hores = 0;
+                for(int j = 0; j < nElem; j++){
+                if(llista[j].getCodiMaquina() == codi && llista[j].getEstat() == EstatTreball.ACABAT){
+                    if(!llista[j].getDataFi().isAfter(data1) && !llista[j].getDataFi().isBefore(data2)){
+                        hores += llista[j].getDurada(); 
+                    }
+                }
+            }
+            text += "\n Codi maquina:" + codi + "Hores ús totals:" + hores;
+        }
+            }
+            
+        return text;
+    }
+
+/**
+ * Mètode auxiliar per comprobar si ja s'ha consultat una maquina
+ * @param codi codi identificador de la màquina
+ * @param maquines taula amb les maquines consultades
+ * @param nMaquines número de màquines consultades
+ * @return un booleà indicant si s'ha consultat o no una maquina
+ */    
+    public boolean maquinaConsultada(int codi, int[] maquines, int nMaquines){
+        for(int i = 0; i < nMaquines; i++){
+            if(maquines[i] == codi){
+                return true;
+            }
+        }
+        return false;
+    }
+
+
 
     /** Mètode per llegir el fitxer de treballs
      * 

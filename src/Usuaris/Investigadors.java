@@ -5,6 +5,14 @@ public class Investigadors extends Usuari{
     private String departament;
     private String codiProjecte;
 
+/**
+ * Constructor de la classe Investigadors
+ * @param alies alies de l'usuari
+ * @param nom nom de l'usuari
+ * @param correu correu de l'usuari
+ * @param departament departament de l'usuari
+ * @param codiProjecte codi del projecte
+ */    
     public Investigadors(String alies, String nom, String correu, String departament, String codiProjecte) {
         super(alies, nom, correu);
         this.departament = departament;
