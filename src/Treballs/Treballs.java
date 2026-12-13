@@ -4,6 +4,9 @@ package Treballs;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
+import Maquinas.LlistaMaquina;
+import Usuaris.LlistaUsuaris;
+
 /**
  * Classe que guarda les dades d'un treball.
  */
@@ -160,6 +163,8 @@ public class Treballs implements Serializable {
         Treballs t;
         try{
             t = new Treballs(codi, codiMaquina, aliesUsuari, material, dataSollicitud, durada, quantitatMaterial);
+            t.dataFi = dataFi;
+            t.estat = estat;
         }
         catch(TreballNoValidException e){
             t = null;
@@ -168,6 +173,15 @@ public class Treballs implements Serializable {
         
     }
 
+    /**
+     * Métode per calcular el cost d'un trebaññ
+     * @param llista_t llista amb les maquines disponibles
+     * @return cost
+     */
+    public double costTreball(LlistaMaquina llistaM, LlistaUsuaris llistaU){
+        return llistaU.cercar(aliesUsuari).calcularImport(llistaM.obtenirMaquina(codiMaquina).calcularCost(durada, quantitatMaterial));
+    }
+    
     /**
      * Retorna les dades del treball.
      * @return informació del treball
@@ -183,6 +197,7 @@ public class Treballs implements Serializable {
                 + "\nQuantitat: " + quantitatMaterial
                 + "\nEstat: " + estat
                 + "\nData finalització: " + dataFi;
+                
     }
 }
 

@@ -125,6 +125,20 @@ public class LlistaMaquina {
         }
     }
 
+    /**
+     * Métode per obtenir l'instància d'una certa màquina amb codi
+     * @param codi
+     * @return
+     */
+    public Maquina obtenirMaquina(int codi){
+        for (int i = 0; i < nElem; i++){
+            if(llistaMaquina[i].getid() == codi){
+                return llistaMaquina[i];
+            }
+        }
+        return null;
+    }
+
 /**
  * Mètode per mostrar les dades d'una maquina amb un cert codi
  * 
@@ -132,13 +146,11 @@ public class LlistaMaquina {
  * @return  Cadena de text amb les dades de la màquina amb el codi que es passa per paràmetre
  */
     public String dadesMaquina (int codi){
-        for (int i = 0; i < nElem; i++){
-            if(llistaMaquina[i].getid() == codi){
-                return llistaMaquina[i].toString();
-            }
-        }
-        return null;
+        
+        return obtenirMaquina(codi).toString();
     }
+
+
     
     /**
      * Retorna una nova llista només amb les màquines d'un tipus.

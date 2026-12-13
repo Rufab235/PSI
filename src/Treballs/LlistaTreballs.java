@@ -8,6 +8,9 @@ import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
+import Maquinas.LlistaMaquina;
+import Usuaris.LlistaUsuaris;
+
 public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
     private int nElem;
@@ -70,15 +73,19 @@ public class LlistaTreballs implements Serializable {
   * @param mes mes per fer la comprobació
   * @return factura mensual d'un usuari
   */   
-    public double facturaMensual(String alies, int mes){
+    public String facturaMensual(String alies, int mes, int any, LlistaMaquina llistaM, LlistaUsuaris llistaU){
         double cost = 0;
+        String factura = "";
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getAlies().equals(alies) && /** Coinxideix el mes de la data */){
-                cost += llista[i].costTreball();
+            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getDataFi() != null &&
+            llista[i].getDataFi().getMonthValue() == mes && any==llista[i].getDataFi().getYear()){
+                cost += llista[i].costTreball(llistaM, llistaU);
+                factura += llista[i].toString() + "\n Cost treball : " + llista[i].costTreball(llistaM, llistaU)+"\n\n";
 
             }
         }
-        return cost;
+        factura+="COST TOTAL: "+ cost;
+        return factura;
     }
 
 /**
@@ -135,7 +142,7 @@ public class LlistaTreballs implements Serializable {
         try {
             entrada = new ObjectInputStream(new FileInputStream(nom_fit));
 
-            for (int i = 0; i < num_lin; i++) {
+            for (int i = 0; i < num_treballs; i++) {
                 Treballs treball = (Treballs) entrada.readObject();
                 afegirTreball(treball);
             }

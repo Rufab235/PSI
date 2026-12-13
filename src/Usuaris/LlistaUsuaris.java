@@ -105,7 +105,7 @@ public class LlistaUsuaris {
         if(trossos[0].equals("Estudiant")){
             u = new Estudiant(trossos[1], trossos[2], trossos[3], trossos[4], Integer.parseInt(trossos[5]));
         }
-        else if (trossos[0].equals("Investigador")){
+        else if (trossos[0].equals("Investigadors")){
             u = new Investigadors(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
         }
         else{
@@ -146,7 +146,7 @@ public class LlistaUsuaris {
             entrada = new BufferedReader(new FileReader(nom_fit));
             entrada.readLine();             //la primera linia indica el format de l'arxiu, llavors la saltem
             for(int i = 0; i<num_lin;i++){
-                usuaris[i] = liniaUsuaris(entrada.readLine());
+                afegir(liniaUsuaris(entrada.readLine()));
             }
         } finally{
             if(entrada != null){
@@ -194,7 +194,7 @@ public class LlistaUsuaris {
                     linea = "Estudiant;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Estudiant)usuaris[i]).getEnsenyament()+";"+Integer.toString(((Estudiant)usuaris[i]).getAnyInici());
                 }
                 else if(usuaris[i] instanceof Investigadors){
-                    linea = "Investigador;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Investigadors)usuaris[i]).getDepartament()+";"+((Investigadors)usuaris[i]).getCodiProjecte();
+                    linea = "Investigadors;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Investigadors)usuaris[i]).getDepartament()+";"+((Investigadors)usuaris[i]).getCodiProjecte();
                 
                 } 
                 else if(usuaris[i] instanceof EmpresaExterna){

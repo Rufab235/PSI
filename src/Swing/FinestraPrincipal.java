@@ -130,8 +130,8 @@ public class FinestraPrincipal extends JFrame {
         FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
         TractamentFitxers info;
         try{ 
-            info = new TractamentFitxers("usuaris_exemple.txt"
-                                                        , "maquines_impressio.txt", "treballs_exemple.txt");
+            info = new TractamentFitxers("src/Documents/usuaris_exemple.txt"
+                    , "src/Documents/maquines_impressio.txt", "src/Documents/treballs.txt");
             f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
             f.iniGraellaMaquines(info.getLlistaM(), info.getLlistaT());
             f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
