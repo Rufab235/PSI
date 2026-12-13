@@ -7,8 +7,6 @@ import java.sql.Date;
 import Maquinas.*;
 import Usuaris.*;
 import Treballs.*;
-import Treballs.LlistaTreballs;
-
 
 public class ProgramaPrincipal {  
 
@@ -149,13 +147,33 @@ public class ProgramaPrincipal {
         System.out.println(""); // Indicar els tipus d'usuaris i les opcions
         int opcio = teclat.nextInt();
         switch (opcio) {    // Completar el switch 
-            case :
-                
+            case 1:
+                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("Estudiant"));
                 break;
-        
-            default:
+            case 2:
+                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("Investigadors"));
                 break;
+        case 3:
+                mostrarUsuaris(llistaUsuaris.filtrarPerTipus("EmpresaExterna")); 
+                break;
+        default:
+                System.out.println("Indica una opció vàlida");
+            break;
         }
+    }
+    /**
+ * Mostra per consola tots els usuaris d'una llista.
+ *
+ * @param llista llista d'usuaris a mostrar
+ */
+    public static void mostrarUsuaris(LlistaUsuaris llista){
+    if (llista.getNumUsuaris() == 0){
+        System.out.println("No hi ha usuaris per mostrar");
+    } else {
+        for (int i = 0; i < llista.getNumUsuaris(); i++){
+            System.out.println(llista.getUsuari(i));
+        }
+    }
     }
 
 /**
@@ -258,6 +276,9 @@ public class ProgramaPrincipal {
        if(/**No maxim treballs */ && )
     }
 
+    public static void treballCorrecte (){
+        
+    }
 
 /**
  * Mètode auxiliar per demanar la informació d'un usuari

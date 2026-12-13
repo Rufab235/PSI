@@ -17,7 +17,11 @@ public class LlistaTreballs implements Serializable {
         nElem = 0;
     }
 
+<<<<<<< HEAD
     public void afegirTreball(Treballs t){
+=======
+    public void afegirTreball(Treball t){
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
         if(nElem < llista.length){
             llista[nElem] = t.copia();
             nElem++;
@@ -29,8 +33,13 @@ public class LlistaTreballs implements Serializable {
         int i = 0;
         Treballs t = null;
         while(!trobat && i<nElem){
+<<<<<<< HEAD
             if(id == llista[i].getCodi()){
                 t = llista[i].copia();
+=======
+            if(id == taula[i].id){
+                t = taula[i].copia();
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
                 trobat = true;
             }
             i++;
@@ -42,24 +51,40 @@ public class LlistaTreballs implements Serializable {
         boolean trobat = false;
         int i = 0;
         while(!trobat && i<nElem){
+<<<<<<< HEAD
             if(id == llista[i].getCodi()){
+=======
+            if(id == taula[i].id){
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
                 trobat = true;
             }
             i++;
         }
         if(trobat){
+<<<<<<< HEAD
             for(i = i-1; i<nElem-1; i++){
                 llista[i] = llista[i+1];
             }
             nElem--;
             llista[nElem] = null;
+=======
+            for(i = i-1; i<nElem; i++){
+                taula[i] = taula[i+1];
+            }
+            nElem--;
+            taula[nElem] = null;
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
         }
     }
 
     public String toString(){
         String string = "";
         for (int i = 0; i<nElem; i++){
+<<<<<<< HEAD
             string += llista[i].toString();
+=======
+            string += llista[i].toString;
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
         }
         return string;
     }
@@ -123,6 +148,7 @@ public class LlistaTreballs implements Serializable {
         }
     }
 
+<<<<<<< HEAD
     /** Mètode per llegir el fitxer de treballs
      * 
      * @param nom_fit nom del fitxer
@@ -187,6 +213,46 @@ public class LlistaTreballs implements Serializable {
             if(llista[i].getCodiMaquina() == codiM) comp++;
         }
         return comp;
+=======
+    
+
+/**
+ * Mètode per llegir els treballs d'un fitxer Serialitzable
+ */
+    public void llegirTreballs() {
+        
+        ObjectInputStream entrada;
+
+        try {
+            entrada = new ObjectInputStream(new FileInputStream("treballs.dat"));
+
+            Treballs treball;
+            while(true){
+                treball = (Treballs) entrada.readObject();
+                afegirTreballs(treball);
+            }
+
+        } catch (EOFException e) {
+
+            System.out.println("S'han llegit tots els treballs.");
+
+        } catch (IOException e) {
+
+            System.out.println("Error en llegir el fitxer de treballs.");
+
+        } catch (ClassNotFoundException e) {
+
+            System.out.println("No s'ha trobat la classe Treball.");
+        } finally {
+           try {
+            if(entrada != null){
+                 entrada.close();
+            }
+           } catch (IOException e) {
+             System.out.println("Error en obrir el fitxer de treballs.");
+           }
+        }
+>>>>>>> 606f5b5406e79011e2f14ff2abb1311881ca6abb
     }
 
     

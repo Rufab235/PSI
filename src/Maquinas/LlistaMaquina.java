@@ -1,7 +1,11 @@
 package Maquinas;
 
-import Treballs.*;
-import Usuaris.*; 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class LlistaMaquina {
     private int mida;
@@ -12,7 +16,7 @@ public class LlistaMaquina {
 /**
  * Constructor de la classe LListaMaquina
  * 
- * @param mida_llista[    Mida màxima de la llista
+ * @param mida_taula    Mida màxima de la llista
  */
     public LlistaMaquina (int mida_taula){
         if(mida_taula > 0){
@@ -135,6 +139,92 @@ public class LlistaMaquina {
         }
         return null;
     }
-
     
+/**
+ * Retorna una nova llista només amb les màquines d'un tipus.
+ * 
+ * @param tipus tipus de màquina a filtrar
+ * @return nova llista amb les màquines del tipus indicat
+ */
+public Maquina liniaMaquina(String linia){
+    String[] trossos = linia.split(";");
+    Maquina m = null;
+    if (trossos[0].equals("Filament")){
+        m = new Filament(Integer.parseInt(trossos[1]), trossos[2], Integer.parseInt(trossos[3]), Boolean.parseBoolean(trossos[4]), Double.parseDouble(trossos[5]), Double.parseDouble(trossos[6]), Double.parseDouble(trossos[7]), Double.parseDouble(trossos[8]));
+    } else if (trossos[0].equals("ImpresoraResina")){
+        m = new ImpresoraResina(Integer.parseInt(trossos[1]), trossos[2], Integer.parseInt(trossos[3]), Boolean.parseBoolean(trossos[4]), Double.parseDouble(trossos[5]), Double.parseDouble(trossos[6]));
+    } else if (trossos[0].equals("TalladoraLaser")){
+        m = new TalladoraLaser(Integer.parseInt(trossos[1]), trossos[2], Integer.parseInt(trossos[3]), Boolean.parseBoolean(trossos[4]), Double.parseDouble(trossos[5]), Double.parseDouble(trossos[6]), Double.parseDouble(trossos[7]));
+    }
+    return m;
+}
+
+/**
+ * Funcio per passar una variable tipus maquina a linia
+ * 
+ * @param m
+ * @return linia amb els parametres de la maquina
+ */
+public String maquinaLinia(Maquina m){
+    String linia = "";
+    if (m instanceof Filament){
+        linia = "Filament;" + m.getlaboratori() + ";" + m.getModel() + ";" + m.getid() + ";" + m.getUsant() + ";" + ((Filament) m).getAmplada() + ";" + ((Filament) m).getProfunditat() + ";" + ((Filament) m).getAltura() + ";" + ((Filament) m).getDiamFil();
+    } else if (m instanceof ImpresoraResina){
+        linia = "ImpresoraResina;" + m.getlaboratori() + ";" + m.getModel() + ";" + m.getid() + ";" + m.getUsant() + ";" + ((ImpresoraResina) m).getCapacitat() + ";" + ((ImpresoraResina) m).getResolucio();
+    } else if (m instanceof TalladoraLaser){
+        linia = "TalladoraLaser;" + m.getlaboratori() + ";" + m.getModel() + ";" + m.getid() + ";" + m.getUsant() + ";" + ((TalladoraLaser) m).getPotencia() + ";" + ((TalladoraLaser) m).getAmplada() + ";" + ((TalladoraLaser) m).getProfunditat();
+    }
+    return linia;
+}
+
+/**
+ * Rep el nom del fitxer, quantes linies vol llegir i ho transforma en una taula de maquines
+ * 
+ * @param nomFitxer     Nom del fitxer a llegir
+ * @param numLinies     Nombre de linies a llegir del fitxer
+ */
+public void llegirMaquines(String nomFitxer) throws IOException{
+    BufferedReader entrada = null;
+    try {
+        entrada = new BufferedReader(new FileReader(nomFitxer));
+        String linia = entrada.readLine();
+        while (linia != null){
+            afegirMaquina(liniaMaquina(linia));
+            linia = entrada.readLine();
+        }
+    } finally{
+        if(entrada != null){
+            entrada.close();
+        }
+    }
+}
+
+/**
+ * Rep el nom del fitxer, quantes linies vol escriure i ho transforma en una taula de maquines
+ * 
+ * @param nomFitxer Nom del fitxer a escriure
+ */
+public void escriureMaquines(String nomFitxer) throws FileNotFoundException, IOException{
+    BufferedWriter sortida = null;
+    String linia = "";
+    sortida = new BufferedWriter(new FileWriter(nomFitxer));
+    try{
+        //bucle principal escriure al fitxer
+        for(int i = 0; i<nElem;i++){
+            if (llistaMaquina[i] instanceof Filament){
+                linia = "Filament;" + llistaMaquina[i].getlaboratori() + ";" + llistaMaquina[i].getModel() + ";" + llistaMaquina[i].getid() + ";" + llistaMaquina[i].getUsant() + ";" + ((Filament) llistaMaquina[i]).getAmplada() + ";" + ((Filament) llistaMaquina[i]).getProfunditat() + ";" + ((Filament) llistaMaquina[i]).getAltura() + ";" + ((Filament) llistaMaquina[i]).getDiamFil();
+            } else if (llistaMaquina[i] instanceof ImpresoraResina){
+                linia = "ImpresoraResina;" + llistaMaquina[i].getlaboratori() + ";" + llistaMaquina[i].getModel() + ";" + llistaMaquina[i].getid() + ";" + llistaMaquina[i].getUsant() + ";" + ((ImpresoraResina) llistaMaquina[i]).getCapacitat() + ";" + ((ImpresoraResina) llistaMaquina[i]).getResolucio();
+            } else if (llistaMaquina[i] instanceof TalladoraLaser){
+                linia = "TalladoraLaser;" + llistaMaquina[i].getlaboratori() + ";" + llistaMaquina[i].getModel() + ";" + llistaMaquina[i].getid() + ";" + llistaMaquina[i].getUsant() + ";" + ((TalladoraLaser) llistaMaquina[i]).getPotencia() + ";" + ((TalladoraLaser) llistaMaquina[i]).getAmplada() + ";" + ((TalladoraLaser) llistaMaquina[i]).getProfunditat();
+            }
+            sortida.write(linia);
+            sortida.newLine();
+        }
+
+    }finally{
+        if(sortida!=null) sortida.close();
+    }
+}
+
 }
