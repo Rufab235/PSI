@@ -6,6 +6,8 @@ import java.awt.*;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.concurrent.Flow;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 import Maquinas.*;
 import TractamentFitxers.TractamentFitxers;
@@ -16,7 +18,7 @@ import Treballs.*;
 public class FinestraPrincipal extends JFrame {
     private static final long serialVersionUID = 1L;
 
-    private JPanel panellFiltres;
+    private PanellFiltres panellFiltres; 
     private JPanel panellCuadri;
     private JPanel panellDetalls;
     private JButton[] maquines;
@@ -58,21 +60,16 @@ public class FinestraPrincipal extends JFrame {
         this.add(llegenda, BorderLayout.SOUTH);
     }
 
-    public void iniPanellFiltres(){
-        panellFiltres = new JPanel();
-        JButton filtres = new JButton("Filtres");
-
-        filtres.setPreferredSize(new Dimension(150, 50));
-        filtres.setFont(new Font("Verdana", Font.BOLD, 18));
-        filtres.setBackground(new Color(173, 205, 230));
-        filtres.setForeground(new Color(35, 55, 75));
-        
-        panellFiltres.setLayout(new FlowLayout());
-        panellFiltres.add(filtres);
-        panellFiltres.setBackground(new Color(245, 245, 245));
-        this.setLayout(new BorderLayout(10, 10));
+    public void iniPanellFiltres(LlistaMaquina llistaM, LlistaTreballs llistaT) {      
+        panellFiltres = new PanellFiltres(llistaM);        
+        panellFiltres.afegirListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                refrescCuadricula(llistaM, llistaT);
+            }
+        });
         this.add(panellFiltres, BorderLayout.NORTH);
-        
+        this.revalidate();
+        this.repaint();
     }
 
     public void iniPanellDetalls(){
@@ -90,15 +87,20 @@ public class FinestraPrincipal extends JFrame {
 
         this.add(panellDetalls, BorderLayout.WEST);
     }
-
+    panellCuadri.removeAll();
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
         for(int i = 0; i<numMaquines; i++){
             maquines[i].setText("Codi Maquina: " + llistaM.getMaquina(i).getid()+
                                         "\n Num. treballs pendents: "+ llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid()));
             if(llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid())==0) maquines[i].setBackground(new Color(144, 238, 144));
             else maquines[i].setBackground(new Color(240, 128, 128));
+            if (panellFiltres == null || panellFiltres.compleixFiltres(llistaM.getMaquina(i))) { 
+                panellCuadri.add(maquines[i]);
+                }
+            }
+        panellCuadri.revalidate();
+        panellCuadri.repaint();
         }
-    }
 
     public void iniGraellaMaquines(LlistaMaquina llistaM, LlistaTreballs llistaT){
 
@@ -132,7 +134,7 @@ public class FinestraPrincipal extends JFrame {
             info = new TractamentFitxers("usuaris_exemple.txt"
                                                         , "maquines_exemple.txt", "treballs_exemple.txt");
             f.iniGraellaMaquines(info.getLlistaM(), info.getLlistaT());
-            f.add(new PanellFiltres(info.getLlistaM()));
+            f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
         }catch(IOException E){
             System.out.println("Error en tractar els fitxers");
             return;
