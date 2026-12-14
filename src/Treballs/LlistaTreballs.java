@@ -10,7 +10,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
-import Maquinas.LlistaMaquina;
+
+import Maquinas.*;
 import Usuaris.LlistaUsuaris;
 
 public class LlistaTreballs implements Serializable {
@@ -26,14 +27,29 @@ public class LlistaTreballs implements Serializable {
         nElem = 0;
     }
 
+    /**
+     * Funcio que a partir del codi d'un treball comprova si existeix
+     * @param codi
+     * @return
+     */
+    public boolean existeixTreball(int codi){
+        boolean existeix = false;
+        int i = 0;
+        while(i<nElem && !existeix){
+            if(codi == llista[i].getCodi()) existeix = true;
+            i++;
+        }
+        return existeix;
+    }
 /**
- * Mètode per afegir un treball
+ * Mètode per afegir un treball, no pot estar repetit
  * @param t Instància de treball a afegir
  */    
     public void afegirTreball(Treballs t){
-        if(nElem < llista.length){
+        if(nElem < llista.length && !existeixTreball(t.getCodi())){
             llista[nElem] = t.copia();
             nElem++;
+            ordenarPerData();
         }
     }
     
@@ -133,27 +149,40 @@ public class LlistaTreballs implements Serializable {
     public String treballsPendentsUsuari (String alies){
         String text = "";
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getEstat() == EstatTreball.PENDENT){
+            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getEstat() != EstatTreball.ACABAT){
                 text+= "\n" + llista[i].toString();
             }
         }
         return text;
     }
 
+    public int numTreballsPendentsUsuari (String alies){
+        int comp = 0;
+        for(int i = 0; i < nElem; i++){
+            if(llista[i].getAliesUsuari().equals(alies) && llista[i].getEstat() != EstatTreball.ACABAT){
+                comp++;
+            }
+        }
+        return comp;
+    }
+
 /**
  * Mètode per iniciar un treball que estaba pendent
- * @param id codi identificador del treball
+ * @param id codi identificador de la maquina
  */    
-    public void iniciarTreball(int id){
-        for(int i = 0; i < nElem; i++){
-            if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.PENDENT){
+    public void iniciarSeguentTreballPendent(Maquina maquina){
+        int i = 0;
+        while (!maquina.getUsant() && i<nElem) {
+            if(llista[i].getCodiMaquina() == maquina.getid() && llista[i].getEstat() == EstatTreball.PENDENT){
                 try {
                 llista[i].iniciar();
+                maquina.setUsant(true);
                 } catch (Exception e) {
                 e.printStackTrace();
                 }
                 break;
             }    
+            i++;
         }
     }
 
@@ -161,15 +190,18 @@ public class LlistaTreballs implements Serializable {
  * Mètode per finalitzar un treball en curs
  * @param id codi identificador del treball
  */    
-    public void finalitzarTreball(int id){
-        for(int i = 0; i < nElem; i++){
-            if(llista[i].getCodiMaquina() == id && llista[i].getEstat() == EstatTreball.EN_CURS){
+    public void finalitzarTreball(Maquina maquina, LocalDateTime dataActual){
+        int i = 0;
+        while(i<nElem && maquina.getUsant()){
+            if(llista[i].getCodiMaquina() == maquina.getid() && llista[i].getEstat() == EstatTreball.EN_CURS){
                 try{
-                    llista[i].finalitzar(LocalDateTime.now());
+                    llista[i].finalitzar(dataActual);
+                    maquina.setUsant(false);
                 }catch (Exception e){
                      e.printStackTrace();
                 }
             }
+            i++;
         }
     }
 
@@ -177,23 +209,23 @@ public class LlistaTreballs implements Serializable {
  * Mètode per mostrar els treballs pendents agrupats per tipus de màquina
  * @return cadena de text amb els treballs pendents per tipus de màquina
  */    
-    public String treballsPendents(){
+    public String treballsPendents(LocalDateTime dataActual){
         String treballsFil = "\n Maquina de filament: \n";
         String treballsResina = "\n Maquina de resina: \n";
         String treballsLaser = "\n Maquina de laser: \n";
         String text = "";
         long datatreball;
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() == EstatTreball.PENDENT){
-                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() != EstatTreball.ACABAT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsFil += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() == EstatTreball.PENDENT){
-                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() != EstatTreball.ACABAT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsResina += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() == EstatTreball.PENDENT){
-                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), LocalDateTime.now());
+            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() != EstatTreball.ACABAT){
+                datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsLaser += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
         }
@@ -207,26 +239,22 @@ public class LlistaTreballs implements Serializable {
  * @param data2 segona data
  * @return cadena de text amb les hores d'us de cada màquina
  */    
-    public String horesUsEntreDuesDates(LocalDateTime data1, LocalDateTime data2){
+    public String horesUsEntreDuesDates(LocalDateTime data1, LocalDateTime data2, LlistaMaquina llistaM){
+        
         String text = "";
-        double hores = 0;
-        int nMaquines = 0;
-        int maquines[] = new int[nElem];
-        for(int i = 0; i < nElem; i++){
-            int codi = llista[i].getCodiMaquina();
-            if(!maquinaConsultada(codi, maquines, nMaquines)){
-                maquines[nMaquines] = codi;
-                nMaquines++;
-                hores = 0;
-                for(int j = 0; j < nElem; j++){
-                if(llista[j].getCodiMaquina() == codi && llista[j].getEstat() == EstatTreball.ACABAT){
-                    if(!llista[j].getDataFi().isAfter(data1) && !llista[j].getDataFi().isBefore(data2)){
+        double hores;
+        for(int i = 0; i < llistaM.getNelem(); i++){
+            hores = 0;
+            for(int j = 0; j < nElem; j++){
+                if(llista[j].getCodiMaquina() == llistaM.getMaquina(i).getid() && llista[j].getEstat() == EstatTreball.ACABAT){
+                    if(!llista[j].getDataFi().toLocalDate().isAfter(data2.toLocalDate()) 
+                        && !llista[j].getDataFi().toLocalDate().isBefore(data1.toLocalDate())){
                         hores += llista[j].getDurada(); 
                     }
                 }
             }
-            text += "\n Codi maquina:" + codi + "Hores ús totals:" + hores;
-        }
+            text += "\n Codi maquina:" + llistaM.getMaquina(i).getid() + "Hores ús totals:" + hores;
+        
             }
             
         return text;
@@ -312,7 +340,7 @@ public class LlistaTreballs implements Serializable {
     public int treballsPendentsMaquina(int codiM){
         int comp = 0;
         for(int i = 0; i<nElem; i++){
-            if(llista[i].getCodiMaquina() == codiM) comp++;
+            if(llista[i].getCodiMaquina() == codiM && llista[i].getEstat() != EstatTreball.ACABAT) comp++;
         }
         return comp;
     }
@@ -340,7 +368,7 @@ public class LlistaTreballs implements Serializable {
     public LlistaTreballs pendentsMaquina(int codiMaquina){
         LlistaTreballs llistaPendents = new LlistaTreballs(nElem);
         for(int i = 0; i < nElem; i++){
-            if (llista[i].getCodiMaquina() == codiMaquina && llista[i].getEstat() == EstatTreball.PENDENT){
+            if (llista[i].getCodiMaquina() == codiMaquina && (llista[i].getEstat() == EstatTreball.PENDENT)){
                 llistaPendents.afegirTreball(llista[i]);
             }
         }
