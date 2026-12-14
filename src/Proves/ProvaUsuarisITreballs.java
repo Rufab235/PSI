@@ -6,7 +6,7 @@ import Usuaris.*;
 import Treballs.*;
 
 /** Joc de proves dels usuaris i treballs. */
-public class ProvaUsuaris {
+public class ProvaUsuarisITreballs {
 
     /** Executa les proves.
      * @param args arguments del programa
