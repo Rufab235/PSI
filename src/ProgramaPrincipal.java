@@ -1,5 +1,7 @@
 import java.util.Scanner;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import java.io.*;
 import java.sql.Date;
@@ -18,13 +20,14 @@ public class ProgramaPrincipal {
     private static LlistaUsuaris usuaris;
     private static LlistaMaquina maquines;
     private static LlistaTreballs treballs;
+    private static LocalDateTime dataHoraActual = LocalDateTime.now();
 
 /**
 *  Mètode per carregar les dades dels fitxers
 */    
     public static void carregarDades(){ 
         try {
-            fitxers = new TractamentFitxers("usuaris_exemple.txt", "maquines_impressio.txt", "treballs.txt");
+            fitxers = new TractamentFitxers("src/Documents/usuaris_exemple.txt", "src/Documents/maquines_impressio.txt", "src/Documents/treballs.txt");
             usuaris = fitxers.getLlistaU();
             maquines = fitxers.getLlistaM();
             treballs = fitxers.getLlistaT();
@@ -89,12 +92,26 @@ public class ProgramaPrincipal {
 /**
  * Mètode per mostrar la data i l'hora actuals
  */
-    // Falta acabar la funcion por si se quiere guardar la data en una variable
     public static void dataIHoraAvui (){
-        LocalDateTime dataHora = LocalDateTime.now();
         DateTimeFormatter format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        System.out.println("La data i hora actual és: " + dataHoraActual.format(format));
 
-        System.out.println(dataHora.format(format));
+        System.out.println("Vols modificar la data i hora?");
+        System.out.println("1. SÍ; 2. NO");
+        int opcio = teclat.nextInt();
+        teclat.nextLine();
+
+        if(opcio == 1){
+            System.out.println("Introdueix la nova data (dd/MM/yyyy):");
+            String data = teclat.nextLine();
+
+            System.out.println("Introdueix la nova hora (HH:mm):");
+            String hora = teclat.nextLine();
+
+             DateTimeFormatter formatEntrada = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+             dataHoraActual = LocalDateTime.parse(data + " " + hora, formatEntrada);
+             System.out.println("Data i hora modificades correctament.");
+        }
     }
 
 /**
@@ -291,9 +308,61 @@ public class ProgramaPrincipal {
        String alies = teclat.nextLine();
        if(usuaris.cercar(alies) == null){ 
             demanarInfoUsuari();
-       } 
-       if(/**No maxim treballs */ &&)
-        // Acabar funcion
+       }
+       System.out.println("Introdueix el codi del treball");
+       int codiTreball = teclat.nextInt();
+       System.out.println("Introdueix el codi de la maquina");
+       int codiMaquina = teclat.nextInt();
+       System.out.println("Introdueix el material de la maquina");
+       System.out.println("1. Filament; 2. Resina; 3. Laser");
+       int opcio = teclat.nextInt();
+       System.out.println("Introdueix la durada del treball");
+       double durada = teclat.nextDouble();
+       String material = "";
+       double quantitatMaterial = -1;
+       double diametre = -1;
+       switch (opcio) {
+        case 1:
+            material = "Filament";
+            System.out.println("Introdueix el volum del treball");
+            quantitatMaterial = teclat.nextDouble();
+            break;
+        case 2:
+            material = "ImpresoraResina";
+            System.out.println("Introdueix la quantitat de ml material");
+            quantitatMaterial = teclat.nextDouble();
+        case 3: 
+            material = "TalladoraLaser";
+            System.out.println("Introdueix la superficie del treball");
+            quantitatMaterial = teclat.nextDouble();
+            System.out.println("Introdueix el diametre del treball");
+            diametre = teclat.nextDouble();
+
+        default:
+            break;
+       }
+       if(maquines.obtenirMaquina(codiMaquina) != null){
+            Usuari usuari = usuaris.cercar(alies);
+            if(!treballs.superaTreballsMax(usuari) && maquines.maquinaCompatible(codiMaquina, material) && maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatMaterial, diametre)){
+                try {
+                    Treballs treball = new Treballs(codiTreball, codiMaquina, alies, material, dataHoraActual, durada, quantitatMaterial);
+                    treballs.afegirTreball(treball);
+                    System.out.println("Temps d'espera:" + treballs.tempsEspera(codiMaquina));
+                    System.out.println("Import: " + maquines.costTreball(codiMaquina, durada, quantitatMaterial) );
+                } catch (TreballNoValidException e) {
+                    System.out.println("Error al enviar el treball" + e);
+                }
+            } else if(treballs.superaTreballsMax(usuari)){
+                System.out.println("L'usuari supera el nombre màxim de treballs pendents");
+            } else if(!maquines.maquinaCompatible(codiMaquina, material)){
+                System.out.println("El material no és compatible amb la màquina");
+            } else if(!maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatMaterial, diametre)){
+                System.out.println("La duració o el material superen els límits");
+            }
+       } else {
+        System.out.println("No existeix cap màquina amb el codi indicat");
+       }
+        
     }
 
 /**
@@ -384,7 +453,8 @@ public class ProgramaPrincipal {
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
         if(!maquines.maquinaDisponible(codi)){ 
-            treballs.finalitzarTreball(maquines.obtenirMaquina(codi));
+            Maquina maquina = maquines.obtenirMaquina(codi);
+            treballs.finalitzarTreball(maquina, dataHoraActual);
             System.out.println("S'ha finalitzar correctament");
         } else {
             System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
@@ -395,23 +465,28 @@ public class ProgramaPrincipal {
  * Mètode per mostrar els treballs pendents de tot el taller
  */
     public static void mostrarTreballsTaller (){
-        System.out.println(treballs.treballsPendents()); 
+        System.out.println(treballs.treballsPendents(dataHoraActual)); 
     }
 
 /**
  * Mètode per calcular la factura mensual d'un usuari
  */
     public static void facturaMensual (){
+        teclat.nextLine();
         System.out.println("Indica l'alies de l'usuari");
         String alies = teclat.nextLine();
         System.out.println("Introdueix el mes que vols consultar (1-12):");
         int mes = teclat.nextInt();
         System.out.println("Introdueix l'any:");
         int any = teclat.nextInt();
-        if(usuaris.cercar(alies) != null){
+        YearMonth dataIntroduida = YearMonth.of(any, mes);
+        YearMonth dataActual = YearMonth.from(dataHoraActual);
+        if(usuaris.cercar(alies) != null || dataIntroduida.isBefore(dataActual)){
             System.out.println(treballs.facturaMensual(alies, mes, any, maquines, usuaris));
-        } else {
+        } else if (usuaris.cercar(alies) == null) {
             System.out.println("No s'ha trobat a l'usuari");
+        } else {
+            System.out.println("Introdueix una data anterior a l'actual");
         }
     }
 
@@ -434,8 +509,19 @@ public class ProgramaPrincipal {
         int mes2 = teclat.nextInt();
         System.out.println("Indica l'any");
         int any2 = teclat.nextInt();
-        // Acabar funcion
-
+        LocalDate dataAntiga = LocalDate.of(any1, mes1, dia1);
+        LocalDateTime dataAntigaHora = dataAntiga.atStartOfDay();
+        LocalDate dataPosterior = LocalDate.of(any2, mes2, dia2);
+        LocalDateTime dataPosteriorHora = dataPosterior.atStartOfDay();
+        LocalDate dataActual = dataHoraActual.toLocalDate();
+        if (dataAntiga.isBefore(dataPosterior)) {
+            System.out.println("La primera data és anterior a la segona");
+        } else if(dataPosterior.isAfter(dataActual)){
+            System.out.println("La data posterior és futura a l'actual");
+        } else {
+            System.out.println(treballs.recaptacioTaller(dataAntigaHora, dataPosteriorHora, maquines, usuaris));
+        }
+        
     }
 
 
@@ -459,7 +545,12 @@ public class ProgramaPrincipal {
         int any2 = teclat.nextInt();
         LocalDateTime data1 = LocalDateTime.of(any1, mes1, dia1, 0, 0);
         LocalDateTime data2 = LocalDateTime.of(any2, mes2, dia2, 0, 0);
-        System.out.println(treballs.horesUsEntreDuesDates(data1, data2));
+        LocalDateTime dataActual = dataHoraActual;
+        if (data1.isBefore(data2) && !data2.isAfter(dataActual) ) {
+            System.out.println(treballs.horesUsEntreDuesDates(data1, data2, maquines));
+        } else {
+            System.out.println("Les dates no són correctes");
+        }
 
     }
 
@@ -468,7 +559,7 @@ public class ProgramaPrincipal {
  * Mètode per calcular l’usuari d’un cert tipus que ha fet servir més hores de màquina
  */
     public static void mesHoresUsuari (){
-        // Acabar funcion
+        
     }
 
 // MAIN

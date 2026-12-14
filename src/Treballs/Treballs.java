@@ -24,17 +24,17 @@ public class Treballs implements Serializable {
     private double quantitatMaterial;
     private EstatTreball estat;
 
-    /**
-     * Constructor d'un nou treball.
-     * @param codi codi del treball
-     * @param codiMaquina codi de la màquina
-     * @param aliesUsuari alies de l'usuari
-     * @param material tipus de material
-     * @param dataSollicitud data de sol·licitud
-     * @param durada durada en hores
-     * @param quantitatMaterial quantitat de material
-     * @throws TreballNoValidException si les dades no són vàlides
-     */
+/**
+* Constructor d'un nou treball.
+* @param codi codi del treball
+* @param codiMaquina codi de la màquina
+* @param aliesUsuari alies de l'usuari
+* @param material tipus de material
+* @param dataSollicitud data de sol·licitud
+* @param durada durada en hores
+* @param quantitatMaterial quantitat de material
+* @throws TreballNoValidException si les dades no són vàlides
+*/
     public Treballs(int codi, int codiMaquina, String aliesUsuari,
             String material, LocalDateTime dataSollicitud,
             double durada, double quantitatMaterial)
@@ -75,63 +75,63 @@ public class Treballs implements Serializable {
     }
     
 
-    /** @return codi del treball */
+/** @return codi del treball */
     public int getCodi() {
         return codi;
     }
 
-    /** @return codi de la màquina */
+/** @return codi de la màquina */
     public int getCodiMaquina() {
         return codiMaquina;
     }
 
-    /** @return alies de l'usuari */
+/** @return alies de l'usuari */
     public String getAliesUsuari() {
         return aliesUsuari;
     }
 
-    /** @return material del treball */
+/** @return material del treball */
     public String getMaterial() {
         return material;
     }
 
-    /** @return data de sol·licitud */
+/** @return data de sol·licitud */
     public LocalDateTime getDataSollicitud() {
         return dataSollicitud;
     }
 
-    /** @return data de finalització */
+/** @return data de finalització */
     public LocalDateTime getDataFi() {
         return dataFi;
     }
 
-    /** @return durada en hores */
+/** @return durada en hores */
     public double getDurada() {
         return durada;
     }
 
-    /** @return quantitat de material */
+/** @return quantitat de material */
     public double getQuantitatMaterial() {
         return quantitatMaterial;
     }
 
-    /** @return estat del treball */
+/** @return estat del treball */
     public EstatTreball getEstat() {
         return estat;
     }
 
-    /**
-     * Comprovra si el treball encara no ha acabat.
-     * @return true si esta pendent o en curs
-     */
+/**
+* Comprovra si el treball encara no ha acabat.
+* @return true si esta pendent o en curs
+*/
     public boolean esPendent() {
         return estat != EstatTreball.ACABAT;
     }
 
-    /**
-     * Inicia el treball.
-     * @throws TreballNoValidException si no esta pendent
-     */
+/**
+* Inicia el treball.
+* @throws TreballNoValidException si no esta pendent
+*/
     public void iniciar() throws TreballNoValidException {
         if (estat == EstatTreball.PENDENT) {
             estat = EstatTreball.EN_CURS;
@@ -140,11 +140,11 @@ public class Treballs implements Serializable {
         }
     }
 
-    /**
-     * Finalitza el treball.
-     * @param data data de finalitzacio
-     * @throws TreballNoValidException si no es pot finalitzar
-     */
+/**
+* Finalitza el treball.
+* @param data data de finalitzacio
+* @throws TreballNoValidException si no es pot finalitzar
+*/
     public void finalitzar(LocalDateTime data)
             throws TreballNoValidException {
 
@@ -160,6 +160,10 @@ public class Treballs implements Serializable {
         dataFi = data;
     }
 
+/**
+ * Mètode per fer una copia d'una instància de treballs
+ * @return una copia de la instància
+ */    
     public Treballs copia(){
         Treballs t;
         try{
@@ -174,19 +178,19 @@ public class Treballs implements Serializable {
         
     }
 
-    /**
-     * Métode per calcular el cost d'un trebaññ
-     * @param llista_t llista amb les maquines disponibles
-     * @return cost
-     */
+/**
+* Métode per calcular el cost d'un trebaññ
+* @param llista_t llista amb les maquines disponibles
+* @return cost
+*/
     public double costTreball(LlistaMaquina llistaM, LlistaUsuaris llistaU){
         return llistaU.cercar(aliesUsuari).calcularImport(llistaM.obtenirMaquina(codiMaquina).calcularCost(durada, quantitatMaterial));
     }
     
-    /**
-     * Retorna les dades del treball.
-     * @return informació del treball
-     */
+/**
+* Retorna les dades del treball.
+* @return informació del treball
+*/
     @Override
     public String toString() {
         return "Codi: " + codi

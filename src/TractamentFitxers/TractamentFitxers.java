@@ -9,21 +9,23 @@ import Usuaris.*;
 
 
 
+
 public class TractamentFitxers {
     private LlistaUsuaris llistaU;
     private LlistaMaquina llistaM;
     private LlistaTreballs llistaT;
     final static int MAX = 50;
     
-    /**
-     * 
-     * @param docU
-     * @param docM
-     * @param docT
-     * @throws EOFException
-     * @throws IOException
-     * @throws ClassNotFoundException
-     */
+/**
+* Constructor de la classe TractamentFitxers
+*
+* @param docU nom fitxer usuaris
+* @param docM nom fitxer màquines
+* @param docT nom fitxer treballs
+* @throws EOFException
+* @throws IOException
+* @throws ClassNotFoundException
+*/
     public TractamentFitxers(String docU, String docM, String docT) throws EOFException, IOException,
     ClassNotFoundException{
         llistaU = new LlistaUsuaris(MAX);
@@ -68,12 +70,10 @@ public class TractamentFitxers {
  * @param docT nom del fitxer de treballs
  * @throws IOException
  */   
-/** 
     public void guardarDocuments(String docU, String docM, String docT) throws IOException{
         llistaU.escriureUsuaris(docU);
         llistaM.escriureMaquines(docM);
-        llistaT.escriureTreballs(docT);
+        EscripturaTreballs.guardarTreballs(docT, llistaT);
     }
-*/
 }
 

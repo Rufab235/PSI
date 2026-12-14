@@ -77,9 +77,7 @@ public class TalladoraLaser extends Maquina{
  * @return un booleà que indica si s'ha superat o el límit
  */    
     public boolean superaLimits(double durada, double material){
-        if(material > amplada*profunditat || durada > MAX_HORA){
-            return false;
-        } else return true;
+         return material <= amplada * profunditat && durada <= MAX_HORA;
     }
      
 }

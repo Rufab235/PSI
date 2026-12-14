@@ -12,42 +12,43 @@ public class Estudiant extends Usuari{
         this.anyInici = anyInici;
     }
 
-     /**
-     * @return l'ensenyament de l'estudiant
-     */
+/**
+* @return l'ensenyament de l'estudiant
+*/
     public String getEnsenyament() {
         return ensenyament;
     }
-    /**
-     * @return l'any d'inici dels estudis
-     */
+
+/**
+* @return l'any d'inici dels estudis
+*/
     public int getAnyInici() {
         return anyInici;
     }
 
-    /**
-     * Calcula l'import final aplicant un 50% de descompte.
-     *
-     * @param cost cost d'ús del treball
-     * @return la meitat del cost
-     */
-    @Override
+/**
+* Calcula l'import final aplicant un 50% de descompte.
+*
+* @param cost cost d'ús del treball
+* @return la meitat del cost
+*/
+@Override
     public double calcularImport(double cost) {
         return cost * 0.5;
     }
 
-    /**
-     * @return nombre màxim de treballs pendents (2)
-     */
-    @Override
+/**
+* @return nombre màxim de treballs pendents (2)
+*/
+@Override
     public int getMaxPendents() {
         return MAXTREBALLS;
     }
 
-    /**
-     * @return text amb les dades de l'usuari i les pròpies de l'estudiant
-     */
-    @Override
+/**
+* @return text amb les dades de l'usuari i les pròpies de l'estudiant
+*/
+@Override
     public String toString() {
         return super.toString() + ", ensenyament: " + ensenyament + ", any d'inici: " + anyInici;
     }

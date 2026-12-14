@@ -142,11 +142,11 @@ public class LlistaMaquina {
         }
     }
 
-    /**
-     * Métode per obtenir l'instància d'una certa màquina amb codi
-     * @param codi
-     * @return
-     */
+/**
+* Métode per obtenir l'instància d'una certa màquina amb codi
+* @param codi
+* @return
+*/
     public Maquina obtenirMaquina(int codi){
         for (int i = 0; i < nElem; i++){
             if(llistaMaquina[i].getid() == codi){
@@ -169,12 +169,12 @@ public class LlistaMaquina {
 
 
     
-    /**
-     * Retorna una nova llista només amb les màquines d'un tipus.
-     * 
-     * @param tipus tipus de màquina a filtrar
-     * @return nova llista amb les màquines del tipus indicat
-     */
+/**
+* Retorna una nova llista només amb les màquines d'un tipus.
+* 
+* @param tipus tipus de màquina a filtrar
+* @return nova llista amb les màquines del tipus indicat
+*/
     public Maquina liniaMaquina(String linia){
         String[] trossos = linia.split(";");
         Maquina m = null;
@@ -188,12 +188,55 @@ public class LlistaMaquina {
         return m;
     }
 
-    /**
-     * Funcio per passar una variable tipus maquina a linia
-     * 
-     * @param m
-     * @return linia amb els parametres de la maquina
-     */
+/**
+ * Mètode per comprovar si una maquina és compatible amb un treball
+ * @param codi codi de la màquina
+ * @param material material del treball
+ * @return booleà que indica si és compatible
+ */    
+    public boolean maquinaCompatible(int codi, String material){
+        Maquina maquina = obtenirMaquina(codi);
+        if(maquina.getModel().equals(material)){
+            return true;
+        }
+        return false;
+    }
+
+/**
+ * Mètode per comprovar que la durada i el material son correctes 
+ * @param codi codi de la màquina
+ * @param durada durada del treball
+ * @param quantitat quantitat de material
+ * @param diametre diametre del treball
+ * @return booleà que indica si és correcte o no
+ */    
+    public boolean duradaMaterialCorrectes (int codi, double durada, double quantitat, double diametre){
+        Maquina maquina = obtenirMaquina(codi);
+        if(maquina.getModel().equals("TalladoraLaser") || maquina.getModel().equals("ImpresoraResina")){
+            return maquina.superaLimits(durada, quantitat);
+        } else {
+            return maquina.superaLimits(durada, quantitat, diametre);
+        }
+    }
+
+/**
+ * Mètode per calcular el cost d'un treball
+ * @param codi codi de la màquina
+ * @param durada durada del treball
+ * @param quantMaterial quantitat de material
+ * @return el cost d'un treball
+ */    
+    public double costTreball (int codi, double durada, double quantMaterial){
+        Maquina maquina = obtenirMaquina(codi);
+        return maquina.calcularCost(durada, quantMaterial);
+    }
+
+/**
+* Funcio per passar una variable tipus maquina a linia
+* 
+* @param m
+* @return linia amb els parametres de la maquina
+*/
     public String maquinaLinia(Maquina m){
         String linia = "";
         if (m instanceof Filament){
@@ -206,17 +249,22 @@ public class LlistaMaquina {
         return linia;
     }
 
+/**
+ * Mètode per comptar el num de màquines al fitxer
+ * @param nomFit nom del fitxer
+ * @return num de màquines
+ */    
     public static int comptarMaquines(String nomFit){
         int comp = 0;
         return comp;
     }
 
-    /**
-     * Rep el nom del fitxer, quantes linies vol llegir i ho transforma en una taula de maquines
-     * 
-     * @param nomFitxer     Nom del fitxer a llegir
-     * @param numLinies     Nombre de linies a llegir del fitxer
-     */
+/**
+* Rep el nom del fitxer, quantes linies vol llegir i ho transforma en una taula de maquines
+* 
+* @param nomFitxer     Nom del fitxer a llegir
+* @param numLinies     Nombre de linies a llegir del fitxer
+*/
     public void llegirMaquines(String nomFitxer) throws IOException{
         BufferedReader entrada = null;
         try {
@@ -233,11 +281,11 @@ public class LlistaMaquina {
         }
     }
 
-    /**
-     * Rep el nom del fitxer, quantes linies vol escriure i ho transforma en una taula de maquines
-     * 
-     * @param nomFitxer Nom del fitxer a escriure
-     */
+/**
+* Rep el nom del fitxer, quantes linies vol escriure i ho transforma en una taula de maquines
+* 
+* @param nomFitxer Nom del fitxer a escriure
+*/
     public void escriureMaquines(String nomFitxer) throws FileNotFoundException, IOException{
         BufferedWriter sortida = null;
         String linia = "";

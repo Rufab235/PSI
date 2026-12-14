@@ -48,7 +48,7 @@ public class LlistaUsuaris {
     }
 
 /**
- * Mètode per mostrar la informació de les maquines d'un tipus
+ * Mètode per mostrar la informació dels usuaris d'un tipus
  * 
  * @param tipus     Tipus d'usuari que es vol mostrar
  * @return Cadena de text amb la informació del tipus d'usuari que es passa per paràmetre
@@ -142,6 +142,9 @@ public class LlistaUsuaris {
         }
         return filtrada;
     }
+
+    
+
     /**
      * Funcio que rep una linia y transforma amb els parametres en classe Usuari
      * @param linia
@@ -279,6 +282,7 @@ public class LlistaUsuaris {
         }
     }
     }
+
     
 }
 

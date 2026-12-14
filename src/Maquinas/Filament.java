@@ -90,9 +90,9 @@ public class Filament extends Maquina {
  * @return un booleà que indica si supera el límit o no
  */    
     public boolean superaLimits(double durada, double material, double diametre2){
-        if(material > volumMax() || diametre2 > getDiamFil() || durada > MAX_HORA){
-            return false;
-        } else return true;
+        return material <= volumMax()
+            && diametre2 <= getDiamFil()
+            && durada <= MAX_HORA;
     }
 
 

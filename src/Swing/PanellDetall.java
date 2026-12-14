@@ -16,9 +16,9 @@ public class PanellDetall extends JPanel {
 
     private JTextArea text;
 
-    /**
-     * Crea el panell buit, amb un missatge inicial.
-     */
+/**
+* Crea el panell buit, amb un missatge inicial.
+*/
     public PanellDetall() {
         setLayout(new BorderLayout(5, 5));
         setPreferredSize(new Dimension(300, 0));
@@ -38,13 +38,13 @@ public class PanellDetall extends JPanel {
         add(new JScrollPane(text), BorderLayout.CENTER);
     }
 
-    /**
-     * Mostra el detall d'una màquina: dades, treball en curs i treballs pendents
-     * amb el temps d'espera de cadascun.
-     *
-     * @param m       màquina seleccionada
-     * @param llistaT llista de tots els treballs del taller
-     */
+/**
+* Mostra el detall d'una màquina: dades, treball en curs i treballs pendents
+* amb el temps d'espera de cadascun.
+*
+* @param m       màquina seleccionada
+* @param llistaT llista de tots els treballs del taller
+*/
     public void mostrarMaquina(Maquina m, LlistaTreballs llistaT) {
         String detall = "DADES\n" + m.toString() + "\n\n";
 

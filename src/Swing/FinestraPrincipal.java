@@ -15,22 +15,33 @@ import Usuaris.*;
 import Treballs.*;
 
 
-public class FinestraPrincipal extends JFrame {
-    private static final long serialVersionUID = 1L;
+/**
+ * Constructor de Finestra Principal
+ * FinestraPrincipal
+ */
+    public class FinestraPrincipal extends JFrame {
+        private static final long serialVersionUID = 1L;
 
-    private PanellFiltres panellFiltres; 
-    private JPanel panellCuadri;
-    private PanellDetall panellDetalls;
-    private JButton[] maquines;
-    private int numMaquines;
+        private PanellFiltres panellFiltres; 
+        private JPanel panellCuadri;
+        private PanellDetall panellDetalls;
+        private JButton[] maquines;
+        private int numMaquines;
     
 
+/**
+ * Mètode per inicialitzar la finestra principal
+ * @param titol titol de la finestra
+ */    
     public FinestraPrincipal(String titol){
         super(titol);
         inicialitzarFinestra();
         this.setVisible(true);
     }
 
+/**
+ * Mètode per inicialitzar la finestra 
+*/    
     public void inicialitzarFinestra(){
         this.setLocation(500, 250);
         this.setSize(500, 300);
@@ -41,6 +52,9 @@ public class FinestraPrincipal extends JFrame {
         iniLlegenda();
     }
 
+/**
+ * Mètode per inicialitzar la llegenda
+*/    
     public void iniLlegenda(){
         JPanel llegenda = new JPanel();
         llegenda.setLayout(new FlowLayout(FlowLayout.CENTER));
@@ -59,6 +73,11 @@ public class FinestraPrincipal extends JFrame {
         this.add(llegenda, BorderLayout.SOUTH);
     }
 
+/**
+ * Mètode per inicialitzar el panell de filtres
+ * @param llistaM llista de màquines
+ * @param llistaT llista de treballs
+ */    
     public void iniPanellFiltres(LlistaMaquina llistaM, LlistaTreballs llistaT) {      
         panellFiltres = new PanellFiltres(llistaM);        
         panellFiltres.afegirListener(new ActionListener() {
@@ -71,12 +90,20 @@ public class FinestraPrincipal extends JFrame {
         this.repaint();
     }
 
+/**
+ * Mètode per inicialitzar el panell de detalls
+*/    
     public void iniPanellDetalls(){
         panellDetalls = new PanellDetall();
         this.add(panellDetalls, BorderLayout.WEST);
 
     }
     
+/**
+ * Mètode per refrescar la cuadrícula
+ * @param llistaM llista de màquines
+ * @param llistaT llista de treballs
+ */    
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
         panellCuadri.removeAll();
         for(int i = 0; i<numMaquines; i++){
@@ -92,7 +119,12 @@ public class FinestraPrincipal extends JFrame {
         panellCuadri.repaint();
         }
 
-    public void iniGraellaMaquines(LlistaMaquina llistaM, LlistaTreballs llistaT){
+/**
+ * Mètode per inicialitzar la graella de màquines
+ * @param llistaM llista de màquines
+ * @param llistaT llista de treballs
+ */    
+        public void iniGraellaMaquines(LlistaMaquina llistaM, LlistaTreballs llistaT){
 
        panellCuadri = new JPanel();
        numMaquines = llistaM.getNelem();

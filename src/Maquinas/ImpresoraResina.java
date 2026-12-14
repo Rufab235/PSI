@@ -60,8 +60,6 @@ public class ImpresoraResina extends Maquina {
  * @return un booleà que indica si es supera els límits o no
  */    
     public boolean superaLimits(double durada, double material){
-        if(material > capacitat || durada > MAXHORES){
-            return false;
-        } else return true;
+        return material <= capacitat && durada <= MAXHORES;
     }
 }

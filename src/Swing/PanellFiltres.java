@@ -16,10 +16,10 @@ public class PanellFiltres extends JPanel {
     private JComboBox<String> tipus;
     private JComboBox<String> laboratori;
 
-    /**
-     * Constructor del panell de filtres.
-     * @param maquines llista de màquines
-     */
+/**
+* Constructor del panell de filtres.
+* @param maquines llista de màquines
+*/
     public PanellFiltres(LlistaMaquina maquines) {
         setLayout(new FlowLayout());
 
@@ -36,10 +36,10 @@ public class PanellFiltres extends JPanel {
         add(laboratori);
     }
 
-    /**
-     * Afegeix els laboratoris sense repetir-los.
-     * @param maquines llista de màquines
-     */
+/**
+* Afegeix els laboratoris sense repetir-los.
+* @param maquines llista de màquines
+*/
     private void carregarLaboratoris(LlistaMaquina maquines) {
         laboratori.addItem("Tots");
 
@@ -59,20 +59,20 @@ public class PanellFiltres extends JPanel {
         }
     }
 
-    /**
-     * Avisa la finestra quan canvia algun filtre.
-     * @param oient listener de la finestra
-     */
+/**
+* Avisa la finestra quan canvia algun filtre.
+* @param oient listener de la finestra
+*/
     public void afegirListener(ActionListener oient) {
         tipus.addActionListener(oient);
         laboratori.addActionListener(oient);
     }
 
-    /**
-     * Comprova si la màquina compleix els filtres.
-     * @param maquina màquina que volem comprovar
-     * @return true si s'ha de mostrar
-     */
+/**
+* Comprova si la màquina compleix els filtres.
+* @param maquina màquina que volem comprovar
+* @return true si s'ha de mostrar
+*/
     public boolean compleixFiltres(Maquina maquina) {
 
         if (maquina == null) {
