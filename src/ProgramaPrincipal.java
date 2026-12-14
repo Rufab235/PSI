@@ -1,3 +1,4 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -307,10 +308,18 @@ public class ProgramaPrincipal {
        System.out.println("Indica l'àlies de l'usuari");
        String alies = teclat.nextLine();
        if(usuaris.cercar(alies) == null){ 
-            demanarInfoUsuari();
+            demanarInfoUsuari(alies);
+            if(usuaris.cercar(alies) == null){
+                System.out.println("No s'ha pogut registrar el nou usuari");
+                return;
+            }
        }
        System.out.println("Introdueix el codi del treball");
        int codiTreball = teclat.nextInt();
+       if(treballs.existeixTreball(codiTreball)){
+        System.out.println("El treball ja existeix");
+        return ;
+       }
        System.out.println("Introdueix el codi de la maquina");
        int codiMaquina = teclat.nextInt();
        System.out.println("Introdueix el material de la maquina");
@@ -321,23 +330,36 @@ public class ProgramaPrincipal {
        String material = "";
        double quantitatMaterial = -1;
        double diametre = -1;
+       double quantitatValidacio = 0;
        switch (opcio) {
         case 1:
-            material = "Filament";
-            System.out.println("Introdueix el volum del treball");
+            material = "filament";
+            System.out.println("Introdueix el volum de la peça en mm cubics");
+            quantitatValidacio = teclat.nextDouble();
+            System.out.println("Introdueix la quantitat de g material");
             quantitatMaterial = teclat.nextDouble();
+            if(!(quantitatMaterial > 0 && Double.isFinite(quantitatMaterial))){
+                System.out.println("Quantitat no valida");
+                return;
+            }
+            System.out.println("Introdueix el diametre del filament");
+            diametre = teclat.nextDouble();
             break;
         case 2:
-            material = "ImpresoraResina";
+            material = "resina";
             System.out.println("Introdueix la quantitat de ml material");
             quantitatMaterial = teclat.nextDouble();
+            if(!(quantitatMaterial > 0 && Double.isFinite(quantitatMaterial))){
+                System.out.println("Quantitat no valida");
+                return;
+            }
+            quantitatValidacio = quantitatMaterial;
             break;
         case 3: 
-            material = "TalladoraLaser";
+            material = "cap";
             System.out.println("Introdueix la superficie del treball");
-            quantitatMaterial = teclat.nextDouble();
-            System.out.println("Introdueix el diametre del treball");
-            diametre = teclat.nextDouble();
+            quantitatValidacio = teclat.nextDouble();
+            quantitatMaterial = 0;
             break;
 
         default:
@@ -345,12 +367,19 @@ public class ProgramaPrincipal {
        }
        if(maquines.obtenirMaquina(codiMaquina) != null){
             Usuari usuari = usuaris.cercar(alies);
-            if(!treballs.superaTreballsMax(usuari) && maquines.maquinaCompatible(codiMaquina, material) && maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatMaterial, diametre)){
+            if(!treballs.superaTreballsMax(usuari) && maquines.maquinaCompatible(codiMaquina, material) && maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatValidacio, diametre)){
                 try {
+                    double tempsEspera = treballs.tempsEspera(codiMaquina);
                     Treballs treball = new Treballs(codiTreball, codiMaquina, alies, material, dataHoraActual, durada, quantitatMaterial);
                     treballs.afegirTreball(treball);
-                    System.out.println("Temps d'espera:" + treballs.tempsEspera(codiMaquina));
-                    System.out.println("Import: " + maquines.costTreball(codiMaquina, durada, quantitatMaterial) );
+                    if(treballs.existeixTreball(codiTreball)){
+                        System.out.println("Temps d'espera:" + tempsEspera);
+                        System.out.println("Import: " + treball.costTreball(maquines, usuaris) );
+                    }
+                    else{
+                        System.out.println("La taula de treballs està plena");
+                        return;
+                    }
                 } catch (TreballNoValidException e) {
                     System.out.println("Error al enviar el treball" + e);
                 }
@@ -358,7 +387,7 @@ public class ProgramaPrincipal {
                 System.out.println("L'usuari supera el nombre màxim de treballs pendents");
             } else if(!maquines.maquinaCompatible(codiMaquina, material)){
                 System.out.println("El material no és compatible amb la màquina");
-            } else if(!maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatMaterial, diametre)){
+            } else if(!maquines.duradaMaterialCorrectes(codiMaquina, durada, quantitatValidacio, diametre)){
                 System.out.println("La duració o el material superen els límits");
             }
        } else {
@@ -370,9 +399,7 @@ public class ProgramaPrincipal {
 /**
  * Mètode auxiliar per demanar la informació d'un usuari
  */
-    public static void demanarInfoUsuari (){
-        System.out.println("Indica el seu alies");
-        String alies = teclat.nextLine();
+    public static void demanarInfoUsuari (String alies){
         System.out.println("Indica el seu nom");
         String nom = teclat.nextLine();
         System.out.println("Indica el seu correu");
@@ -388,7 +415,14 @@ public class ProgramaPrincipal {
                 System.out.println("Indica l'ensenyament");
                 String ensenyament = teclat.nextLine();
                 System.out.println("Indica l'any d'inici");
-                int any = teclat.nextInt();
+                int any;
+                try{
+                    any = teclat.nextInt();
+                }catch(InputMismatchException e){
+                    System.out.println("Format no valid");
+                    teclat.nextLine();
+                    return;
+                }
                 String textEst = "Estudiant;" + alies + ";" + nom + ";" + correu + ";" + ensenyament + ";" + any;
                 Estudiant nouEst = (Estudiant) usuaris.liniaUsuaris(textEst);
                 usuaris.afegir(nouEst);
@@ -400,7 +434,7 @@ public class ProgramaPrincipal {
                 String departament = teclat.nextLine();
                 System.out.println("Indica el codi del projecte");
                 String codiProjecte = teclat.nextLine();
-                String textInv = "Investigador;" + alies + ";" + nom + ";" + correu + ";" + departament + ";" + codiProjecte;
+                String textInv = "Investigadors;" + alies + ";" + nom + ";" + correu + ";" + departament + ";" + codiProjecte;
                 Investigadors nouInv = (Investigadors) usuaris.liniaUsuaris(textInv);
                 usuaris.afegir(nouInv);
                 break;

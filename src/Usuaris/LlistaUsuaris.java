@@ -97,17 +97,20 @@ public class LlistaUsuaris {
      */
     public boolean afegir(Usuari u){
         boolean afegit = false;
-        int pos = trobarPosicio(u.getAlies());
-        boolean repetit = (pos < numUsuaris && usuaris[pos].getAlies().equals(u.getAlies()));
-        if (!repetit && numUsuaris < usuaris.length) {
-            for (int i = numUsuaris; i > pos; i--) {
-                usuaris[i] = usuaris[i - 1];
+        if(u != null){
+            int pos = trobarPosicio(u.getAlies());
+            boolean repetit = (pos < numUsuaris && usuaris[pos].getAlies().equals(u.getAlies()));
+            if (!repetit && numUsuaris < usuaris.length) {
+                for (int i = numUsuaris; i > pos; i--) {
+                    usuaris[i] = usuaris[i - 1];
+                }
+                usuaris[pos] = u;
+                numUsuaris++;
+                afegit = true;
             }
-            usuaris[pos] = u;
-            numUsuaris++;
-            afegit = true;
         }
-        return afegit;
+        return afegit;    
+        
     }
 
     /**
@@ -147,18 +150,30 @@ public class LlistaUsuaris {
      * @return
      */
     public Usuari liniaUsuaris(String linia){
-        String[] trossos = linia.split(";");                        //el primer element es el tipus
+        String[] trossos = linia.split(";",-1);                        //el primer element es el tipus
         Usuari u = null;
-        if(trossos[0].equals("Estudiant")){
-            u = new Estudiant(trossos[1], trossos[2], trossos[3], trossos[4], Integer.parseInt(trossos[5]));
+        boolean espaiBlanc = false;
+        if(trossos.length == 6){
+            for(int i = 0; i<6; i++){
+                if(trossos[i].isBlank()) espaiBlanc = true;
+            }
+            if(!espaiBlanc){
+                    if(trossos[0].equals("Estudiant")){
+                        try{
+                            Integer.parseInt(trossos[5]);
+                        }catch(NumberFormatException e){
+                            return null;
+                        }
+                        u = new Estudiant(trossos[1], trossos[2], trossos[3], trossos[4], Integer.parseInt(trossos[5]));
+                    }
+                    else if (trossos[0].equals("Investigadors")){
+                        u = new Investigadors(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
+                    }
+                    else if(trossos[0].equals("EmpresaExterna")){
+                        u = new EmpresaExterna(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
+                    }
+            }
         }
-        else if (trossos[0].equals("Investigadors")){
-            u = new Investigadors(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
-        }
-        else{
-            u = new EmpresaExterna(trossos[1], trossos[2], trossos[3], trossos[4], trossos[5]);
-        }
-        
         return u;
     }
 
@@ -252,7 +267,7 @@ public class LlistaUsuaris {
                 
                 } 
                 else if(usuaris[i] instanceof EmpresaExterna){
-                    linea = "Empresa Externa;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((EmpresaExterna)usuaris[i]).getCif()+";"+((EmpresaExterna)usuaris[i]).getPersonaContacte();
+                    linea = "EmpresaExterna;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((EmpresaExterna)usuaris[i]).getCif()+";"+((EmpresaExterna)usuaris[i]).getPersonaContacte();
                 }
                 sortida.write(linea);
                 sortida.newLine();
