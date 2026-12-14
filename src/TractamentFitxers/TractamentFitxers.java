@@ -1,7 +1,6 @@
 package TractamentFitxers;
 
 import java.io.*;
-import java.io.ObjectInputStream.GetField;
 
 import Maquinas.*;
 import Treballs.*;

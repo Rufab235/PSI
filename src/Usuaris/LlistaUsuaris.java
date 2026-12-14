@@ -1,10 +1,6 @@
 package Usuaris;
 import java.io.*;
 
-import Maquinas.Filament;
-import Maquinas.ImpresoraResina;
-import Maquinas.TalladoraLaser;
-
 public class LlistaUsuaris {
     private Usuari[] usuaris;
     private int numUsuaris;
