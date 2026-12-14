@@ -26,7 +26,7 @@ public class ProgramaPrincipal {
 */    
     public static void carregarDades(){ 
         try {
-            fitxers = new TractamentFitxers("src/Documents/usuaris_exemple.txt", "src/Documents/maquines_impressio.txt", "src/Documents/treballs.txt");
+            fitxers = new TractamentFitxers("src/Documents/usuaris_exemple.txt", "src/Documents/maquines_impressio.txt", "src/Documents/treballs.dat");
             usuaris = fitxers.getLlistaU();
             maquines = fitxers.getLlistaM();
             treballs = fitxers.getLlistaT();
@@ -45,7 +45,7 @@ public class ProgramaPrincipal {
         teclat.nextLine();
         if(opcio == 1){
             try{
-                fitxers.guardarDocuments("usuaris_exemple.txt", "maquines_exemple.txt", "treballs_exemple.txt");
+                fitxers.guardarDocuments("src/Documents/usuaris_exemple.txt", "src/Documents/maquines_impressio.txt", "src/Documents/treballs.dat");
                 System.out.println("Dades guardades correctament");
             } catch (IOException e){
                 System.out.println("Error en guardar les dades: " + e.getMessage());
@@ -203,6 +203,7 @@ public class ProgramaPrincipal {
                 System.out.println("Indica una opció vàlida");
             break;
         }
+        System.out.println(text);
         }
     }
 
@@ -330,12 +331,14 @@ public class ProgramaPrincipal {
             material = "ImpresoraResina";
             System.out.println("Introdueix la quantitat de ml material");
             quantitatMaterial = teclat.nextDouble();
+            break;
         case 3: 
             material = "TalladoraLaser";
             System.out.println("Introdueix la superficie del treball");
             quantitatMaterial = teclat.nextDouble();
             System.out.println("Introdueix el diametre del treball");
             diametre = teclat.nextDouble();
+            break;
 
         default:
             break;
@@ -437,12 +440,17 @@ public class ProgramaPrincipal {
     public static void iniciarSegTreball (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        if(maquines.maquinaDisponible(codi)){ 
-            treballs.iniciarSeguentTreballPendent(maquines.obtenirMaquina(codi));
-            System.out.println("S'ha iniciat correctament");
+        if(maquines.existeixCodi(codi)){
+            if(maquines.maquinaDisponible(codi)){ 
+                treballs.iniciarSeguentTreballPendent(maquines.obtenirMaquina(codi));
+                System.out.println("S'ha iniciat correctament");
+            } else {
+                System.out.println("No s'ha trobat el codi de la maquina o no es troba disponible");
+            }
         } else {
-            System.out.println("No s'ha trobat el codi de la maquina o no es troba disponible");
+            System.out.println("No existeix cap màquina amb aquest codi");
         }
+        
     }
 
 /**
@@ -451,13 +459,18 @@ public class ProgramaPrincipal {
     public static void finalitzarTreball (){
         System.out.println("Indica el codi de la maquina");
         int codi = teclat.nextInt();
-        if(!maquines.maquinaDisponible(codi)){ 
-            Maquina maquina = maquines.obtenirMaquina(codi);
-            treballs.finalitzarTreball(maquina, dataHoraActual);
-            System.out.println("S'ha finalitzar correctament");
+        if(maquines.existeixCodi(codi)){
+            if(!maquines.maquinaDisponible(codi)){ 
+                Maquina maquina = maquines.obtenirMaquina(codi);
+                treballs.finalitzarTreball(maquina, dataHoraActual);
+                System.out.println("S'ha finalitzar correctament");
+            } else {
+                System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
+            }  
         } else {
-            System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
-        }
+            System.out.println("No existeix cap màquina amb aquest codi");
+        } 
+        
     }
 
 /**
@@ -513,9 +526,9 @@ public class ProgramaPrincipal {
         LocalDate dataPosterior = LocalDate.of(any2, mes2, dia2);
         LocalDateTime dataPosteriorHora = dataPosterior.atStartOfDay();
         LocalDate dataActual = dataHoraActual.toLocalDate();
-        if (dataAntiga.isBefore(dataPosterior)) {
+        if (dataAntiga.isAfter(dataPosterior)) {
             System.out.println("La primera data és anterior a la segona");
-        } else if(dataPosterior.isAfter(dataActual)){
+        } else if(dataPosterior.isBefore(dataActual)){
             System.out.println("La data posterior és futura a l'actual");
         } else {
             System.out.println(treballs.recaptacioTaller(dataAntigaHora, dataPosteriorHora, maquines, usuaris));
@@ -558,6 +571,29 @@ public class ProgramaPrincipal {
  * Mètode per calcular l’usuari d’un cert tipus que ha fet servir més hores de màquina
  */
     public static void mesHoresUsuari (){
+        System.out.println("Indica el tipus d'usuari a consultar");
+        System.out.println("1. Estudiants; 2. Investigadors; 3. Empreses externes");
+        int opcio = teclat.nextInt();
+        Usuari usuari = null;
+        if(opcio < 1 || opcio > 3){
+            System.out.println("Opció incorrecta");
+        } else {
+                switch (opcio) {
+                case 1:
+                    usuari = treballs.mesHoresUsuari("Estudiants", usuaris);
+                    break;
+                case 2:
+                    usuari = treballs.mesHoresUsuari("Investigadors", usuaris);
+                    break;
+                case 3:
+                    usuari = treballs.mesHoresUsuari("EmpresesExternes", usuaris);
+                    break;
+            
+                default:
+                    break;
+            }
+            System.out.println(usuari.toString());
+        }
         
     }
 
