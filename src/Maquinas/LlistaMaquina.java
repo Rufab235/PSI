@@ -68,7 +68,7 @@ public class LlistaMaquina {
     }
 
 /**
- * 
+ * Métode per comprovar si existeix una maquina amb un cert codi
  * @param codi Codi identificador de la maquina
  * @return booleà si existeix el codi o no
  */
@@ -160,8 +160,9 @@ public class LlistaMaquina {
  * @return  Cadena de text amb les dades de la màquina amb el codi que es passa per paràmetre
  */
     public String dadesMaquina (int codi){
-        
-        return obtenirMaquina(codi).toString();
+        Maquina m = obtenirMaquina(codi);
+        if(m != null) return m.toString();
+        return null;
     }
 
 
@@ -192,12 +193,23 @@ public class LlistaMaquina {
  * @return booleà que indica si és compatible
  */    
     public boolean maquinaCompatible(int codi, String material){
-        Maquina maquina = obtenirMaquina(codi);
-        if(maquina.getModel().equals(material)){
-            return true;
+        boolean compatible = false;
+        if(existeixCodi(codi)){
+            Maquina maquina = obtenirMaquina(codi);
+            if(maquina instanceof Filament && "filament".equals(material)){
+                compatible = true;
+            }
+            if(maquina instanceof ImpresoraResina && "resina".equals(material)){
+                compatible = true;
+            }
+            if(maquina instanceof TalladoraLaser && "cap".equals(material)){
+                compatible = true;
+            }
+            
         }
-        return false;
+        return compatible;
     }
+    
 
 /**
  * Mètode per comprovar que la durada i el material son correctes 
@@ -208,12 +220,16 @@ public class LlistaMaquina {
  * @return booleà que indica si és correcte o no
  */    
     public boolean duradaMaterialCorrectes (int codi, double durada, double quantitat, double diametre){
-        Maquina maquina = obtenirMaquina(codi);
-        if(maquina.getModel().equals("TalladoraLaser") || maquina.getModel().equals("ImpresoraResina")){
-            return maquina.superaLimits(durada, quantitat);
-        } else {
-            return maquina.superaLimits(durada, quantitat, diametre);
+        if(durada>0 && existeixCodi(codi)&&quantitat>0){    
+            Maquina maquina = obtenirMaquina(codi);
+            if(maquina instanceof Filament){
+                if(diametre>0) return maquina.superaLimits(durada, quantitat, diametre);
+                else return false;
+            } else {
+                return maquina.superaLimits(durada, quantitat);
+            }
         }
+        else return false;
     }
 
 /**

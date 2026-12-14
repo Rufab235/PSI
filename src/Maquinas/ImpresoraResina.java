@@ -62,4 +62,11 @@ public class ImpresoraResina extends Maquina {
     public boolean superaLimits(double durada, double material){
         return material <= capacitat && durada <= MAXHORES;
     }
+
+    @Override
+    public String toString() {
+        
+        return super.toString() +"\nCapacitat: "+capacitat
+                                +"\nResolucio: "+resolucio;
+    }
 }

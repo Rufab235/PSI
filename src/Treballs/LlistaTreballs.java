@@ -432,12 +432,12 @@ public class LlistaTreballs implements Serializable {
         double preu;
 
         for(int i = 0; i <nElem; i++){
-               if (llista[i].getDataFi() != null && llista[i].getDataFi().isAfter(data1) && llista[i].getDataFi().isBefore(data2) && llista[i].getEstat() == EstatTreball.ACABAT){
+               if (llista[i].getDataFi() != null && !llista[i].getDataFi().isBefore(data1) && llista[i].getDataFi().isBefore(data2) && llista[i].getEstat() == EstatTreball.ACABAT){
                     Maquina maquina = maquines.obtenirMaquina(llista[i].getCodiMaquina());
                     Usuari usuari = usuaris.cercar(llista[i].getAliesUsuari());
 
                     if(maquina != null && usuari != null){
-                        preu = maquines.costTreball(llista[i].getCodiMaquina(), llista[i].getDurada(), llista[i].getQuantitatMaterial());
+                        preu = llista[i].costTreball(maquines, usuaris);
 
                         if(maquina instanceof Filament){
                             if(usuari instanceof Estudiant){

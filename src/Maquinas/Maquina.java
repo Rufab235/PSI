@@ -81,6 +81,12 @@ public abstract class Maquina {
     public String toString (){
         String text = "\n Codi identificador: " + codi_indentificador + "\n Model:" 
             + model + "\n Num laboratori:" + laboratori;
+        if(usant) text += "\nEstat: Treballant";
+        else text += "\nEstat: Lliure";
+        text += "\n Tipus de maquina: ";
+        if(this instanceof Filament) text += "Filament";
+        else if(this instanceof ImpresoraResina) text += "Resina";
+        else text += "Talladora Laser";
         return text;
     }
 

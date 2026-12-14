@@ -95,6 +95,13 @@ public class Filament extends Maquina {
             && durada <= MAX_HORA;
     }
 
+    @Override
+    public String toString() {
+        return super.toString() + "\nAmplada: " + amplada 
+                                + "\nProfunditat: " + profunditat
+                                + "\nAltura: "+altura
+                                + "\nDiametre del fil: "+diamFil;
+    }
 
     
 }

@@ -80,4 +80,10 @@ public class TalladoraLaser extends Maquina{
          return material <= amplada * profunditat && durada <= MAX_HORA;
     }
      
+    @Override
+    public String toString() {
+        return super.toString() + "\nPotencia: "+potencia
+                                + "\nAmplada: "+amplada
+                                + "\nProfunditat: "+profunditat;
+    }
 }
