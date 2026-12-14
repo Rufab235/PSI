@@ -24,6 +24,11 @@ public class Filament extends Maquina {
     public Filament(int laboratori, String model, int id, boolean usant, double amplada, 
                     double profunditat, double altura, double diamFil){
         super(id, model, laboratori, usant);
+        if (laboratori < 0 || id < 0 || amplada < 0 || profunditat < 0
+            || altura < 0 || diamFil < 0) {
+        throw new IllegalArgumentException("Els paràmetres numèrics no poden ser negatius.");
+    }
+        
         this.amplada = amplada;
         this.profunditat = profunditat;
         this.altura = altura;

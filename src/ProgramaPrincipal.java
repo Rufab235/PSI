@@ -201,7 +201,6 @@ public class ProgramaPrincipal {
                 text = usuaris.mostrarTaulaTipusUsuari("EmpresaExterna");
                 break;
         default:
-                System.out.println("Indica una opció vàlida");
             break;
         }
         System.out.println(text);
@@ -227,19 +226,14 @@ public class ProgramaPrincipal {
         double alçada = teclat.nextDouble();
         System.out.println("Indica el diàmetre");
         double diametre = teclat.nextDouble();
-        while(amplada <= 0 || prof <= 0 || alçada <= 0 || diametre <= 0){
-            System.out.println("Dades incorrectes");
-            System.out.println("Indica amplada");
-            amplada = teclat.nextDouble();
-            System.out.println("Indica la profunditat");
-            prof = teclat.nextDouble();
-            System.out.println("Indica l'alçada");
-            alçada = teclat.nextDouble();
-            System.out.println("Indica el diàmetre");
-            diametre = teclat.nextDouble();
-        }
+        try {
         Filament nova = new Filament(lab, model, codi, false, amplada, prof, alçada, diametre);
         maquines.afegirMaquina(nova);
+        System.out.println("Impressora afegida correctament.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
+        }
     }
 
 /**
@@ -257,14 +251,14 @@ public class ProgramaPrincipal {
         double capacitat = teclat.nextDouble();
         System.out.println("Indica la resolució");
         double resolucio = teclat.nextDouble();
-        while(capacitat <= 0 || resolucio <= 0){
-            System.out.println("Indica la capacitat");
-            capacitat = teclat.nextDouble();
-            System.out.println("Indica la resolució");
-            resolucio = teclat.nextDouble();
+        try {
+            ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
+            maquines.afegirMaquina(nova);
+            System.out.println("Impressora afegida correctament.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
         }
-        ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
-        maquines.afegirMaquina(nova);
     }
 
 /**
@@ -284,16 +278,14 @@ public class ProgramaPrincipal {
         double amplada = teclat.nextDouble();
         System.out.println("Indica la profunditat");
         double prof = teclat.nextDouble();
-        while(potencia <= 0 || amplada <= 0 || prof <= 0){
-            System.out.println("Indica la potència");
-            potencia = teclat.nextDouble();
-            System.out.println("Indica amplada");
-            amplada = teclat.nextDouble();
-            System.out.println("Indica la profunditat");
-            prof = teclat.nextDouble();
+        try {
+            TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
+            maquines.afegirMaquina(nova);
+            System.out.println("Talladora làser afegida correctament.");
+            
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
         }
-        TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
-        maquines.afegirMaquina(nova);
     }
 
 /**

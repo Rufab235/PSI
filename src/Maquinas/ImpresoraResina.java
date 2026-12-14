@@ -20,6 +20,11 @@ public class ImpresoraResina extends Maquina {
     public ImpresoraResina (int laboratori, String model, int id, boolean usant, double capacitat, double resolucio){
         
         super(id, model, laboratori, usant);
+        
+        if (laboratori < 0 || id < 0 || capacitat <= 0 || resolucio <= 0) {
+            throw new IllegalArgumentException("Les dades de la impressora no són vàlides.");
+        }
+
         this.capacitat = capacitat;
         this.resolucio = resolucio;
     }
