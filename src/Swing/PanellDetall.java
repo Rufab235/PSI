@@ -10,7 +10,7 @@ import Treballs.*;
  * les seves dades, el treball en curs i els treballs pendents per ordre,
  * amb el temps d'espera estimat de cadascun.
  */
-public class PanellDetall extends JPanel {
+public final class PanellDetall extends JPanel {
 
     private static final long serialVersionUID = 1L;
 

@@ -9,13 +9,13 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 
-
 import Maquinas.*;
 import Usuaris.*;
 
 public class LlistaTreballs implements Serializable {
     private Treballs[] llista;
     private int nElem;
+    private static final long serialVersionUID = 1L;
 
 /**
  * Constructor de la classe LlistaTreballs
@@ -231,10 +231,12 @@ public class LlistaTreballs implements Serializable {
         return supera;
     }
 
-/**
- * Mètode per iniciar un treball que estaba pendent
- * @param id codi identificador de la maquina
- */    
+
+    /**
+     * Métode per iniciar el següent treball pendent d'una maquina
+     * @param maquina
+     * @return true si s'ha iniciat, false en altre cas
+     */
     public boolean iniciarSeguentTreballPendent(Maquina maquina){
         int i = 0;
         while (!maquina.getUsant() && i<nElem) {
@@ -254,10 +256,12 @@ public class LlistaTreballs implements Serializable {
         return false;
     }
 
-/**
- * Mètode per finalitzar un treball en curs
- * @param id codi identificador del treball
- */    
+    /**
+     * Métode per finalitzar un treball
+     * @param maquina
+     * @param dataActual
+     * @return
+     */
     public boolean finalitzarTreball(Maquina maquina, LocalDateTime dataActual){
         int i = 0;
         while(i<nElem && maquina.getUsant()){

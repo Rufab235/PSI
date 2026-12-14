@@ -15,7 +15,7 @@ import Treballs.*;
  * Constructor de Finestra Principal
  * FinestraPrincipal
  */
-    public class FinestraPrincipal extends JFrame {
+public final class FinestraPrincipal extends JFrame {
         private static final long serialVersionUID = 1L;
 
         private PanellFiltres panellFiltres; 
@@ -40,7 +40,7 @@ import Treballs.*;
 */    
     public void inicialitzarFinestra(){
         this.setLocation(500, 250);
-        this.setSize(500, 300);
+        this.setSize(1100, 700);
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.getContentPane().setBackground(new Color(245, 245, 245));
         this.setLayout(new BorderLayout(10, 10));

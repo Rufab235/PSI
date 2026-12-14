@@ -9,7 +9,7 @@ import Maquinas.*;
 /**
  * Panell per filtrar les màquines del taller.
  */
-public class PanellFiltres extends JPanel {
+public final class PanellFiltres extends JPanel {
 
     static final long serialVersionUID = 1;
 

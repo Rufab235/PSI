@@ -87,6 +87,11 @@ public class ProgramaPrincipal {
     public static int escollirOpcio (){
         int opcio = teclat.nextInt();
         teclat.nextLine();
+        while (opcio < 1 || opcio>17) {
+            System.out.println("Opcio no valida, torna a introduir");
+            opcio = teclat.nextInt();
+            teclat.nextLine();
+        }
 
         return opcio;
     }
@@ -487,6 +492,7 @@ public class ProgramaPrincipal {
                 String textEmpresa = "EmpresaExterna;" + alies + ";" + nom + ";" + correu + ";" + cif + ";" + personaContacte;
                 EmpresaExterna novaEmpresa =(EmpresaExterna) usuaris.liniaUsuaris(textEmpresa);
                 usuaris.afegir(novaEmpresa);
+                break;
         
             default:
                 break;
@@ -580,7 +586,7 @@ public class ProgramaPrincipal {
         } else {
             YearMonth dataIntroduida = YearMonth.of(any, mes);
             YearMonth dataActual = YearMonth.from(dataHoraActual);
-            if(usuaris.cercar(alies) != null && dataIntroduida.isBefore(dataActual)){
+            if(usuaris.cercar(alies) != null && !dataIntroduida.isAfter(dataActual)){
                 System.out.println(treballs.facturaMensual(alies, mes, any, maquines, usuaris));
             } else if (usuaris.cercar(alies) == null) {
                 System.out.println("No s'ha trobat a l'usuari");
@@ -620,7 +626,7 @@ public class ProgramaPrincipal {
         LocalDate dataActual = dataHoraActual.toLocalDate();
         if (dataAntiga.isAfter(dataPosterior)) {
             System.out.println("La primera data és anterior a la segona");
-        } else if(!dataPosterior.isAfter(dataActual)){
+        } else if(dataPosterior.isAfter(dataActual)){
             System.out.println("La data posterior és superior a l'actual; Introdueix una data inferior a l'actual");
         } else {
             System.out.println(treballs.recaptacioTaller(dataAntigaHora, dataPosteriorHora, maquines, usuaris));
