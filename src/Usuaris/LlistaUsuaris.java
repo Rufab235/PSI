@@ -246,6 +246,7 @@ public class LlistaUsuaris {
         try{ 
             //bucle principal escriure al fitxer
             sortida.write("Tipus;Alies;Nom;Correu;Fill1;Fill2");
+            sortida.newLine();
             for(int i = 0; i<numUsuaris;i++){
                 if(usuaris[i] instanceof Estudiant){
                     linea = "Estudiant;" + usuaris[i].getAlies()+";"+usuaris[i].getNom()+";"+usuaris[i].getCorreu()+";"+((Estudiant)usuaris[i]).getEnsenyament()+";"+Integer.toString(((Estudiant)usuaris[i]).getAnyInici());

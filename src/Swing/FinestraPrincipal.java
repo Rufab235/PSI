@@ -1,17 +1,13 @@
 package Swing;
 
-import javax.imageio.plugins.jpeg.JPEGHuffmanTable;
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
-import java.security.Principal;
-import java.util.concurrent.Flow;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
 import Maquinas.*;
 import TractamentFitxers.TractamentFitxers;
-import Usuaris.*;
 import Treballs.*;
 
 
@@ -36,7 +32,7 @@ import Treballs.*;
     public FinestraPrincipal(String titol){
         super(titol);
         inicialitzarFinestra();
-        this.setVisible(true);
+        
     }
 
 /**
@@ -107,9 +103,9 @@ import Treballs.*;
     public void refrescCuadricula(LlistaMaquina llistaM, LlistaTreballs llistaT){
         panellCuadri.removeAll();
         for(int i = 0; i<numMaquines; i++){
-            maquines[i].setText("Codi Maquina: " + llistaM.getMaquina(i).getid()+
-                                        "\n Num. treballs pendents: "+ llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid()));
-            if(llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid())==0) maquines[i].setBackground(new Color(144, 238, 144));
+            maquines[i].setText("<html>Codi Maquina: " + llistaM.getMaquina(i).getid()+
+                                        "<br> Num. treballs pendents: "+ llistaT.treballsPendentsMaquina(llistaM.getMaquina(i).getid())+"</html>");
+            if(!llistaM.getMaquina(i).getUsant()) maquines[i].setBackground(new Color(144, 238, 144));
             else maquines[i].setBackground(new Color(240, 128, 128));
             if (panellFiltres == null || panellFiltres.compleixFiltres(llistaM.getMaquina(i))) { 
                 panellCuadri.add(maquines[i]);
@@ -152,14 +148,15 @@ import Treballs.*;
     public static void main (String [] args){
         // Carregar dades
         
-        FinestraPrincipal f = new FinestraPrincipal("Finestra Principal");
+        FinestraPrincipal f = null;
         TractamentFitxers info;
         try{ 
             info = new TractamentFitxers("src/Documents/usuaris_exemple.txt"
-                    , "src/Documents/maquines_impressio.txt", "src/Documents/treballs.txt");
+                    , "src/Documents/maquines_impressio.txt", "src/Documents/treballs.dat");
+            f = new FinestraPrincipal("Finestra Principal");
             f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
             f.iniGraellaMaquines(info.getLlistaM(), info.getLlistaT());
-            f.iniPanellFiltres(info.getLlistaM(), info.getLlistaT());
+            f.setVisible(true);
         }catch(IOException e){
             System.out.println("Error en tractar els fitxers");
             return;
