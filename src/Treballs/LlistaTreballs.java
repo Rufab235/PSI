@@ -297,15 +297,15 @@ public class LlistaTreballs implements Serializable {
         String text = "";
         long datatreball;
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() != EstatTreball.ACABAT){
+            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsFil += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() != EstatTreball.ACABAT){
+            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsResina += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() != EstatTreball.ACABAT){
+            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsLaser += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
