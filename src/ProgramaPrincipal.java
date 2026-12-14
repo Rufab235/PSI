@@ -282,7 +282,7 @@ public class ProgramaPrincipal {
             TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
             maquines.afegirMaquina(nova);
             System.out.println("Talladora làser afegida correctament.");
-            
+
         } catch (IllegalArgumentException e) {
             System.out.println("Dades incorrectes: " + e.getMessage());
         }
@@ -296,11 +296,28 @@ public class ProgramaPrincipal {
         int codi = teclat.nextInt();
         String textDades = maquines.dadesMaquina(codi);
         if(textDades != null){
-            System.out.println(treballs.pendentsMaquina(codi));
-            System.out.println(treballs.treballEnCurs(codi));
             System.out.println(textDades);
+            double horesEspera = 0;
+            Treballs enCurs = treballs.treballEnCurs(codi);
+
+            if(enCurs != null){
+                System.out.println("Treball en curs: " + enCurs);
+                horesEspera += enCurs.getDurada();
+            } else {
+                System.out.println("La màquina està lliure");
+            }
+
+            LlistaTreballs pendents = treballs.pendentsMaquina(codi);
+            for(int i = 0; i < pendents.getNelem(); i++){
+                Treballs treball = pendents.getTreball(i);
+
+                System.out.println("Treball pendent: " + treball);
+                System.out.println("Hores d'espera: " + horesEspera);
+
+                horesEspera += treball.getDurada();
+            }
         } else {
-            System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
+            System.out.println("No existeix cap maquina amb el codi indicat.");
         }
     }
 
@@ -456,21 +473,28 @@ public class ProgramaPrincipal {
 /**
  * Mètode per iniciar el següent treball d'una maquina
  */
-    public static void iniciarSegTreball (){
-        System.out.println("Indica el codi de la maquina");
-        int codi = teclat.nextInt();
-        if(maquines.existeixCodi(codi)){
-            if(maquines.maquinaDisponible(codi)){ 
-                treballs.iniciarSeguentTreballPendent(maquines.obtenirMaquina(codi));
+    public static void iniciarSegTreball() {
+    System.out.println("Indica el codi de la maquina");
+    int codi = teclat.nextInt();
+
+    if (maquines.existeixCodi(codi)) {
+        if (maquines.maquinaDisponible(codi)) {
+
+            Maquina maquina = maquines.obtenirMaquina(codi);
+
+            if (treballs.iniciarSeguentTreballPendent(maquina)) {
                 System.out.println("S'ha iniciat correctament");
             } else {
-                System.out.println("No s'ha trobat el codi de la maquina o no es troba disponible");
+                System.out.println("La màquina no té cap treball pendent.");
             }
+
         } else {
-            System.out.println("No existeix cap màquina amb aquest codi");
+            System.out.println("La màquina no es troba disponible.");
         }
-        
+    } else {
+        System.out.println("No existeix cap màquina amb aquest codi");
     }
+}
 
 /**
  * Mètode per finalitzar el treball en curs d'una màquina
@@ -481,10 +505,14 @@ public class ProgramaPrincipal {
         if(maquines.existeixCodi(codi)){
             if(!maquines.maquinaDisponible(codi)){ 
                 Maquina maquina = maquines.obtenirMaquina(codi);
-                treballs.finalitzarTreball(maquina, dataHoraActual);
-                System.out.println("S'ha finalitzar correctament");
+                if(treballs.finalitzarTreball(maquina, dataHoraActual)){
+                    System.out.println("S'ha finalitzat correctament");
+                } else {
+                    System.out.println("No s'ha pogut finalitzar el treball.");
+                }
+                
             } else {
-                System.out.println("No s'ha trobat la maquina o la maquina no té cap treball en curs");
+                System.out.println("La màquina no té cap treball en curs.");
             }  
         } else {
             System.out.println("No existeix cap màquina amb aquest codi");
@@ -537,6 +565,7 @@ public class ProgramaPrincipal {
         int mes1 = teclat.nextInt();
         System.out.println("Indica l'any");
         int any1 = teclat.nextInt();
+
         System.out.println("Indica la data posterior");
         System.out.println("Indica el dia");
         int dia2 = teclat.nextInt();
@@ -546,12 +575,14 @@ public class ProgramaPrincipal {
         int any2 = teclat.nextInt();
         LocalDate dataAntiga = LocalDate.of(any1, mes1, dia1);
         LocalDateTime dataAntigaHora = dataAntiga.atStartOfDay();
+
         LocalDate dataPosterior = LocalDate.of(any2, mes2, dia2);
         LocalDateTime dataPosteriorHora = dataPosterior.plusDays(1).atStartOfDay();
+
         LocalDate dataActual = dataHoraActual.toLocalDate();
         if (dataAntiga.isAfter(dataPosterior)) {
             System.out.println("La primera data és anterior a la segona");
-        } else if(dataPosterior.isAfter(dataActual)){
+        } else if(!dataPosterior.isAfter(dataActual)){
             System.out.println("La data posterior és superior a l'actual; Introdueix una data inferior a l'actual");
         } else {
             System.out.println(treballs.recaptacioTaller(dataAntigaHora, dataPosteriorHora, maquines, usuaris));

@@ -157,7 +157,7 @@ public class LlistaTreballs implements Serializable {
     public Usuari mesHoresUsuari(String tipus, LlistaUsuaris usuaris){
         Usuari usuariAmbMesHores = null;
         double hores = 0;
-        double mesHores = 0;
+        double mesHores = -1;
         LlistaUsuaris usuarisFiltrats = usuaris.filtrarPerTipus(tipus);
         for(int i = 0; i < usuarisFiltrats.getNumUsuaris(); i++){
             Usuari usuari= usuarisFiltrats.getUsuari(i);
@@ -235,39 +235,45 @@ public class LlistaTreballs implements Serializable {
  * Mètode per iniciar un treball que estaba pendent
  * @param id codi identificador de la maquina
  */    
-    public void iniciarSeguentTreballPendent(Maquina maquina){
+    public boolean iniciarSeguentTreballPendent(Maquina maquina){
         int i = 0;
         while (!maquina.getUsant() && i<nElem) {
             if(llista[i].getCodiMaquina() == maquina.getid() && llista[i].getEstat() == EstatTreball.PENDENT){
                 try {
                 llista[i].iniciar();
                 maquina.setUsant(true);
+                return true;
+
                 } catch (Exception e) {
                 e.printStackTrace();
+                return false;
                 }
-                break;
             }    
             i++;
         }
+        return false;
     }
 
 /**
  * Mètode per finalitzar un treball en curs
  * @param id codi identificador del treball
  */    
-    public void finalitzarTreball(Maquina maquina, LocalDateTime dataActual){
+    public boolean finalitzarTreball(Maquina maquina, LocalDateTime dataActual){
         int i = 0;
         while(i<nElem && maquina.getUsant()){
             if(llista[i].getCodiMaquina() == maquina.getid() && llista[i].getEstat() == EstatTreball.EN_CURS){
                 try{
                     llista[i].finalitzar(dataActual);
                     maquina.setUsant(false);
+                    return true;
                 }catch (Exception e){
                      e.printStackTrace();
+                     return false;
                 }
             }
             i++;
         }
+        return false;
     }
 
 /**
@@ -297,15 +303,15 @@ public class LlistaTreballs implements Serializable {
         String text = "";
         long datatreball;
         for(int i = 0; i < nElem; i++){
-            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
+            if(llista[i].getMaterial().equals("filament") && llista[i].getEstat() != EstatTreball.ACABAT && !llista[i].getDataSollicitud().isAfter(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsFil += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
+            if(llista[i].getMaterial().equals("resina") && llista[i].getEstat() != EstatTreball.ACABAT && !llista[i].getDataSollicitud().isAfter(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsResina += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
-            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() != EstatTreball.ACABAT && llista[i].getDataSollicitud().isBefore(dataActual)){
+            if(llista[i].getMaterial().equals("cap") && llista[i].getEstat() != EstatTreball.ACABAT && !llista[i].getDataSollicitud().isAfter(dataActual)){
                 datatreball = ChronoUnit.DAYS.between(llista[i].getDataSollicitud(), dataActual);
                 treballsLaser += llista[i].toString() + "Han passat" + datatreball + "dies";
             }
