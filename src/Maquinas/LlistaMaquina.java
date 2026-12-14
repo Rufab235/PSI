@@ -168,10 +168,10 @@ public class LlistaMaquina {
 
     
 /**
-* Retorna una nova llista només amb les màquines d'un tipus.
+* Passa una línea d'informació a una instància màquina
 * 
-* @param tipus tipus de màquina a filtrar
-* @return nova llista amb les màquines del tipus indicat
+* @param linia línia del fitxer amb dades de la màquina
+* @return instància màquina amb tota la informació
 */
     public Maquina liniaMaquina(String linia){
         String[] trossos = linia.split(";");
@@ -288,7 +288,6 @@ public class LlistaMaquina {
 * Rep el nom del fitxer, quantes linies vol llegir i ho transforma en una taula de maquines
 * 
 * @param nomFitxer     Nom del fitxer a llegir
-* @param numLinies     Nombre de linies a llegir del fitxer
 */
     public void llegirMaquines(String nomFitxer) throws IOException{
         BufferedReader entrada = null;

@@ -371,8 +371,8 @@ public class LlistaTreballs implements Serializable {
 
 /**
 * Funcio per saber quants treballs pendents té una maquina
-* @param codi
-* @return
+* @param codiM codi identificador de la màquina
+* @return contador de treballs pendents de la maquina
 */
     public int treballsPendentsMaquina(int codiM){
         int comp = 0;
@@ -517,7 +517,7 @@ public class LlistaTreballs implements Serializable {
 /** Mètode per llegir el fitxer de treballs
 * 
 * @param nom_fit nom del fitxer
-* @param numtreballs número de lineas a llegir
+* @param numtreballs nombre de treballs a llegir
 */
     public void llegirTreballs(String nom_fit, int num_treballs) throws EOFException, ClassNotFoundException, IOException {
 

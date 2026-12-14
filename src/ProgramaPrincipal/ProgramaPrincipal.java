@@ -85,12 +85,17 @@ public class ProgramaPrincipal {
  * @return opcio escollida per l'usuari
  */
     public static int escollirOpcio (){
-        int opcio = teclat.nextInt();
-        teclat.nextLine();
+        int opcio = 0;
+
         while (opcio < 1 || opcio>17) {
-            System.out.println("Opcio no valida, torna a introduir");
-            opcio = teclat.nextInt();
+            if(teclat.hasNextInt()){
+                opcio = teclat.nextInt();
+            }
             teclat.nextLine();
+
+            if(opcio < 1 ||opcio > 17){
+                System.out.println("Opció no vàlida, torna a introduir");
+            }
         }
 
         return opcio;

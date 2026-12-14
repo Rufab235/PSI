@@ -179,9 +179,10 @@ public class Treballs implements Serializable {
     }
 
 /**
-* Métode per calcular el cost d'un trebaññ
-* @param llista_t llista amb les maquines disponibles
-* @return cost
+* Métode per calcular el cost d'un treball
+* @param llistaM llista amb les maquines disponibles
+* @param llistaU llista d'usuaris
+* @return cost del treball
 */
     public double costTreball(LlistaMaquina llistaM, LlistaUsuaris llistaU){
         return llistaU.cercar(aliesUsuari).calcularImport(llistaM.obtenirMaquina(codiMaquina).calcularCost(durada, quantitatMaterial));
