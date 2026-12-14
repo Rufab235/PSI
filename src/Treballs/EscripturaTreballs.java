@@ -14,7 +14,6 @@ import java.io.ObjectOutputStream;
 * Guarda els treballs de la llista.
 * @param nomFitxer nom del fitxer
 * @param treballs taula de treballs
-* @param nElem nombre de treballs
 * @throws IOException si hi ha un error amb el fitxer
 */
     public static void guardarTreballs(String nomFitxer,
@@ -24,10 +23,9 @@ import java.io.ObjectOutputStream;
             new FileOutputStream(nomFitxer));
 
         try {
-            fitxer.writeInt(treballs.getNelem());
 
             for (int i = 0; i < treballs.getNelem(); i++) {
-                fitxer.writeObject(treballs.getTreball(1));
+                fitxer.writeObject(treballs.getTreball(i));
             }
         } finally {
             fitxer.close();
