@@ -20,6 +20,11 @@ public class TalladoraLaser extends Maquina{
     public TalladoraLaser(int laboratori, String model, int id, boolean usant, double potencia, 
                             double amplada, double profunditat){
         super(id, model, laboratori, usant);
+
+        if (laboratori < 0 || id < 0 || potencia <= 0 || amplada <= 0 || profunditat <= 0) {
+            throw new IllegalArgumentException("Les dades de la talladora làser no són vàlides.");
+        }
+        
         this.potencia = potencia;
         this.amplada = amplada;
         this.profunditat = profunditat;

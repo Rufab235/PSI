@@ -144,7 +144,8 @@ public class ProgramaPrincipal {
             }
             
         } else if (opcio == 3) {
-            text = treballs.mostrarTaulaCompletaTreballs(); 
+            text = treballs.mostrarTaulaCompletaTreballs();
+            System.out.println(text);
         } else {
             System.out.println("Indica una opció vàlida");
         }
@@ -201,7 +202,6 @@ public class ProgramaPrincipal {
                 text = usuaris.mostrarTaulaTipusUsuari("EmpresaExterna");
                 break;
         default:
-                System.out.println("Indica una opció vàlida");
             break;
         }
         System.out.println(text);
@@ -227,8 +227,14 @@ public class ProgramaPrincipal {
         double alçada = teclat.nextDouble();
         System.out.println("Indica el diàmetre");
         double diametre = teclat.nextDouble();
+        try {
         Filament nova = new Filament(lab, model, codi, false, amplada, prof, alçada, diametre);
         maquines.afegirMaquina(nova);
+        System.out.println("Impressora afegida correctament.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
+        }
     }
 
 /**
@@ -246,8 +252,14 @@ public class ProgramaPrincipal {
         double capacitat = teclat.nextDouble();
         System.out.println("Indica la resolució");
         double resolucio = teclat.nextDouble();
-        ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
-        maquines.afegirMaquina(nova);
+        try {
+            ImpresoraResina nova = new ImpresoraResina(lab, model, codi, false, capacitat, resolucio);
+            maquines.afegirMaquina(nova);
+            System.out.println("Impressora afegida correctament.");
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
+        }
     }
 
 /**
@@ -267,8 +279,14 @@ public class ProgramaPrincipal {
         double amplada = teclat.nextDouble();
         System.out.println("Indica la profunditat");
         double prof = teclat.nextDouble();
-        TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
-        maquines.afegirMaquina(nova);
+        try {
+            TalladoraLaser nova = new TalladoraLaser(lab, model, codi, false, potencia, amplada, prof);
+            maquines.afegirMaquina(nova);
+            System.out.println("Talladora làser afegida correctament.");
+            
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dades incorrectes: " + e.getMessage());
+        }
     }
 
 /**
@@ -280,6 +298,7 @@ public class ProgramaPrincipal {
         String textDades = maquines.dadesMaquina(codi);
         if(textDades != null){
             System.out.println(treballs.pendentsMaquina(codi));
+            System.out.println(treballs.treballEnCurs(codi));
             System.out.println(textDades);
         } else {
             System.out.println("No existeix cap maquina amb el codi indicat anteriorment");
@@ -298,6 +317,8 @@ public class ProgramaPrincipal {
         if(usuari != null){
             System.out.println(usuari.toString());
             System.out.println(treballsPendents);
+        } else {
+            System.out.println("No s'ha trobat cap usuari");
         }
     }
 
@@ -518,22 +539,26 @@ public class ProgramaPrincipal {
  * Mètode per calcular la factura mensual d'un usuari
  */
     public static void facturaMensual (){
-        teclat.nextLine();
         System.out.println("Indica l'alies de l'usuari");
         String alies = teclat.nextLine();
         System.out.println("Introdueix el mes que vols consultar (1-12):");
         int mes = teclat.nextInt();
         System.out.println("Introdueix l'any:");
         int any = teclat.nextInt();
-        YearMonth dataIntroduida = YearMonth.of(any, mes);
-        YearMonth dataActual = YearMonth.from(dataHoraActual);
-        if(usuaris.cercar(alies) != null || dataIntroduida.isBefore(dataActual)){
-            System.out.println(treballs.facturaMensual(alies, mes, any, maquines, usuaris));
-        } else if (usuaris.cercar(alies) == null) {
-            System.out.println("No s'ha trobat a l'usuari");
+        if(mes <= 0 || mes > 12){
+            System.out.println("Introdueix un mes vàlid");
         } else {
-            System.out.println("Introdueix una data anterior a l'actual");
+            YearMonth dataIntroduida = YearMonth.of(any, mes);
+            YearMonth dataActual = YearMonth.from(dataHoraActual);
+            if(usuaris.cercar(alies) != null && dataIntroduida.isBefore(dataActual)){
+                System.out.println(treballs.facturaMensual(alies, mes, any, maquines, usuaris));
+            } else if (usuaris.cercar(alies) == null) {
+                System.out.println("No s'ha trobat a l'usuari");
+            } else {
+                System.out.println("Introdueix una data anterior a l'actual");
+            }
         }
+        
     }
 
 
@@ -558,12 +583,12 @@ public class ProgramaPrincipal {
         LocalDate dataAntiga = LocalDate.of(any1, mes1, dia1);
         LocalDateTime dataAntigaHora = dataAntiga.atStartOfDay();
         LocalDate dataPosterior = LocalDate.of(any2, mes2, dia2);
-        LocalDateTime dataPosteriorHora = dataPosterior.atStartOfDay();
+        LocalDateTime dataPosteriorHora = dataPosterior.plusDays(1).atStartOfDay();
         LocalDate dataActual = dataHoraActual.toLocalDate();
         if (dataAntiga.isAfter(dataPosterior)) {
             System.out.println("La primera data és anterior a la segona");
-        } else if(dataPosterior.isBefore(dataActual)){
-            System.out.println("La data posterior és futura a l'actual");
+        } else if(dataPosterior.isAfter(dataActual)){
+            System.out.println("La data posterior és superior a l'actual; Introdueix una data inferior a l'actual");
         } else {
             System.out.println(treballs.recaptacioTaller(dataAntigaHora, dataPosteriorHora, maquines, usuaris));
         }
@@ -592,7 +617,7 @@ public class ProgramaPrincipal {
         LocalDateTime data1 = LocalDateTime.of(any1, mes1, dia1, 0, 0);
         LocalDateTime data2 = LocalDateTime.of(any2, mes2, dia2, 0, 0);
         LocalDateTime dataActual = dataHoraActual;
-        if (data1.isBefore(data2) && !data2.isAfter(dataActual) ) {
+        if ((data1.isBefore(data2) && !data2.isAfter(dataActual)) || data1.isEqual(data2) ) {
             System.out.println(treballs.horesUsEntreDuesDates(data1, data2, maquines));
         } else {
             System.out.println("Les dates no són correctes");
@@ -614,19 +639,24 @@ public class ProgramaPrincipal {
         } else {
                 switch (opcio) {
                 case 1:
-                    usuari = treballs.mesHoresUsuari("Estudiants", usuaris);
+                    usuari = treballs.mesHoresUsuari("Estudiant", usuaris);
                     break;
                 case 2:
                     usuari = treballs.mesHoresUsuari("Investigadors", usuaris);
                     break;
                 case 3:
-                    usuari = treballs.mesHoresUsuari("EmpresesExternes", usuaris);
+                    usuari = treballs.mesHoresUsuari("EmpresaExterna", usuaris);
                     break;
             
                 default:
                     break;
             }
-            System.out.println(usuari.toString());
+            if(usuari == null){
+                System.out.println("No s'ha trobat cap usuari");
+            } else {
+                System.out.println(usuari.toString());
+            }
+            
         }
         
     }
