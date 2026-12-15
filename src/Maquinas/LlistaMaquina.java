@@ -241,7 +241,18 @@ public class LlistaMaquina {
  */    
     public double costTreball (int codi, double durada, double quantMaterial){
         Maquina maquina = obtenirMaquina(codi);
-        return maquina.calcularCost(durada, quantMaterial);
+
+        if (maquina == null) {
+            throw new IllegalArgumentException("No existeix cap màquina amb aquest codi.");
+        }
+
+        try {
+            return maquina.calcularCost(durada, quantMaterial);
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error en calcular el cost: " + e.getMessage());
+            return -1;
+        }
     }
 
 /**

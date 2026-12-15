@@ -68,11 +68,17 @@ public class TalladoraLaser extends Maquina{
  * @see Maquinas.Maquina#calcularCost(double, double)
  */    
     public double calcularCost(double hores, double quantMaterial){
-        double cost = 0;
-        if(hores>0 && hores<=MAX_HORA){
-            cost = hores*PREU_HORA;
+        if (hores <= 0 ) {
+            throw new IllegalArgumentException("Les hores no poden ser negatives");
         }
-        return cost;
+        if(hores > MAX_HORA){
+            throw new IllegalArgumentException("S'ha superat el nombre màxim d'hores");
+        }
+        if (quantMaterial < 0) {
+            throw new IllegalArgumentException("La quantitat de material no pot ner negativa");
+        }
+
+        return hores * PREU_HORA;
     }
 
 /**

@@ -421,10 +421,11 @@ public class ProgramaPrincipal {
                 try {
                     double tempsEspera = treballs.tempsEspera(codiMaquina);
                     Treballs treball = new Treballs(codiTreball, codiMaquina, alies, material, dataHoraActual, durada, quantitatMaterial);
+                    double importTreball = treball.costTreball(maquines, usuaris);
                     treballs.afegirTreball(treball);
                     if(treballs.existeixTreball(codiTreball)){
                         System.out.println("Temps d'espera:" + tempsEspera);
-                        System.out.println("Import: " + treball.costTreball(maquines, usuaris) );
+                        System.out.println("Import: " + importTreball);
                     }
                     else{
                         System.out.println("La taula de treballs està plena");
@@ -432,6 +433,8 @@ public class ProgramaPrincipal {
                     }
                 } catch (TreballNoValidException e) {
                     System.out.println("Error al enviar el treball" + e);
+                } catch (IllegalArgumentException e){
+                    System.out.println("Error en les dades del treball: " + e.getMessage());
                 }
             } else if(treballs.superaTreballsMax(usuari)){
                 System.out.println("L'usuari supera el nombre màxim de treballs pendents");

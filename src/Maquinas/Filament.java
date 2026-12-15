@@ -24,8 +24,8 @@ public class Filament extends Maquina {
     public Filament(int laboratori, String model, int id, boolean usant, double amplada, 
                     double profunditat, double altura, double diamFil){
         super(id, model, laboratori, usant);
-        if (laboratori < 0 || id < 0 || amplada < 0 || profunditat < 0
-            || altura < 0 || diamFil < 0) {
+        if (laboratori < 0 || id < 0 || amplada <= 0 || profunditat <= 0
+            || altura <= 0 || diamFil <= 0) {
         throw new IllegalArgumentException("Els paràmetres numèrics no poden ser negatius.");
     }
         
@@ -80,11 +80,16 @@ public class Filament extends Maquina {
  * @see Maquinas.Maquina#calcularCost(double, double)
  */    
     public double calcularCost(double hores, double material){
-        double cost = 0;
-        if(hores>0 && hores <= MAX_HORA){
-            cost = hores*PREU_HORA + material*PREU_FIL; 
+        if(hores <= 0){
+            throw new IllegalArgumentException("Les hores no poden ser negatives");
         }
-        return cost;
+        if(hores > MAX_HORA){
+            throw new IllegalArgumentException("S'ha superat el nombre màxim d'hora per treball");
+        }
+        if(material <= 0){
+            throw new IllegalArgumentException("La quantitat de material no és vàlida.");
+        }
+         return hores * PREU_HORA + material * PREU_FIL;
     }
 
 /**
